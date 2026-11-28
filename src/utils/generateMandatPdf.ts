@@ -34,7 +34,7 @@ type Contact = {
   piece_identite_delivree_le?: string;
 };
 
-export function generateMandatPdf({ mandat, contact }: { mandat: Partial<Mandat>, contact: Partial<Contact> }) {
+export function generateMandatPdf({ mandat, contact, pourSignature = false }: { mandat: Partial<Mandat>, contact: Partial<Contact>, pourSignature?: boolean }): Promise<string | void> {
   const get = <T, K extends keyof T>(obj: T | undefined, key: K): string => {
     const val = obj?.[key];
     return typeof val === 'string' ? val : (val ? String(val) : '');
@@ -99,7 +99,7 @@ export function generateMandatPdf({ mandat, contact }: { mandat: Partial<Mandat>
         'Fait à : ........................................................\n',
         `Le : ${dateStr}\n\n`,
         'Signatures précédées de la mention manuscrite « Lu et approuvé » :\n',
-        'Le Mandant : ....................................................\n',
+        pourSignature ? 'Le Mandant : [sig|req|signer1]\n' : 'Le Mandant : ....................................................\n',
         'Le Mandataire CarActif : (signature et/ou cachet de la société)\n',
       ], style: 'clause', margin: [0,12,0,0] },
     ],
@@ -112,5 +112,14 @@ export function generateMandatPdf({ mandat, contact }: { mandat: Partial<Mandat>
   };
 
   const fileName = `MANDAT_${get(mandat, 'marque')}_${get(mandat, 'modele')}_${get(mandat, 'immatriculation')}.pdf`;
+  if (pourSignature) {
+    // Version envoyée à la signature électronique : PDF en base64 (la balise [sig|req|signer1] devient le champ de signature)
+    return new Promise<string>((resolve, reject) => {
+      try {
+        pdfMake.createPdf(docDefinition).getBase64((b64: string) => resolve(b64));
+      } catch (e) { reject(e); }
+    });
+  }
   pdfMake.createPdf(docDefinition).download(fileName);
+  return Promise.resolve();
 }

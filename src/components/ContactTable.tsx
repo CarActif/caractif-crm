@@ -47,10 +47,10 @@ export function ContactTable({
   const totalPages = Math.ceil(total / pageSize);
 
   return (
-    <div className="bg-white rounded shadow p-4 overflow-x-auto w-full">
+    <div className="glass-card p-4 overflow-x-auto w-full">
       <div className="flex items-center justify-between mb-2">
         <div className="font-semibold text-lg">Contacts</div>
-        <button className="btn btn-sm btn-outline" onClick={fetchContacts} disabled={loading}>
+        <button className="glass-btn-secondary text-sm py-1.5 px-3" onClick={fetchContacts} disabled={loading}>
           Rafraîchir
         </button>
       </div>
@@ -59,15 +59,15 @@ export function ContactTable({
       ) : error ? (
         <div className="py-8 text-center text-red-500">
           Erreur de chargement
-          <button className="btn btn-sm btn-outline ml-2" onClick={fetchContacts}>Réessayer</button>
+          <button className="glass-btn-secondary text-sm py-1.5 px-3 ml-2" onClick={fetchContacts}>Réessayer</button>
         </div>
       ) : contacts.length === 0 ? (
         <div className="py-8 text-center text-gray-400">Aucun contact</div>
       ) : (
-  <table className="w-full table-auto text-sm">
+  <table className="glass-table">
           <thead>
-            <tr className="bg-gray-50">
-              <th className="px-2 py-2 text-left">Nom complet</th>
+            <tr>
+              <th>Nom complet</th>
               <th className="px-2 py-2 text-left">Téléphone</th>
               <th className="px-2 py-2 text-left">Email</th>
               <th className="px-2 py-2 text-left">Société</th>
@@ -79,7 +79,7 @@ export function ContactTable({
           </thead>
           <tbody>
             {contacts.map((c) => (
-              <tr key={c.id} className="border-b hover:bg-gray-50">
+              <tr key={c.id} className="glass-table-row border-b border-slate-100">
                 <td className="px-2 py-2 font-medium">{c.nom_complet}</td>
                 <td className="px-2 py-2">{c.telephone || '—'}</td>
                 <td className="px-2 py-2">{c.email || '—'}</td>
@@ -93,14 +93,14 @@ export function ContactTable({
                 </td>
                 <td className="px-2 py-2 flex gap-2">
                   <button
-                    className="btn btn-xs btn-outline"
+                    className="glass-btn-secondary text-xs py-1 px-2"
                     title="Éditer"
                     onClick={() => onEdit(c)}
                   >
                     Éditer
                   </button>
                   <button
-                    className="btn btn-xs btn-outline text-red-500 border-red-300"
+                    className="glass-btn-danger text-xs py-1 px-2"
                     title="Supprimer"
                     disabled={deletingId === c.id}
                     onClick={async () => {
@@ -136,7 +136,7 @@ export function ContactTable({
       {totalPages > 1 && (
         <div className="flex items-center justify-center gap-2 mt-4">
           <button
-            className="btn btn-xs btn-outline"
+            className="glass-btn-secondary text-xs py-1 px-2"
             onClick={() => onPageChange(page - 1)}
             disabled={page === 1 || loading}
           >
@@ -146,7 +146,7 @@ export function ContactTable({
             Page {page} / {totalPages}
           </span>
           <button
-            className="btn btn-xs btn-outline"
+            className="glass-btn-secondary text-xs py-1 px-2"
             onClick={() => onPageChange(page + 1)}
             disabled={page === totalPages || loading}
           >

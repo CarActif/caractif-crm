@@ -5,11 +5,10 @@ export default function LogoutButton() {
   const navigate = useNavigate();
   async function onClick() {
     try { await supabase.auth.signOut(); } catch {}
-    // redirige vers /login si existe, sinon vers /
-    try { navigate("/login"); } catch { window.location.href = "/"; }
+    navigate("/", { replace: true }); // page login
   }
   return (
-    <button onClick={onClick} className="w-full px-3 py-2 rounded-xl border hover:bg-muted">
+    <button onClick={onClick} className="w-full glass-btn-secondary">
       Déconnexion
     </button>
   );

@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Contact } from '../types/contact';
 import { saveContact } from '../lib/saveContact';
+import { supabase } from '../supabaseClient';
 
 export function ContactForm({
   contact,
@@ -35,7 +36,7 @@ export function ContactForm({
     setError(null);
     setSuccess(null);
     // Vérifie la session
-    const { data: sessionData } = await import('../supabaseClient').then(m => m.supabase.auth.getSession());
+    const { data: sessionData } = await supabase.auth.getSession();
     if (!sessionData?.session) {
       setLoading(false);
       setError('Session expirée');
@@ -80,18 +81,17 @@ export function ContactForm({
   const emailValid = !form.email || /^\S+@\S+\.\S+$/.test(form.email);
 
   return (
-    <div className="fixed inset-0 z-[100] bg-black/60 flex items-center justify-center">
-      {/* Empêche le scroll du body quand modal ouvert */}
+    <div className="glass-overlay">
       <style>{`body { overflow: hidden !important; }`}</style>
-      <div className="w-full h-full flex items-center justify-center">
-        <div className="relative w-full max-w-2xl max-h-[95vh] flex flex-col shadow-2xl rounded-2xl overflow-hidden bg-gradient-to-br from-white via-slate-50 to-slate-200 border border-slate-200">
+      <div className="w-full h-full flex items-center justify-center p-4">
+        <div className="relative w-full max-w-2xl max-h-[95vh] flex flex-col glass-modal overflow-hidden p-0">
           <form
-            className="flex-1 overflow-y-auto p-0 md:p-0"
+            className="flex-1 overflow-y-auto"
             onSubmit={handleSubmit}
             autoComplete="off"
           >
-          <div className="sticky top-0 z-10 bg-gradient-to-b from-white/95 to-white/60 px-6 pt-6 pb-2 border-b border-slate-100 shadow-sm">
-            <div className="text-2xl font-bold tracking-tight text-slate-800 mb-1">{contact ? 'Éditer le contact' : 'Nouveau contact'}</div>
+          <div className="sticky top-0 z-10 bg-white/75 backdrop-blur-xl px-6 pt-6 pb-2 border-b border-white/40">
+            <div className="text-2xl font-bold tracking-tight text-slate-900 mb-1">{contact ? 'Éditer le contact' : 'Nouveau contact'}</div>
             {/* Toasts */}
             {error && <div className="alert alert-error mb-2">{error}</div>}
             {success && <div className="alert alert-success mb-2">{success}</div>}
@@ -102,7 +102,7 @@ export function ContactForm({
 
           <div className="px-6 pb-6 pt-2 space-y-8">
             {/* Sections */}
-            <section className="bg-white/90 rounded-xl shadow-md p-4 border border-slate-100">
+            <section className="glass-card p-4">
               <div className="font-semibold text-slate-700 text-lg mb-3 border-b border-slate-100 pb-1">Informations de base</div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
@@ -125,7 +125,7 @@ export function ContactForm({
               </div>
             </section>
 
-            <section className="bg-white/90 rounded-xl shadow-md p-4 border border-slate-100">
+            <section className="glass-card p-4">
               <div className="font-semibold text-slate-700 text-lg mb-3 border-b border-slate-100 pb-1">Adresse</div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
@@ -147,7 +147,7 @@ export function ContactForm({
               </div>
             </section>
 
-            <section className="bg-white/90 rounded-xl shadow-md p-4 border border-slate-100">
+            <section className="glass-card p-4">
               <div className="font-semibold text-slate-700 text-lg mb-3 border-b border-slate-100 pb-1">Profil & relation</div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
@@ -170,7 +170,7 @@ export function ContactForm({
             </section>
 
             {/* Coordonnées bancaires (collapsible) */}
-            <section className="bg-white/90 rounded-xl shadow-md p-4 border border-slate-100">
+            <section className="glass-card p-4">
               <div className="flex items-center gap-2 cursor-pointer select-none mb-2" onClick={() => setShowBank(v => !v)}>
                 <div className="font-semibold text-slate-700 text-lg">Coordonnées bancaires</div>
                 <span className="text-xs text-gray-500">(optionnel)</span>
@@ -203,10 +203,10 @@ export function ContactForm({
 
           {/* Actions */}
           <div className="sticky bottom-0 z-10 bg-gradient-to-t from-white/95 to-white/60 px-6 py-4 border-t border-slate-100 shadow-sm flex justify-end gap-2">
-            <button type="button" className="btn btn-outline" onClick={onClose} disabled={loading}>Annuler</button>
+            <button type="button" className="glass-btn-secondary" onClick={onClose} disabled={loading}>Annuler</button>
             <button
               type="submit"
-              className="btn btn-primary shadow-md"
+              className="glass-btn-primary"
               disabled={Boolean(loading || !form.nom_complet || (form.email && !emailValid) || (form.iban && !ibanValid) || (form.bic && !bicValid))}
             >
               {loading ? <span className="loading loading-spinner loading-xs" /> : 'Enregistrer'}

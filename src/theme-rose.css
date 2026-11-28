@@ -1,0 +1,177 @@
+/* Thème rose "girly" : appliqué uniquement quand le rôle connecté est admin_rh
+   (html[data-theme="rose"], posé par CurrentAgentContext). */
+
+html[data-theme="rose"] {
+  --rose-1: #ff5fa2;
+  --rose-2: #ff8fc3;
+  --rose-3: #ffd1e6;
+  --rose-4: #fff0f7;
+  --rose-deep: #c2185b;
+  --prune: #4a1236;
+  --lilas: #e9c9ff;
+  --ui-bg: #ffe3f1;
+  --ui-text: #4a1236;
+  --ui-text-secondary: #8a3b66;
+  --ui-heading: #c2185b;
+  --ui-accent-from: #ff5fa2;
+  --ui-accent-to: #d946ef;
+  --ui-commission-bg: rgb(255 228 242 / 0.8);
+  --ui-commission-text: #be185d;
+  --ui-commission-border: rgb(249 168 212 / 0.7);
+}
+
+html[data-theme="rose"] body {
+  font-family: "Quicksand", "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+  color: var(--prune);
+  background-color: #ffe3f1;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgb(255 105 180 / 0.55), transparent 42%),
+    radial-gradient(circle at 92% 6%, rgb(233 180 255 / 0.65), transparent 40%),
+    radial-gradient(circle at 80% 95%, rgb(255 182 213 / 0.7), transparent 45%),
+    radial-gradient(circle at 5% 90%, rgb(255 214 235 / 0.8), transparent 42%),
+    linear-gradient(160deg, #fff0f7 0%, #ffd9ec 45%, #fbd3f5 100%);
+  background-attachment: fixed;
+}
+
+/* Paillettes et petits coeurs qui flottent doucement */
+html[data-theme="rose"] body::before,
+html[data-theme="rose"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+html[data-theme="rose"] body::before {
+  background-image:
+    radial-gradient(circle, rgb(255 255 255 / 0.95) 0 2px, transparent 3px),
+    radial-gradient(circle, rgb(255 140 190 / 0.55) 0 3px, transparent 4px),
+    radial-gradient(circle, rgb(255 255 255 / 0.8) 0 1.5px, transparent 2.5px);
+  background-size: 140px 140px, 210px 210px, 90px 90px;
+  background-position: 0 0, 60px 80px, 30px 40px;
+  animation: rose-twinkle 6s ease-in-out infinite alternate;
+}
+html[data-theme="rose"] body::after {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Ctext x='30' y='60' font-size='22' opacity='.35'%3E%F0%9F%92%97%3C/text%3E%3Ctext x='170' y='150' font-size='18' opacity='.3'%3E%E2%9C%A8%3C/text%3E%3Ctext x='80' y='220' font-size='20' opacity='.3'%3E%F0%9F%8E%80%3C/text%3E%3Ctext x='210' y='40' font-size='16' opacity='.3'%3E%F0%9F%A6%8B%3C/text%3E%3C/svg%3E");
+  background-size: 260px 260px;
+  animation: rose-float 40s linear infinite;
+}
+@keyframes rose-twinkle { from { opacity: 0.55; } to { opacity: 1; } }
+@keyframes rose-float { from { background-position: 0 0; } to { background-position: 260px 520px; } }
+
+html[data-theme="rose"] #root { position: relative; z-index: 1; }
+
+/* Titres écriture manuscrite */
+html[data-theme="rose"] h1,
+html[data-theme="rose"] .glass-heading {
+  font-family: "Pacifico", "Dancing Script", cursive;
+  font-weight: 400;
+  color: var(--rose-deep);
+  letter-spacing: 0.01em;
+  text-shadow: 2px 2px 0 rgb(255 255 255 / 0.9), 0 4px 14px rgb(255 95 162 / 0.35);
+}
+html[data-theme="rose"] h1::after,
+html[data-theme="rose"] .glass-heading::after { content: " ✨"; font-family: system-ui, sans-serif; }
+html[data-theme="rose"] h2,
+html[data-theme="rose"] h3 {
+  font-family: "Dancing Script", "Pacifico", cursive;
+  font-weight: 700;
+  font-size: 1.35em;
+  color: var(--rose-deep);
+}
+
+/* Couleurs utilitaires du CRM remappées en rose / prune */
+html[data-theme="rose"] .text-blue-600,
+html[data-theme="rose"] .text-blue-700,
+html[data-theme="rose"] .text-blue-600\/80,
+html[data-theme="rose"] .glass-heading-accent { color: #d6247b; }
+html[data-theme="rose"] .text-slate-900,
+html[data-theme="rose"] .text-slate-800,
+html[data-theme="rose"] .text-slate-700 { color: var(--prune); }
+html[data-theme="rose"] .text-slate-600,
+html[data-theme="rose"] .glass-muted { color: #9b4a77; }
+html[data-theme="rose"] .bg-amber-100 { background: #ffd1e6; }
+html[data-theme="rose"] .text-amber-800 { color: #a3125c; }
+html[data-theme="rose"] .ring-amber-400,
+html[data-theme="rose"] .ring-amber-500 { --tw-ring-color: #ff5fa2; }
+html[data-theme="rose"] .bg-slate-100 { background: #ffe0ef; }
+html[data-theme="rose"] .hover\:bg-slate-50:hover { background: #fff0f7; }
+html[data-theme="rose"] .hover\:ring-slate-300:hover { --tw-ring-color: #ffa6cf; }
+
+/* Cartes, menu, champs */
+html[data-theme="rose"] .glass-card,
+html[data-theme="rose"] .glass-surface,
+html[data-theme="rose"] .glass-kpi {
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.85), rgb(255 232 244 / 0.75));
+  border: 2px solid rgb(255 255 255 / 0.9);
+  border-radius: 26px;
+  box-shadow: 0 10px 30px rgb(255 95 162 / 0.22), inset 0 0 0 1px rgb(255 179 214 / 0.55);
+}
+html[data-theme="rose"] .glass-card:hover { box-shadow: 0 14px 36px rgb(255 95 162 / 0.34), inset 0 0 0 1px rgb(255 150 200 / 0.8); }
+
+html[data-theme="rose"] .glass-sidebar {
+  background: linear-gradient(180deg, rgb(255 214 235 / 0.9), rgb(250 200 245 / 0.85));
+  border-right: 3px solid rgb(255 255 255 / 0.9);
+  box-shadow: 6px 0 30px rgb(255 95 162 / 0.25);
+}
+html[data-theme="rose"] .glass-sidebar > div:first-child span {
+  font-family: "Pacifico", cursive; font-weight: 400; font-size: 1.35rem; color: var(--rose-deep);
+}
+html[data-theme="rose"] .glass-sidebar > div:first-child span::after { content: " 💖"; }
+html[data-theme="rose"] .glass-nav-link { color: #8a2c5d; border-radius: 999px; font-weight: 600; }
+html[data-theme="rose"] .glass-nav-link:hover { color: var(--rose-deep); transform: translateX(3px); }
+html[data-theme="rose"] .glass-nav-link-active { color: #fff; }
+html[data-theme="rose"] .glass-nav-link-active > span:first-child {
+  background: linear-gradient(135deg, #ff5fa2, #d946ef) !important;
+  border: 2px solid #fff !important;
+  border-radius: 999px !important;
+  box-shadow: 0 6px 18px rgb(255 95 162 / 0.5) !important;
+}
+
+html[data-theme="rose"] .glass-input,
+html[data-theme="rose"] .input,
+html[data-theme="rose"] textarea.input {
+  background: rgb(255 255 255 / 0.85);
+  border: 2px solid #ffc2de;
+  border-radius: 18px;
+  color: var(--prune);
+}
+html[data-theme="rose"] .glass-input:focus,
+html[data-theme="rose"] .input:focus {
+  border-color: #ff5fa2;
+  box-shadow: 0 0 0 4px rgb(255 95 162 / 0.2);
+}
+
+html[data-theme="rose"] .glass-btn-primary {
+  background: linear-gradient(135deg, #ff5fa2 0%, #ff8fc3 50%, #d946ef 100%);
+  border: 2px solid #fff;
+  border-radius: 999px;
+  color: #fff;
+  box-shadow: 0 8px 22px rgb(255 95 162 / 0.5);
+}
+html[data-theme="rose"] .glass-btn-primary:hover:not(:disabled) {
+  box-shadow: 0 12px 30px rgb(255 95 162 / 0.65);
+  transform: translateY(-2px) scale(1.03);
+}
+html[data-theme="rose"] .glass-btn-secondary {
+  background: rgb(255 255 255 / 0.9);
+  border: 2px solid #ffb3d6;
+  border-radius: 999px;
+  color: #b0175f;
+}
+
+/* Tableaux, badges, fenetres */
+html[data-theme="rose"] .glass-table thead th { background: #ffd1e6; color: #a3125c; font-weight: 700; }
+html[data-theme="rose"] .glass-table-row:hover { background: rgb(255 214 235 / 0.55); }
+html[data-theme="rose"] .glass-topbar { background: rgb(255 214 235 / 0.9); border-bottom: 2px solid #fff; }
+html[data-theme="rose"] .glass-modal { border-radius: 28px; border: 3px solid #fff; }
+html[data-theme="rose"] ::selection { background: #ff8fc3; color: #fff; }
+html[data-theme="rose"] ::-webkit-scrollbar { width: 12px; }
+html[data-theme="rose"] ::-webkit-scrollbar-thumb { background: linear-gradient(#ff8fc3, #d946ef); border-radius: 999px; border: 3px solid #ffe3f1; }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="rose"] body::before,
+  html[data-theme="rose"] body::after { animation: none; }
+}

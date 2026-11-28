@@ -1,17 +1,19 @@
 
+import { Pencil, Trash2 } from "lucide-react";
 import MandatButton from "./MandatButton";
+
 const eur = n => Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(Number(n || 0));
 
 export default function VehicleCard({ item, onChangeStatus, onEdit, onDelete }) {
-  // ...existing code...
   if (!item) return null;
+
   const marque = item.marque ?? "";
   const modele = item.modele ?? item.model ?? "";
   const prix = item.prix_affiche;
   const comTTC = item.commission_ttc;
   const nom = item.nom_complet ?? "Aucun contact";
   const telephone = item.telephone ?? "";
-  // Si photo_url est un tableau, on prend la première, sinon on prend la valeur telle quelle
+
   let src = null;
   if (Array.isArray(item.photo_url)) {
     src = item.photo_url.length > 0 ? item.photo_url[0] : null;
@@ -19,56 +21,58 @@ export default function VehicleCard({ item, onChangeStatus, onEdit, onDelete }) 
     src = String(item.photo_url);
   }
 
+  const STATI = ["Mandat signé", "Publié", "Sous offre", "Paiement en séquestre", "Vendu", "Livré / garantie activée", "Archivé", "Retiré"];
+
   return (
-  <div className="rounded-lg border border-neutral-200 bg-neutral-900 p-2 flex flex-col gap-1 w-full max-w-full md:max-w-[270px] shadow-sm text-white">
-      {/* Image (optionnelle, mobile-first) */}
-      {src && (
-        <div className="w-full aspect-[4/3] mb-1 rounded-md overflow-hidden bg-black/10 max-h-[60px]">
+    <article className="mandate-card !p-3 !gap-3">
+      <div className="w-full aspect-[16/10] rounded-lg overflow-hidden bg-slate-100/70 border-[0.5px] border-slate-200">
+        {src ? (
           <img
             src={src}
             alt={`${marque} ${modele}`.trim() || "Véhicule"}
-            className="w-full h-full object-cover max-h-[60px]"
+            className="w-full h-full object-cover"
             loading="lazy"
             decoding="async"
             onError={e => { e.currentTarget.style.display = 'none'; }}
           />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center text-xs glass-muted">Aucune photo</div>
+        )}
+      </div>
+
+      <div className="space-y-1.5 min-w-0">
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="text-[15px] font-semibold leading-snug text-slate-900 min-w-0 break-words">{marque} {modele}</h3>
+          <span className="text-[15px] font-bold text-slate-900 whitespace-nowrap">{eur(prix)}</span>
         </div>
-      )}
-      {/* Titre principal */}
-  <div className="text-[15px] font-semibold leading-tight text-white">{marque} {modele}</div>
-  {/* Infos secondaires */}
-  <div className="text-xs opacity-80 leading-tight text-white">Nom : {nom}</div>
-  <div className="text-xs opacity-80 leading-tight text-white">Téléphone : {telephone || '-'}</div>
-  <div className="text-xs opacity-80 leading-tight text-white">Prix affiché : {eur(prix)}</div>
-  <div className="text-xs opacity-80 leading-tight text-white">Commission TTC : {eur(comTTC)}</div>
-      {/* Bouton Générer un mandat au-dessus du statut */}
-    <MandatButton item={item} />
-      {/* Sélecteur de statut + boutons */}
-      <div className="flex flex-col gap-1 mt-1">
+        {item.annee != null && (
+          <p className="text-xs glass-muted">{item.annee} · {item.kilometrage?.toLocaleString('fr-FR') ?? '—'} km</p>
+        )}
+        <div className="text-xs text-slate-600 pt-1.5 border-t border-slate-100 space-y-0.5">
+          <p className="truncate">👤 {nom}</p>
+          {telephone && <p>📞 {telephone}</p>}
+        </div>
+        <span className="glass-commission-chip text-xs py-0.5 px-2 inline-block">Commission TTC : {eur(comTTC)}</span>
+      </div>
+
+      <div className="space-y-2">
+        <MandatButton item={item} compact />
         <select
           value={item.statut ?? ""}
           onChange={e => onChangeStatus?.(item.id, e.target.value)}
-          className="w-full bg-neutral-800 border border-neutral-700 rounded px-1 py-0.5 text-xs text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/60 min-h-0 h-6"
+          className="glass-input text-xs py-1.5 w-full min-w-0"
         >
-          {["Mandat signé", "Publié", "Sous offre", "Vendu", "Archivé"].map(s => (
-            <option key={s} value={s}>{s}</option>
-          ))}
+          {STATI.map(s => (<option key={s} value={s}>{s}</option>))}
         </select>
-        <div className="flex gap-1">
-          <button
-            className="flex-1 border border-neutral-700 rounded py-0.5 text-xs bg-neutral-800 hover:bg-neutral-700 text-white transition min-h-0 h-6"
-            onClick={() => onEdit?.(item)}
-          >
-            Modifier
+        <div className="grid grid-cols-2 gap-2">
+          <button type="button" className="glass-btn-secondary py-1.5 text-xs justify-center gap-1" onClick={() => onEdit?.(item)}>
+            <Pencil className="w-3.5 h-3.5 shrink-0" /><span>Modifier</span>
           </button>
-          <button
-            className="flex-1 border border-neutral-700 rounded py-0.5 text-xs text-red-400 bg-neutral-800 hover:bg-neutral-700 transition min-h-0 h-6"
-            onClick={() => onDelete?.(item.id)}
-          >
-            Supprimer
+          <button type="button" className="glass-btn-danger py-1.5 text-xs justify-center gap-1" onClick={() => onDelete?.(item.id)}>
+            <Trash2 className="w-3.5 h-3.5 shrink-0" /><span>Supprimer</span>
           </button>
         </div>
       </div>
-    </div>
+    </article>
   );
 }

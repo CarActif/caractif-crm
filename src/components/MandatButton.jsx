@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { supabase } from "../supabaseClient";
 import { generateMandatPdf } from "../utils/generateMandatPdf";
 
@@ -14,8 +14,63 @@ function FileTextIcon({ size = 18 }) {
   );
 }
 
-export default function MandatButton({ item }) {
+const STATUTS_SIGNATURE = {
+  en_attente: { l: "⏳ En attente de signature", c: "bg-amber-100 text-amber-800" },
+  signe: { l: "✅ Signé", c: "bg-emerald-100 text-emerald-800" },
+  refuse: { l: "❌ Refusé par le client", c: "bg-red-100 text-red-800" },
+  expire: { l: "⌛ Expiré / annulé", c: "bg-slate-200 text-slate-700" },
+  erreur: { l: "⚠️ Erreur d'envoi", c: "bg-red-100 text-red-800" },
+};
+
+export default function MandatButton({ item, compact = false }) {
   const [loading, setLoading] = useState(false);
+  const [sig, setSig] = useState(null);
+  const [envoi, setEnvoi] = useState(false);
+  const [info, setInfo] = useState("");
+
+  const chargerSignature = useCallback(async () => {
+    const { data } = await supabase.from("mandat_signatures")
+      .select("id, statut, signataire_email, test_mode, detail, envoye_le")
+      .eq("mandat_id", item.id).order("envoye_le", { ascending: false }).limit(1).maybeSingle();
+    setSig(data ?? null);
+  }, [item.id]);
+  useEffect(() => { chargerSignature(); }, [chargerSignature]);
+
+  const appelerSignature = async (body) => {
+    const { data, error } = await supabase.functions.invoke("mandat-signature", { body });
+    if (error) {
+      let msg = error.message;
+      try { const j = await error.context.json(); if (j?.error) msg = j.error; } catch { /* ignore */ }
+      throw new Error(msg);
+    }
+    return data;
+  };
+
+  const envoyerSignature = async () => {
+    setEnvoi(true); setInfo(""); setError("");
+    try {
+      const { data, error } = await supabase
+        .from("mandats")
+        .select(`id, marque, modele, vin, immatriculation, annee, kilometrage, prix_net_vendeur, commission_ttc, prix_affiche, departement, date_mandat, contacts:contact_id (nom_complet, telephone, email)`)
+        .eq("id", item.id).single();
+      if (error || !data) throw new Error(error?.message || "Données introuvables");
+      const pdf_base64 = await generateMandatPdf({ mandat: data, contact: data.contacts || {}, pourSignature: true });
+      const r = await appelerSignature({ action: "envoyer", mandat_id: item.id, pdf_base64 });
+      setInfo(r.test_mode ? "Envoyé en MODE TEST (sans valeur juridique)" : "Envoyé au client pour signature");
+      await chargerSignature();
+    } catch (e) {
+      setError(e.message || "Envoi impossible");
+      setTimeout(() => setError(""), 8000);
+    }
+    setEnvoi(false);
+  };
+
+  const telechargerSigne = async () => {
+    try {
+      const r = await appelerSignature({ action: "telecharger", signature_id: sig.id });
+      window.open(r.url, "_blank", "noopener");
+    } catch (e) { setError(e.message); setTimeout(() => setError(""), 6000); }
+  };
   const [error, setError] = useState("");
 
   const handleClick = async () => {
@@ -37,18 +92,42 @@ export default function MandatButton({ item }) {
     setLoading(false);
   };
 
+  const st = sig ? STATUTS_SIGNATURE[sig.statut] : null;
+  const peutEnvoyer = !sig || ["refuse", "expire", "erreur"].includes(sig.statut);
+
   return (
-    <div className="mb-1 flex items-center gap-2">
+    <div className={compact ? "w-full space-y-1.5" : "mb-1 flex flex-wrap items-center gap-2"}>
       <button
-        className="flex items-center gap-1 px-2 py-1 rounded bg-indigo-600 text-white text-xs font-semibold shadow hover:bg-indigo-700 disabled:opacity-60 disabled:cursor-not-allowed"
+        className={`glass-btn-primary text-xs py-1 px-2 disabled:opacity-60 disabled:cursor-not-allowed ${compact ? "w-full justify-center" : ""}`}
         onClick={handleClick}
         disabled={loading}
-        title="Générer le mandat PDF"
+        title="Télécharger le mandat en PDF"
       >
         <FileTextIcon size={16} />
-        {loading ? "Génération…" : "Générer mandat"}
+        {loading ? "Génération…" : "Générer mandat (PDF)"}
       </button>
-      {error && <span className="text-xs text-red-500 ml-1">{error}</span>}
+
+      {peutEnvoyer && (
+        <button
+          className={`glass-btn-secondary text-xs py-1 px-2 disabled:opacity-60 ${compact ? "w-full justify-center" : ""}`}
+          onClick={envoyerSignature}
+          disabled={envoi}
+          title="Envoyer le mandat au client pour signature électronique"
+        >
+          {envoi ? "Envoi…" : "✍️ Envoyer pour signature"}
+        </button>
+      )}
+
+      {st && (
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className={`text-[11px] px-2 py-0.5 rounded-full ${st.c}`}>{st.l}{sig.test_mode ? " (test)" : ""}</span>
+          {sig.statut === "signe" && <button onClick={telechargerSigne} className="text-[11px] underline text-blue-700">Télécharger le PDF signé</button>}
+          {sig.statut === "en_attente" && <button onClick={chargerSignature} className="text-[11px] underline text-slate-600">Actualiser</button>}
+          {sig.statut === "erreur" && sig.detail && <span className="text-[11px] text-red-600">{sig.detail}</span>}
+        </div>
+      )}
+      {info && <span className="text-[11px] text-emerald-700 block">{info}</span>}
+      {error && <span className="text-xs text-red-500 block">{error}</span>}
     </div>
   );
 }

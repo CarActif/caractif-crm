@@ -1,0 +1,100 @@
+-- =====================================================================
+-- Espace Gérant — Phase 2 (roadmap, pas encore câblé côté UI)
+-- À exécuter APRÈS gerant_espace_phase0_1.sql.
+-- Contrairement à la Phase 0/1, aucun écran du CRM n'utilise encore ces
+-- tables — les créer ne casse rien, mais ne rend rien "fonctionnel"
+-- tant que le code correspondant n'est pas écrit. Prêt à activer par
+-- petits lots (secteurs, puis étapes, puis garanties/financements,
+-- puis litiges) plutôt qu'en un seul bloc.
+-- =====================================================================
+
+-- ---------------------------------------------------------------------
+-- 2.1 — Secteurs régionaux (9 secteurs fixes). agents.secteur est
+-- aujourd'hui du texte libre ("(59) Gravelines et alentours") : à migrer
+-- vers cette liste fermée le jour où on active ce lot, en concertation
+-- (la liste ci-dessous est un exemple à ajuster aux vrais secteurs).
+-- ---------------------------------------------------------------------
+-- DO $$ BEGIN
+--   CREATE TYPE public.secteur_region AS ENUM (
+--     'Nord', 'Pas-de-Calais', 'Somme', 'Oise', 'Aisne',
+--     'Seine-Maritime', 'Ardennes', 'Marne', 'Autre'
+--   );
+-- EXCEPTION WHEN duplicate_object THEN NULL;
+-- END $$;
+--
+-- ALTER TABLE public.mandats
+--   ADD COLUMN IF NOT EXISTS secteur public.secteur_region;
+
+-- ---------------------------------------------------------------------
+-- 2.2 — Journal d'étapes du pipeline commercial (RDV pris → mandat
+-- signé → vente conclue), en plus des colonnes date_signature /
+-- date_publication / date_vente déjà existantes sur mandats. Une table
+-- d'événements (pas une colonne de plus) car un RDV peut être repris
+-- plusieurs fois — nécessaire pour un vrai taux de conversion par étape.
+-- ---------------------------------------------------------------------
+-- CREATE TABLE IF NOT EXISTS public.mandat_etapes (
+--   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+--   mandat_id uuid REFERENCES public.mandats(id) ON DELETE CASCADE,
+--   contact_id uuid REFERENCES public.contacts(id) ON DELETE SET NULL,
+--   etape text NOT NULL CHECK (etape IN ('rdv_pris', 'rdv_realise', 'mandat_signe', 'mandat_publie', 'vente_conclue')),
+--   horodatage timestamptz NOT NULL DEFAULT now(),
+--   agent_id uuid REFERENCES public.agents(id) ON DELETE SET NULL
+-- );
+--
+-- ALTER TABLE public.mandat_etapes ENABLE ROW LEVEL SECURITY;
+-- CREATE POLICY "mandat_etapes_select_authenticated" ON public.mandat_etapes
+--   FOR SELECT TO authenticated USING (true);
+-- CREATE POLICY "mandat_etapes_insert_authenticated" ON public.mandat_etapes
+--   FOR INSERT TO authenticated WITH CHECK (true);
+
+-- ---------------------------------------------------------------------
+-- 2.3 — Garanties mécaniques / financements acheteur en attente de
+-- validation gérant (file d'attente, point 6).
+-- ---------------------------------------------------------------------
+-- CREATE TABLE IF NOT EXISTS public.garanties (
+--   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+--   mandat_id uuid REFERENCES public.mandats(id) ON DELETE CASCADE,
+--   type text,
+--   montant numeric(10,2),
+--   statut text NOT NULL DEFAULT 'en_attente' CHECK (statut IN ('en_attente', 'validee', 'refusee')),
+--   validated_by uuid REFERENCES public.agents(id) ON DELETE SET NULL,
+--   validated_at timestamptz,
+--   created_by uuid REFERENCES public.agents(id) ON DELETE SET NULL,
+--   created_at timestamptz NOT NULL DEFAULT now()
+-- );
+--
+-- CREATE TABLE IF NOT EXISTS public.financements (
+--   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+--   mandat_id uuid REFERENCES public.mandats(id) ON DELETE CASCADE,
+--   organisme text,
+--   montant numeric(10,2),
+--   statut text NOT NULL DEFAULT 'en_attente' CHECK (statut IN ('en_attente', 'valide', 'refuse')),
+--   validated_by uuid REFERENCES public.agents(id) ON DELETE SET NULL,
+--   validated_at timestamptz,
+--   created_by uuid REFERENCES public.agents(id) ON DELETE SET NULL,
+--   created_at timestamptz NOT NULL DEFAULT now()
+-- );
+--
+-- (RLS à écrire dans le même esprit que objectifs_ventes : lecture large,
+-- validation réservée au gérant via is_gerant().)
+
+-- ---------------------------------------------------------------------
+-- 2.4 — Litiges / tickets SAV nécessitant un arbitrage gérant.
+-- ---------------------------------------------------------------------
+-- CREATE TABLE IF NOT EXISTS public.litiges (
+--   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+--   mandat_id uuid REFERENCES public.mandats(id) ON DELETE SET NULL,
+--   contact_id uuid REFERENCES public.contacts(id) ON DELETE SET NULL,
+--   description text NOT NULL,
+--   statut text NOT NULL DEFAULT 'ouvert' CHECK (statut IN ('ouvert', 'en_cours', 'resolu')),
+--   created_by uuid REFERENCES public.agents(id) ON DELETE SET NULL,
+--   created_at timestamptz NOT NULL DEFAULT now(),
+--   resolved_at timestamptz
+-- );
+
+-- ---------------------------------------------------------------------
+-- 2.5 — Notifications : nécessite un provider email externe (ex: Resend)
+-- + une Edge Function Supabase déclenchée par un trigger sur insertion
+-- dans garanties/financements/litiges avec statut 'en_attente'. Chantier
+-- séparé, pas seulement du SQL — à cadrer à part quand ce lot démarre.
+-- ---------------------------------------------------------------------

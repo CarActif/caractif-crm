@@ -13,9 +13,9 @@ import VehicleCard from "./VehicleCard";
  */
 export default function StageColumn({ stage, vehicles, loading, error, dndEnabled, onMoveVehicle, onDelete, onStatutChange, statuts, updatingId }) {
   return (
-    <section className="min-w-[280px] max-w-xs flex-1 bg-white dark:bg-gray-900 rounded shadow p-2 flex flex-col">
+    <section className="glass-column min-w-[280px] max-w-xs flex-1">
       <header className="mb-2 flex items-center justify-between">
-        <h2 className="font-semibold text-base" id={`stage-${stage}`}>{stage} <span className="text-xs text-gray-500">({vehicles.length})</span></h2>
+        <h2 className="font-semibold text-base text-slate-900" id={`stage-${stage}`}>{stage} <span className="text-xs glass-muted">({vehicles.length})</span></h2>
       </header>
       {loading ? (
         <div className="flex-1 flex items-center justify-center text-gray-400">Chargement…</div>

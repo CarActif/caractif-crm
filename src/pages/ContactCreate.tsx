@@ -49,9 +49,9 @@ export default function ContactCreatePage() {
   const emailValid = !form.email || /^\S+@\S+\.\S+$/.test(form.email);
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-slate-100 to-slate-300 py-8">
-      <div className="w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-200 p-8">
-        <h1 className="text-2xl font-bold mb-6 text-slate-800">Nouveau contact</h1>
+    <div className="glass-page flex flex-col items-center justify-center py-8">
+      <div className="w-full max-w-2xl glass-card p-8">
+        <h1 className="glass-heading mb-6">Nouveau contact</h1>
   {/* Les notifications sont maintenant gérées par SweetAlert2 */}
         <form onSubmit={handleSubmit} autoComplete="off" className="space-y-8">
           <section>
@@ -151,7 +151,7 @@ export default function ContactCreatePage() {
           <div className="flex justify-end gap-4 mt-8">
             <button
               type="button"
-              className="transition-all duration-200 px-8 py-3 rounded-full font-bold text-lg border-2 border-rose-400 bg-gradient-to-r from-rose-100 to-rose-300 text-rose-700 shadow-lg hover:from-rose-200 hover:to-rose-400 hover:text-white hover:bg-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-400 focus:ring-offset-2"
+              className="glass-btn-danger px-8 py-3 text-base"
               onClick={() => navigate('/contact')}
               disabled={loading}
             >
@@ -159,7 +159,7 @@ export default function ContactCreatePage() {
             </button>
             <button
               type="submit"
-              className="transition-all duration-200 px-8 py-3 rounded-full font-bold text-lg border-2 border-emerald-400 bg-gradient-to-r from-emerald-100 to-emerald-300 text-emerald-700 shadow-lg hover:from-emerald-200 hover:to-emerald-400 hover:text-white hover:bg-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2"
+              className="glass-btn-primary px-8 py-3 text-base"
               disabled={Boolean(loading || !form.nom_complet || (form.email && !emailValid) || (form.iban && !ibanValid) || (form.bic && !bicValid))}
             >
               {loading ? <span className="loading loading-spinner loading-xs" /> : 'Créer'}

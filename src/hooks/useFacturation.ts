@@ -1,10 +1,22 @@
 import { useMemo } from 'react';
 import { supabase } from "@/supabaseClient";
 import { fetchMesVehicules } from "@/lib/fetchMesVehicules";
-import { toHT, computeCommissionProgressive } from "@/lib/commission";
+import { enrichirMandatCommission, agregerFacturation } from "@/lib/commission";
+import { enrichValidationRequise } from "@/lib/commissionForm";
+import { MANDAT_FACTURATION_SELECT } from "@/lib/mandatSelect";
+import { isDateVenteInPeriod } from "@/lib/mandatDates";
 import { useQuery } from '@tanstack/react-query';
 
-
+/** Mandats dont la date_vente tombe dans la période [startDate, endDate). */
+export function filterMandatsByVentePeriod(
+  rows: any[],
+  startDate: string,
+  endDate: string
+) {
+  return (rows ?? []).filter((row) =>
+    isDateVenteInPeriod(row.date_vente, startDate, endDate)
+  );
+}
 
 export async function fetchSoldMandates(
   startDate: string,
@@ -12,55 +24,41 @@ export async function fetchSoldMandates(
   userId?: string,
   isAdmin = false
 ) {
-  let data = [];
+  let data: any[] = [];
+
   if (!isAdmin) {
-    // Utilisateur standard : on utilise fetchMesVehicules (filtrage user_id)
-    data = await fetchMesVehicules();
+    const all = await fetchMesVehicules();
+    data = filterMandatsByVentePeriod(all, startDate, endDate);
   } else {
-    // Admin : accès à tout
     const res = await supabase
       .from('mandats')
-      .select('id, modele, commission_ttc, date_vente, statut, agent_id, photo_url')
-      .in('statut', ['Vendu', 'Archivé'])
+      .select(MANDAT_FACTURATION_SELECT)
       .not('date_vente', 'is', null)
       .gte('date_vente', startDate)
       .lt('date_vente', endDate);
     if (res.error) throw res.error;
-    data = res.data ?? [];
+    data = filterMandatsByVentePeriod(res.data ?? [], startDate, endDate);
   }
-  // Exclure toute ligne avec date_vente NULL ou statut non attendu (sécurité)
-  const filtered = (data ?? []).filter(
-    (row) => row.date_vente !== null && ["Vendu", "Archivé"].includes(row.statut)
-      && row.date_vente >= startDate && row.date_vente < endDate
-  );
-  return filtered;
+
+  return data;
 }
 
-export function mapRowsToHT(rows: any[]) {
-  return rows.map(r => ({
-    ...r,
-    commission_ht: Number(r.commission_ttc ?? 0) / 1.2,
-  }));
+export function mapRowsEnrichis(rows: any[]) {
+  return rows.map((r) => enrichirMandatCommission(enrichValidationRequise(r)));
 }
 
-export function aggregateTotals(rows: any[]) {
-  const totalTTC = rows.reduce((s, r) => s + Number(r.commission_ttc ?? 0), 0);
-  const totalHT  = rows.reduce((s, r) => s + Number(r.commission_ht ?? 0), 0);
-  const caHT     = totalHT;
-  const montantCommercial = computeCommissionProgressive(caHT);
-  // Ajout du console.log demandé
-  console.log('[Facturation]', {
-    nbLignes: rows.length,
-    totalTTC: Number(totalTTC.toFixed(2)),
-    totalHT: Number(totalHT.toFixed(2)),
-    caHT: Number(caHT.toFixed(2)),
-    montantCommercial
-  });
+export function aggregateTotals(rows: ReturnType<typeof enrichirMandatCommission>[]) {
+  const agg = agregerFacturation(rows);
   return {
-    totalTTC: Number(totalTTC.toFixed(2)),
-    totalHT: Number(totalHT.toFixed(2)),
-    caHT: Number(caHT.toFixed(2)),
-    montantCommercial,
+    totalCommissionTtc: agg.totalCommissionSaisieTtc,
+    totalCaHt: agg.totalCaHt,
+    totalCommissionCommercialeHt: agg.totalCommissionCommercialeHt,
+    totalCommissionSaisieHt: agg.totalCommissionSaisieHt,
+    totalCommissionBaremeHt: agg.totalCommissionBaremeHt,
+    totalCommissionBaremeTtc: agg.totalCommissionBaremeTtc,
+    tauxEffectifHt: agg.tauxEffectifHt,
+    validationsRequises: agg.validationsRequises,
+    nbVentes: agg.nbVentes,
   };
 }
 
@@ -75,8 +73,8 @@ export function useFacturation(
     queryFn: () => fetchSoldMandates(startDate, endDate, userId, isAdmin),
   });
 
-  const rowsWithHT = useMemo(() => (data ? mapRowsToHT(data) : []), [data]);
-  const totals = useMemo(() => aggregateTotals(rowsWithHT), [rowsWithHT]);
+  const rows = useMemo(() => (data ? mapRowsEnrichis(data) : []), [data]);
+  const totals = useMemo(() => aggregateTotals(rows), [rows]);
 
-  return { rows: rowsWithHT, totals, isLoading, error };
+  return { rows, totals, isLoading, error };
 }

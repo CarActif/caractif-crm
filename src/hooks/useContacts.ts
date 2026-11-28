@@ -1,11 +1,6 @@
 import { useState, useCallback } from 'react';
-import { createClient } from '@supabase/supabase-js';
 import { Contact, Mandate, MandateContact } from '../types/contact';
-
-const supabase = createClient(
-  import.meta.env.VITE_SUPABASE_URL!,
-  import.meta.env.VITE_SUPABASE_ANON_KEY!
-);
+import { supabase } from '../supabaseClient';
 
 export function useContacts({
   search = '',

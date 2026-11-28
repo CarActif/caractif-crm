@@ -7,8 +7,7 @@ import { fetchMesVehicules } from "../lib/fetchMesVehicules";
 import VehicleCard from "./VehicleCard";
 import { useNavigate } from "react-router-dom";
 
-const STATI = ["Mandat signé","Publié","Sous offre","Vendu","Archivé"];
-const eur = n => Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(Number(n||0));
+const STATI = ["Mandat signé","Publié","Sous offre","Paiement en séquestre","Vendu","Livré / garantie activée","Archivé","Retiré"];
 
 export default function VehicleList() {
   const [mandats, setMandats] = useState([]);
@@ -32,20 +31,25 @@ export default function VehicleList() {
     fetchMandats();
   }, []);
 
-  // Group by statut
   const itemsByStatut = STATI.reduce((acc, s) => {
     acc[s] = [];
     return acc;
   }, {});
   (mandats || []).forEach(m => {
     if (STATI.includes(m.statut)) itemsByStatut[m.statut].push(m);
-    else itemsByStatut[STATI[0]].push(m); // fallback
+    else itemsByStatut[STATI[0]].push(m);
   });
 
-  // Actions
   const handleStatus = async (id, value) => {
-    setUpdating(id);
     const old = mandats.find(m => m.id === id);
+    const bloque = ["Publié", "Sous offre", "Vendu"];
+    if (bloque.includes(value) && old?.validation_requise && !old?.validated_at) {
+      alert(
+        `Impossible de passer ce mandat en "${value}" : la commission diffère du barème et doit d'abord être validée par le gérant.`
+      );
+      return;
+    }
+    setUpdating(id);
     setMandats(mandats => mandats.map(m => m.id === id ? { ...m, statut: value } : m));
     const { error } = await supabase.from('mandats').update({ statut: value }).eq('id', id);
     if (error) {
@@ -65,32 +69,49 @@ export default function VehicleList() {
     const { error } = await supabase.from('mandats').delete().eq('id', id);
     if (error) {
       alert("Erreur lors de la suppression");
-      // Optionally, refetch or rollback
     }
   };
 
+  const [voirArchives, setVoirArchives] = useState(false);
+  const PRINCIPAUX = STATI.slice(0, 6);
+  const colonnes = voirArchives ? STATI : PRINCIPAUX;
+  const nbArchives = (itemsByStatut["Archivé"]?.length || 0) + (itemsByStatut["Retiré"]?.length || 0);
+  const POINT = {
+    "Mandat signé": "bg-slate-400", "Publié": "bg-blue-500", "Sous offre": "bg-amber-500",
+    "Paiement en séquestre": "bg-violet-500", "Vendu": "bg-emerald-500", "Livré / garantie activée": "bg-teal-500",
+    "Archivé": "bg-slate-300", "Retiré": "bg-red-400",
+  };
+
   return (
-    <div className="px-4 pb-6 min-h-[100vh]" style={{ background: '#f8f6f0' }}>
-      <div>
-        <h1 className="text-xl font-semibold mb-2" style={{ color: '#111' }}>Mes mandats</h1>
+    <div className="glass-page">
+      <div className="px-4 md:px-6 py-4 space-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h1 className="glass-heading">Mes mandats</h1>
+            <p className="text-sm glass-muted">{mandats.length} véhicule{mandats.length > 1 ? "s" : ""} · glisse horizontalement pour voir toutes les étapes</p>
+          </div>
+          <button type="button" onClick={() => setVoirArchives(v => !v)} className="glass-btn-secondary text-sm px-3 py-1.5">
+            {voirArchives ? "Masquer" : "Afficher"} archivés / retirés{nbArchives ? ` (${nbArchives})` : ""}
+          </button>
+        </div>
         {loading ? (
           <div className="text-gray-400 italic text-center py-8">Chargement…</div>
         ) : error ? (
           <div className="text-red-500 italic text-center py-8">Erreur : {error}</div>
         ) : (
-          <div className="grid gap-3 md:grid-cols-5 grid-flow-col auto-cols-[minmax(210px,1fr)] overflow-x-auto md:overflow-visible">
-            {STATI.map(statut => (
-              <section
-                key={statut}
-                className="min-w-[210px] max-w-[320px] flex flex-col gap-1 bg-neutral-900/90 rounded-lg border border-white/5 p-2 shadow"
-              >
-                <header className="flex items-center justify-between px-1 py-2 rounded-t-xl bg-neutral-800/90">
-                  <h3 className="font-semibold text-sm text-white drop-shadow">{statut}</h3>
-                  <span className="text-xs px-2 py-0.5 rounded-full bg-indigo-600 text-white font-bold shadow">{itemsByStatut[statut]?.length || 0}</span>
+          <div className="flex gap-4 overflow-x-auto pb-4 items-start snap-x">
+            {colonnes.map(statut => (
+              <section key={statut} className="mandate-column !w-[310px] shrink-0 snap-start max-h-[calc(100vh-11rem)]">
+                <header className="sticky top-0 z-10">
+                  <h3 className="font-semibold text-sm text-slate-900 flex items-center gap-2 min-w-0">
+                    <span className={`h-2.5 w-2.5 rounded-full shrink-0 ${POINT[statut]}`} />
+                    <span className="truncate">{statut}</span>
+                  </h3>
+                  <span className="glass-badge shrink-0">{itemsByStatut[statut]?.length || 0}</span>
                 </header>
-                <div className="flex flex-col gap-3">
+                <div className="flex flex-col gap-3 flex-1 overflow-y-auto pr-1">
                   {itemsByStatut[statut].length === 0 ? (
-                    <div className="opacity-60 text-xs">Aucun véhicule</div>
+                    <div className="text-sm glass-muted text-center py-6 border border-dashed border-slate-200 rounded-xl">Aucun véhicule</div>
                   ) : (
                     itemsByStatut[statut].map(m => (
                       <VehicleCard

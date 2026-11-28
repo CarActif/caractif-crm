@@ -2,12 +2,446 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  font-family: 'Inter', sans-serif;
-  background-color: #f8f5f0;
-  color: #1a1a1a;
+@layer base {
+  :root {
+    --ui-bg: #e8edf4;
+    --ui-text: #0f172a;
+    --ui-text-secondary: #475569;
+    --ui-heading: #0f172a;
+    --ui-accent-from: #3b82f6;
+    --ui-accent-to: #4f46e5;
+    --ui-commission-bg: rgb(236 253 245 / 0.65);
+    --ui-commission-text: #047857;
+    --ui-commission-border: rgb(167 243 208 / 0.5);
+    --ui-alert-bg: rgb(255 247 237 / 0.72);
+    --ui-alert-text: #9a3412;
+    --ui-alert-border: rgb(254 215 170 / 0.55);
+    --ui-radius: 20px;
+    --ui-transition: all 0.3s ease-out;
+  }
+
+  html {
+    @apply antialiased;
+  }
+
+  body {
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+      sans-serif;
+    color: var(--ui-text);
+    min-height: 100vh;
+    background-color: var(--ui-bg);
+    background-image:
+      radial-gradient(ellipse 90% 70% at 0% 0%, rgb(147 197 253 / 0.45), transparent 50%),
+      radial-gradient(ellipse 80% 60% at 100% 0%, rgb(196 181 253 / 0.4), transparent 48%),
+      radial-gradient(ellipse 70% 50% at 50% 100%, rgb(186 230 253 / 0.35), transparent 55%),
+      linear-gradient(160deg, #eef2ff 0%, #f0f9ff 40%, #f8fafc 100%);
+    background-attachment: fixed;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-semibold text-slate-900 tracking-tight;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  a.glass-nav-link,
+  .glass-interactive {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  button:not(:disabled):active,
+  [role="button"]:not(:disabled):active,
+  .glass-interactive:active {
+    @apply scale-[0.97];
+  }
+
+  button:disabled:active {
+    transform: none;
+  }
 }
 
-.input {
-  @apply p-2 border rounded w-full;
+@layer components {
+  /* —— Surface flottante (VisionOS) —— */
+  .glass-surface {
+    @apply relative border border-white/40 bg-white/40 backdrop-blur-2xl backdrop-saturate-150 rounded-2xl;
+    @apply shadow-[0_20px_50px_rgba(0,0,0,0.1)] transition-all duration-300 ease-out;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .glass-surface::before {
+    content: "";
+    @apply absolute inset-0 rounded-2xl border border-white/20 pointer-events-none;
+  }
+
+  .glass-interactive {
+    @apply hover:bg-white/80 hover:border-blue-400/50 active:scale-[0.97];
+  }
+
+  @keyframes glass-rise {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+
+  .glass-animate-in {
+    animation: glass-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both,
+      float 6s ease-in-out 0.45s infinite;
+  }
+
+  /* —— Layout —— */
+  .liquid-glass-canvas {
+    min-height: 100svh;
+  }
+
+  .glass-page {
+    @apply min-h-screen px-4 py-6 md:px-6;
+  }
+
+  .glass-page-inner {
+    @apply max-w-7xl mx-auto space-y-4;
+  }
+
+  .glass-page-inner > .glass-card,
+  .glass-page-inner > .glass-kpi,
+  .glass-page-inner > section.glass-card,
+  .glass-page-inner > div.glass-card {
+    @apply glass-animate-in;
+  }
+
+  .glass-page-inner > *:nth-child(1) {
+    animation-delay: 0.03s;
+  }
+  .glass-page-inner > *:nth-child(2) {
+    animation-delay: 0.06s;
+  }
+  .glass-page-inner > *:nth-child(3) {
+    animation-delay: 0.09s;
+  }
+  .glass-page-inner > *:nth-child(4) {
+    animation-delay: 0.12s;
+  }
+  .glass-page-inner > *:nth-child(5) {
+    animation-delay: 0.15s;
+  }
+  .glass-page-inner > *:nth-child(n + 6) {
+    animation-delay: 0.18s;
+  }
+
+  .glass-heading {
+    @apply text-2xl font-semibold tracking-tight text-slate-900;
+  }
+
+  .glass-heading-accent {
+    @apply font-semibold text-blue-600;
+  }
+
+  .glass-muted {
+    @apply text-slate-600;
+  }
+
+  .text-title {
+    @apply font-semibold text-slate-900;
+  }
+
+  .text-body {
+    @apply text-slate-600;
+  }
+
+  /* —— Cartes —— */
+  .glass-card {
+    @apply glass-surface;
+  }
+
+  /* Pas de double flottement pour cartes imbriquées */
+  .glass-card .glass-card {
+    animation: none;
+  }
+
+  .glass-card-interactive {
+    @apply glass-interactive cursor-pointer;
+  }
+
+  .glass-card-interactive:hover {
+    @apply bg-white/55 border-blue-400/50;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
+    transform: translateY(-3px);
+    animation-play-state: paused;
+  }
+
+  .glass-card-interactive:active {
+    transform: scale(0.97);
+    animation-play-state: paused;
+  }
+
+  .glass-column {
+    @apply glass-card p-3 min-w-[240px] flex flex-col gap-3;
+  }
+
+  /* —— Cartes mandats (page Mes mandats) — compactes —— */
+  .mandate-column {
+    @apply glass-card p-3 min-w-0 flex flex-col gap-2;
+    border-width: 0.5px;
+    @apply border-slate-100/70;
+  }
+
+  .mandate-column > header {
+    @apply flex items-center justify-between gap-2 pb-2 mb-0.5 border-b border-slate-100/80;
+  }
+
+  .mandate-card {
+    @apply glass-card glass-card-interactive flex flex-col gap-2 w-full min-w-0 overflow-hidden p-4;
+    border-width: 0.5px;
+    @apply border-slate-100/70;
+  }
+
+  .mandate-card::before {
+    border-width: 0.5px;
+    @apply border-white/15;
+  }
+
+  .mandate-card .mandate-card-meta {
+    @apply flex flex-col gap-1 min-w-0;
+  }
+
+  .mandate-card .mandate-card-actions {
+    @apply flex flex-col gap-2 w-full min-w-0 pt-1 mt-auto;
+  }
+
+  .glass-row {
+    @apply rounded-xl px-2 py-2 glass-interactive;
+  }
+
+  .glass-row:hover {
+    @apply bg-white/80;
+  }
+
+  /* —— Modales —— */
+  .glass-overlay {
+    @apply fixed inset-0 bg-slate-900/25 backdrop-blur-md backdrop-saturate-150 flex items-center justify-center z-50 p-4;
+  }
+
+  .glass-modal {
+    @apply glass-surface p-6 w-full max-h-[95vh] overflow-auto;
+    animation: none;
+  }
+
+  /* —— Navigation —— */
+  .glass-sidebar {
+    @apply bg-white/50 backdrop-blur-2xl backdrop-saturate-150 border-r border-white/20;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.04);
+  }
+
+  .glass-nav-link {
+    @apply relative flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-600 transition-all duration-300 ease-out;
+  }
+
+  .glass-nav-link:hover {
+    @apply text-slate-900;
+  }
+
+  .glass-nav-link-active {
+    @apply text-blue-700 font-semibold;
+  }
+
+  .glass-nav-link-active:hover {
+    @apply bg-transparent;
+  }
+
+  /* —— Formulaires —— */
+  .glass-input,
+  .input,
+  .input.input-bordered,
+  textarea.input {
+    @apply w-full rounded-xl py-2 px-3 text-sm text-slate-900;
+    @apply bg-white/45 backdrop-blur-xl backdrop-saturate-150 border border-white/25;
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .glass-input:hover,
+  .input:hover,
+  textarea.input:hover {
+    @apply bg-white/60 hover:border-blue-400/30;
+  }
+
+  .glass-input:focus,
+  .input:focus,
+  textarea.input:focus {
+    @apply outline-none bg-white/75 border-blue-400/50;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  }
+
+  .glass-input-readonly {
+    @apply bg-white/30 text-slate-600;
+  }
+
+  .glass-label,
+  .label {
+    @apply block text-sm font-medium mb-1 text-slate-900;
+  }
+
+  select.glass-input,
+  select.input {
+    @apply cursor-pointer;
+  }
+
+  /* —— Boutons accent (gradient bleu → indigo) —— */
+  .glass-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white;
+    @apply bg-gradient-to-br from-blue-500 to-indigo-600 border border-white/25;
+    @apply shadow-[0_4px_16px_rgba(59,130,246,0.35)] transition-all duration-300 ease-out;
+    @apply hover:from-blue-600 hover:to-indigo-700 hover:shadow-[0_6px_24px_rgba(59,130,246,0.45)];
+    @apply active:scale-[0.97];
+  }
+
+  .glass-btn-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  .glass-btn-primary:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .glass-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-slate-800;
+    @apply bg-white/50 backdrop-blur-2xl backdrop-saturate-150 border border-white/20;
+    @apply shadow-[0_4px_20px_rgba(0,0,0,0.05)] glass-interactive;
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .glass-btn-secondary:hover:not(:disabled) {
+    @apply text-slate-900;
+  }
+
+  .glass-btn-danger {
+    @apply glass-btn-secondary border-red-200/40 text-red-700;
+  }
+
+  .glass-btn-danger:hover:not(:disabled) {
+    @apply bg-red-50/70 border-red-300/50 text-red-800;
+  }
+
+  /* —— Finances —— */
+  .text-commission {
+    color: var(--ui-commission-text);
+  }
+
+  .text-commission-glow {
+    @apply font-extrabold;
+    color: var(--ui-commission-text);
+  }
+
+  .glass-commission-panel {
+    @apply backdrop-blur-xl backdrop-saturate-150 rounded-xl;
+    background: var(--ui-commission-bg);
+    border: 1px solid var(--ui-commission-border);
+    color: var(--ui-commission-text);
+  }
+
+  .glass-commission-chip {
+    @apply inline-flex items-center rounded-lg px-2.5 py-1 text-sm font-semibold;
+    @apply backdrop-blur-xl backdrop-saturate-150;
+    background: var(--ui-commission-bg);
+    color: var(--ui-commission-text);
+    border: 1px solid var(--ui-commission-border);
+  }
+
+  /* —— Alertes —— */
+  .glass-alert-validation {
+    @apply rounded-xl px-4 py-3 text-sm backdrop-blur-xl backdrop-saturate-150 transition-all duration-300 ease-out;
+    background: var(--ui-alert-bg);
+    border: 1px solid var(--ui-alert-border);
+    color: var(--ui-alert-text);
+  }
+
+  /* —— KPI & tableaux —— */
+  .glass-kpi {
+    @apply glass-card p-4 flex flex-col items-center text-center;
+  }
+
+  .glass-kpi-value {
+    @apply text-2xl sm:text-3xl font-extrabold text-emerald-700;
+  }
+
+  .glass-table {
+    @apply w-full text-sm text-slate-600;
+  }
+
+  .glass-table th {
+    @apply text-left px-2 py-2 font-semibold text-slate-900 bg-white/35 backdrop-blur-xl;
+    border-bottom: 1px solid rgb(255 255 255 / 0.25);
+  }
+
+  .glass-table td {
+    @apply px-2 py-2 text-slate-600;
+    border-bottom: 1px solid rgb(255 255 255 / 0.2);
+  }
+
+  .glass-table-row {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .glass-table-row:hover {
+    @apply bg-white/50;
+  }
+
+  .glass-mandat-row {
+    @apply glass-surface glass-interactive rounded-xl p-4 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 cursor-pointer;
+  }
+
+  .glass-mandat-row:hover {
+    @apply bg-white/55 border-blue-400/40;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
+    animation-play-state: paused;
+  }
+
+  .glass-mandat-row:active {
+    animation-play-state: paused;
+  }
+
+  .glass-badge {
+    @apply text-xs rounded-full px-2 py-0.5 font-semibold backdrop-blur-xl;
+    @apply bg-blue-50/70 text-blue-700 border border-blue-200/40;
+  }
+
+  .glass-badge-alert {
+    @apply text-xs rounded-full px-2 py-0.5 font-semibold backdrop-blur-xl;
+    background: var(--ui-alert-bg);
+    color: var(--ui-alert-text);
+    border: 1px solid var(--ui-alert-border);
+  }
+
+  .glass-topbar {
+    @apply bg-white/50 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/20;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  }
+
+  .glass-toast {
+    @apply fixed top-4 right-4 z-[9999] px-4 py-2.5 rounded-xl text-white text-sm font-medium;
+    @apply backdrop-blur-2xl backdrop-saturate-150 border border-white/20 transition-all duration-300 ease-out;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  }
+
+  .btn.btn-primary {
+    @apply glass-btn-primary w-full;
+  }
 }

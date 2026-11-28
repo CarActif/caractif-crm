@@ -1,0 +1,7 @@
+# Configuration Supabase — voir https://supabase.com/docs/guides/cli/config
+
+[project]
+id = "tylvvlzyqiafqgptqxdr"
+
+[functions.photoroom-remove-bg]
+verify_jwt = true

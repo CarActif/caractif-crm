@@ -58,15 +58,15 @@ export default function ContactPage() {
   const handleCloseLinker = () => setShowLinker(false);
 
   return (
-    <div className="min-h-screen w-full flex flex-col justify-start items-center bg-background">
-      <div className="w-full max-w-7xl mx-auto p-2 sm:p-6">
+    <div className="glass-page w-full flex flex-col justify-start items-center">
+      <div className="glass-page-inner w-full p-2 sm:p-6">
         {/* Header harmonisé */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 mt-2">
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-black tracking-wide text-center sm:text-left flex-1">
+          <h1 className="glass-heading text-2xl sm:text-3xl text-center sm:text-left flex-1">
             Carnet de contacts
           </h1>
           <button
-            className="bg-blue-700 hover:bg-blue-800 text-black font-bold px-6 py-2 rounded-xl shadow-lg transition-all duration-200 text-lg flex items-center gap-2 min-w-[180px] justify-center border border-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-400"
+            className="glass-btn-primary text-base px-6 py-2 min-w-[180px]"
             onClick={handleNewContact}
           >
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5">
@@ -76,9 +76,9 @@ export default function ContactPage() {
           </button>
         </div>
         {/* Search & Filters harmonisé */}
-        <div className="rounded-2xl border-2 border-gray-200 dark:border-gray-700 bg-card bg-neutral-50 dark:bg-neutral-900 shadow-lg md:shadow-2xl px-4 py-3 mb-6 flex flex-col sm:flex-row gap-3 items-center w-full">
+        <div className="glass-card px-4 py-3 mb-6 flex flex-col sm:flex-row gap-3 items-center w-full">
           <input
-            className="input input-bordered w-full sm:w-[350px] max-w-lg text-base px-4 py-2 rounded-lg border-2 border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-150"
+            className="glass-input w-full sm:w-[350px] max-w-lg text-base"
             placeholder="Recherche (nom, téléphone, email, société)"
             value={search}
             onChange={e => setSearch(e.target.value)}
@@ -88,7 +88,7 @@ export default function ContactPage() {
           {/* TODO: Add filter components here */}
         </div>
         {/* Table harmonisée dans une card */}
-        <div className="rounded-2xl border-2 border-gray-200 dark:border-gray-700 bg-card bg-neutral-50 dark:bg-neutral-900 shadow-lg md:shadow-2xl p-4 mb-6">
+        <div className="glass-card p-4 mb-6">
           <ContactTable
             contacts={contacts}
             setContacts={setContacts}
@@ -106,7 +106,7 @@ export default function ContactPage() {
           />
         </div>
         {toast && (
-          <div className={`fixed top-4 right-4 z-[9999] px-4 py-2 rounded shadow-lg text-white ${toast.type === 'error' ? 'bg-red-500' : 'bg-green-600'}`}>{toast.msg}</div>
+          <div className={`glass-toast ${toast.type === 'error' ? 'bg-red-500/90' : 'bg-emerald-600/90'}`}>{toast.msg}</div>
         )}
         {/* Modals & Drawers */}
         {showForm && (

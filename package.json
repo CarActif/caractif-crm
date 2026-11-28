@@ -12,6 +12,7 @@
     "@types/recharts": "^1.8.29",
     "@vitejs/plugin-react": "^4.1.0",
     "dayjs": "^1.11.18",
+    "framer-motion": "^12.40.0",
     "lucide-react": "^0.468.0",
     "pdfmake": "^0.2.20",
     "react": "^18.2.0",

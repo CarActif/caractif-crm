@@ -32,7 +32,7 @@ interface VehiclePickerProps {
 function VehiclePicker({ value, onChange, options }: VehiclePickerProps) {
   return (
     <select
-      className="w-full p-2 rounded border"
+      className="w-full p-2 rounded-xl glass-input"
       value={value ? value.id : ''}
       onChange={e => {
         const found = options.find(v => v.id === e.target.value);
@@ -71,7 +71,7 @@ function VehicleForm({ vehicle, readOnly }: VehicleFormProps) {
     { key: 'prix_affiche', label: 'Prix affiché', type: 'number' },
   ];
   return (
-    <div className="card rounded-2xl border bg-card shadow-md p-4 grid grid-cols-1 gap-3">
+    <div className="card glass-card p-4 grid grid-cols-1 gap-3">
       {fields.map(({ key, label, type, customValue }) => (
         <div key={key}>
           <label className="block text-xs font-bold mb-1" htmlFor={key}>{label}</label>
@@ -146,7 +146,7 @@ function ComparatifsTable({ comparatifs, setComparatifs, prix_affiche, marqueMod
   return (
     <>
       {/* Mini-formulaire d'ajout */}
-      <form className="card rounded-2xl border bg-card shadow-md p-4 grid grid-cols-1 gap-3" onSubmit={handleAdd} autoComplete="off">
+      <form className="glass-card p-4 grid grid-cols-1 gap-3" onSubmit={handleAdd} autoComplete="off">
         <div>
           <label className="block text-xs font-bold mb-1" htmlFor="marqueModele">Marque/Modèle</label>
           <input
@@ -192,7 +192,7 @@ function ComparatifsTable({ comparatifs, setComparatifs, prix_affiche, marqueMod
             required
           />
         </div>
-        <button type="submit" className="btn min-h-[44px] mt-2">Ajouter à la comparaison</button>
+        <button type="submit" className="glass-btn-primary min-h-[44px] mt-2 w-full sm:w-auto">Ajouter à la comparaison</button>
       </form>
 
       {/* Tableau des comparatifs déplacé en bas de page */}
@@ -228,7 +228,7 @@ function ExportCSV({ vehicle, comparatifs, resume }: ExportCSVProps) {
     a.click();
     URL.revokeObjectURL(url);
   };
-  return <button className="btn mt-4" onClick={handleExport}>Exporter CSV</button>;
+  return <button className="glass-btn-secondary mt-4" onClick={handleExport}>Exporter CSV</button>;
 }
 
 // Page principale
@@ -330,8 +330,8 @@ export default function Estimation() {
   };
 
   return (
-    <div className="p-4 max-w-5xl mx-auto">
-      <h1 className="text-2xl font-bold mb-4">Estimation</h1>
+    <div className="glass-page glass-page-inner max-w-5xl mx-auto">
+      <h1 className="glass-heading mb-4">Estimation</h1>
       <div className="mb-4">
         <VehiclePicker value={selected} onChange={setSelected} options={mandats} />
       </div>
@@ -343,7 +343,7 @@ export default function Estimation() {
 
       {/* Tableau des comparatifs tout en bas */}
       <div className="overflow-x-auto mt-6">
-        <div className="rounded-2xl border-2 border-gray-200 dark:border-gray-700 bg-card bg-neutral-50 dark:bg-neutral-900 shadow-lg md:shadow-2xl p-4">
+        <div className="glass-card p-4">
           <table className="w-full text-sm border-collapse">
             <thead>
               <tr className="bg-muted/30">
@@ -400,7 +400,7 @@ export default function Estimation() {
                     <td className={`px-4 py-2 border-b align-middle text-right ${scoreColor}`}>{Math.round(row.score)}%</td>
                     <td className="px-4 py-2 border-b align-middle text-center">
                       {isBase ? <span className="text-xs text-gray-400">Référence</span> : (
-                        <button className="btn btn-xs min-h-[32px] bg-red-100 text-red-700 rounded-full px-3" onClick={()=>setComparatifs(comparatifs.filter((_, j) => j!==i-1))} aria-label="Supprimer">Supprimer</button>
+                        <button className="glass-btn-danger text-xs min-h-[32px] rounded-full px-3" onClick={()=>setComparatifs(comparatifs.filter((_, j) => j!==i-1))} aria-label="Supprimer">Supprimer</button>
                       )}
                     </td>
                   </tr>
@@ -412,7 +412,7 @@ export default function Estimation() {
       </div>
 
       {/* Résumé sous le tableau */}
-  <div className="rounded-2xl border-2 border-gray-200 dark:border-gray-700 bg-card bg-neutral-50 dark:bg-neutral-900 shadow-lg md:shadow-2xl p-4 mt-4">
+  <div className="glass-card p-4 mt-4">
         <div className="font-bold mb-2">Résumé</div>
         <div className="text-sm grid grid-cols-2 gap-2">
           <span>Moyenne: {eur(resume.moyenne)}</span>

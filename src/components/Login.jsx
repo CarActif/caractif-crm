@@ -1,7 +1,6 @@
 import { useState } from "react";
-// Import Google Fonts Quicksand via CDN (à ajouter dans index.html si pas déjà présent)
-import { supabase } from "../supabaseClient";
 import { useNavigate } from "react-router-dom";
+import { supabase } from "../supabaseClient";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -10,104 +9,97 @@ export default function Login() {
   const [errorMsg, setErrorMsg] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleLogin = async (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setErrorMsg("");
     setLoading(true);
 
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
+    await supabase.auth.signOut();
+
+    const credentials = {
+      email: email.trim(),
+      password: password.trim(),
+    };
+    console.log("[Login] signInWithPassword — payload:", credentials);
+
+    const { data, error } = await supabase.auth.signInWithPassword(credentials);
+    console.log("[Login] signInWithPassword — résultat:", { data, error });
 
     setLoading(false);
+
     if (error) {
-      setErrorMsg("Identifiants invalides");
-    } else {
-      navigate("/dashboard");
+      setErrorMsg(error.message);
+      return;
     }
+
+    navigate("/dashboard", { replace: true });
   };
 
   return (
-  <div className="min-h-screen flex items-center justify-center bg-background relative">
-      {/* Effet Glow */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[380px] rounded-full blur-3xl opacity-40 bg-gradient-to-br from-[#F5F5E6] via-[#2E7D32] to-[#2E7D32] shadow-2xl" />
-      </div>
+    <div className="min-h-screen flex items-center justify-center px-4 glass-page">
       <form
-        onSubmit={handleLogin}
-        className="relative z-10 w-full max-w-xl mx-4 sm:mx-auto rounded-3xl bg-white border-4 border-[#2E7D32] px-8 py-10 flex flex-col items-center gap-8"
-        style={{
-          boxShadow:
-            "0 0 24px 8px #2E7D32, 0 8px 40px 4px rgba(46,125,50,0.10)",
-        }}
+        onSubmit={handleSubmit}
+        className="w-full max-w-md glass-card p-8 space-y-6"
       >
-        <div className="flex flex-col items-center gap-2">
+        <div className="text-center space-y-2">
           <img
             src="/caractiflogo.png"
-            alt="Logo CarActif"
-            className="h-32 md:h-40 drop-shadow"
-            style={{ objectFit: 'contain', margin: 0, padding: 0 }}
+            alt="CarActif"
+            className="h-24 mx-auto object-contain"
           />
-          <span
-            className="text-black font-extrabold tracking-wider text-lg md:text-2xl"
-            style={{ fontFamily: 'Fredoka, Quicksand, Arial Rounded MT Bold, Arial, sans-serif' }}
-          >
-            Connexion
-          </span>
+          <h1 className="glass-heading">Connexion CRM</h1>
+          <p className="text-sm glass-muted">Accédez à votre espace CarActif</p>
         </div>
 
         {errorMsg && (
-          <div className="w-full bg-red-200 text-red-700 px-4 py-2 rounded-lg text-center font-bold border-2 border-red-400 shadow">
+          <div
+            role="alert"
+            className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+          >
             {errorMsg}
           </div>
         )}
 
-        <div className="w-full flex flex-col gap-5">
-          {/* EMAIL */}
+        <div className="space-y-4">
           <div>
-            <label htmlFor="email" className="block text-black font-bold italic mb-2 text-lg">
+            <label htmlFor="email" className="glass-label">
               Email
             </label>
             <input
               id="email"
               type="email"
-              placeholder="ex : agent@caractif.fr"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full py-3 px-4 rounded-2xl bg-[#E6F9ED] border-2 border-[#A5D6A7] focus:border-[#2E7D32] text-black placeholder-[#2E7D32] outline-none text-lg transition shadow-md"
               required
               autoComplete="email"
+              placeholder="agent@caractif.fr"
+              className="glass-input"
             />
           </div>
 
-          {/* PASSWORD */}
           <div>
-            <label htmlFor="password" className="block text-black font-bold italic mb-2 text-lg">
+            <label htmlFor="password" className="glass-label">
               Mot de passe
             </label>
             <input
               id="password"
               type="password"
-              placeholder="Votre mot de passe"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full py-3 px-4 rounded-2xl bg-[#E6F9ED] border-2 border-[#A5D6A7] focus:border-[#2E7D32] text-black placeholder-[#2E7D32] outline-none text-lg transition shadow-md"
               required
               autoComplete="current-password"
+              placeholder="••••••••"
+              className="glass-input"
             />
           </div>
         </div>
 
         <button
           type="submit"
-          className="w-full py-3 rounded-2xl font-extrabold bg-[#2E7D32] text-white shadow-xl text-xl tracking-wide hover:bg-[#388E3C] hover:scale-[1.03] transition-all duration-200 border-2 border-[#2E7D32] focus:ring-4 focus:ring-[#A5D6A7]"
           disabled={loading}
-          style={{
-            textShadow: "0 2px 12px #2E7D32cc, 0 1px 4px #A5D6A755",
-          }}
+          className="w-full glass-btn-primary py-3 disabled:opacity-60 disabled:cursor-not-allowed"
         >
-          {loading ? "Connexion…" : "Se connecter"}
+          {loading ? "Connexion en cours…" : "Se connecter"}
         </button>
       </form>
     </div>

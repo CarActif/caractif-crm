@@ -1,47 +1,103 @@
-import { calcCommissionFromTTC } from "./commission";
-import { calcCommissionFromTTC, toHT, computeCommissionProgressive } from "./commission";
+import {
+  TVA_RATE,
+  ttcVersHt,
+  baseHtDepuisCommissionSaisieTtc,
+  getCommissionRecommandeeTtc,
+  getCommissionCommercialeCumulee,
+  getCommissionCommercialeCumuleeDetail,
+  calculerPaieCommercialeDepuisSaisieTtc,
+  enrichirMandatCommission,
+  agregerFacturation,
+} from './commission';
 
-describe("calcCommissionFromTTC", () => {
-  it("0 HT -> 0 commission", () => {
-    const res = calcCommissionFromTTC(0);
-    expect(res.caHT).toBe(0);
-    expect(res.commissionHT).toBe(0);
+describe('getCommissionCommercialeCumulee', () => {
+  it('exemple BaseHT = 3500 € : (2999,99 × 15 %) + (500,01 × 20 %)', () => {
+    const detail = getCommissionCommercialeCumuleeDetail(3500);
+    expect(detail.breakdown).toHaveLength(2);
+    expect(detail.breakdown[0].base).toBe(2999.99);
+    expect(detail.breakdown[0].montant).toBeCloseTo(2999.99 * 0.15, 2);
+    expect(detail.breakdown[1].base).toBeCloseTo(500.01, 2);
+    expect(detail.breakdown[1].montant).toBeCloseTo(500.01 * 0.2, 2);
+    expect(getCommissionCommercialeCumulee(3500)).toBeCloseTo(
+      2999.99 * 0.15 + 500.01 * 0.2,
+      2
+    );
   });
 
-  it("3725 HT (4470 TTC) -> 2035 commission", () => {
-    const res = calcCommissionFromTTC(4470);
-    expect(res.caHT).toBeCloseTo(3725, 0);
-    expect(res.commissionHT).toBeCloseTo(2035, 0);
-  });
-
-  it(">= 15000 HT -> inclut la tranche 80%", () => {
-    const res = calcCommissionFromTTC(18000);
-  expect(res.caHT).toBeGreaterThanOrEqual(15000);
-    const last = res.breakdown[res.breakdown.length - 1];
-    expect(last.taux).toBe(0.8);
-  });
-});
-});
-describe('toHT', () => {
-  it('calculates HT from TTC with default TVA', () => {
-    expect(toHT(120)).toBeCloseTo(100.00, 2);
-  });
-  it('calculates HT from TTC with custom TVA', () => {
-    expect(toHT(110, 0.1)).toBeCloseTo(100.00, 2);
+  it('BaseHT = 0 → commission 0', () => {
+    expect(getCommissionCommercialeCumulee(0)).toBe(0);
   });
 });
 
-describe('computeCommissionProgressive', () => {
-  it('returns 745.00 for 1241.67', () => {
-    expect(computeCommissionProgressive(1241.67)).toBeCloseTo(745.00, 2);
+describe('baseHtDepuisCommissionSaisieTtc', () => {
+  it('BaseHT = CommissionSaisieTTC / 1,20', () => {
+    expect(baseHtDepuisCommissionSaisieTtc(1200)).toBe(1000);
+    expect(TVA_RATE).toBe(0.2);
   });
-  it('returns 1290.00 for 2150', () => {
-    expect(computeCommissionProgressive(2150)).toBeCloseTo(1290.00, 2);
+});
+
+describe('calculerPaieCommercialeDepuisSaisieTtc', () => {
+  it('utilise la saisie, pas le barème recommandé', () => {
+    const saisie = 5000;
+    const recommandee = getCommissionRecommandeeTtc(20000);
+    expect(recommandee).toBe(1490);
+    expect(saisie).not.toBe(recommandee);
+
+    const paie = calculerPaieCommercialeDepuisSaisieTtc(saisie);
+    const paieSiRecommandee = calculerPaieCommercialeDepuisSaisieTtc(recommandee);
+    expect(paie.total).not.toBe(paieSiRecommandee.total);
+    expect(paie.commission_saisie_ttc).toBe(5000);
+    expect(paie.baseHt).toBe(baseHtDepuisCommissionSaisieTtc(5000));
+    expect(paie.total).toBe(getCommissionCommercialeCumulee(paie.baseHt));
   });
-  it('returns 5050.00 for 8000', () => {
-    expect(computeCommissionProgressive(8000)).toBeCloseTo(5050.00, 2);
+});
+
+describe('enrichirMandatCommission', () => {
+  it('paie basée sur commission_ttc saisie, recommandé séparé', () => {
+    const row = enrichirMandatCommission({
+      prix_net_vendeur: 20000,
+      prix_affiche: 25000,
+      commission_ttc: 5000,
+    });
+    expect(row.commission_recommandee_ttc).toBe(1490);
+    expect(row.commission_commerciale_ht).toBe(
+      calculerPaieCommercialeDepuisSaisieTtc(5000).total
+    );
+    expect(row.commission_commerciale_ht).not.toBe(
+      calculerPaieCommercialeDepuisSaisieTtc(1490).total
+    );
   });
-  it('returns 12350.00 for 18000', () => {
-    expect(computeCommissionProgressive(18000)).toBeCloseTo(12350.00, 2);
+});
+
+describe('agregerFacturation', () => {
+  it('calcule la commission commerciale HT sur le CA HT cumulé de la période', () => {
+    const rows = [
+      enrichirMandatCommission({
+        prix_net_vendeur: 20000,
+        commission_ttc: 4200,
+      }),
+    ];
+    const agg = agregerFacturation(rows);
+    expect(agg.totalCaHt).toBe(
+      calculerPaieCommercialeDepuisSaisieTtc(4200).baseHt,
+    );
+    expect(agg.totalCommissionCommercialeHt).toBe(
+      getCommissionCommercialeCumulee(agg.totalCaHt),
+    );
+  });
+
+  it('applique les tranches sur le CA HT cumulé (plusieurs ventes)', () => {
+    const rows = [
+      enrichirMandatCommission({ prix_net_vendeur: 10000, commission_ttc: 2400 }),
+      enrichirMandatCommission({ prix_net_vendeur: 15000, commission_ttc: 2400 }),
+    ];
+    const agg = agregerFacturation(rows);
+    expect(agg.totalCaHt).toBe(2000 + 2000);
+    expect(agg.totalCommissionCommercialeHt).toBe(
+      getCommissionCommercialeCumulee(4000),
+    );
+    expect(agg.totalCommissionCommercialeHt).not.toBe(
+      rows[0].commission_commerciale_ht + rows[1].commission_commerciale_ht,
+    );
   });
 });

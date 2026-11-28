@@ -33,6 +33,9 @@ export type Mandate = {
   vehicle_id?: string;
   titre: string;
   statut: string;
+  date_signature?: string | null;
+  date_publication?: string | null;
+  date_vente?: string | null;
   created_at?: string;
   updated_at?: string;
 };
