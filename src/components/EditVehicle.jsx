@@ -209,6 +209,7 @@ export default function EditVehicle() {
       <form onSubmit={handleSubmit}>
         <Carte id="sec-contact" titre="Contact du vendeur">
           <ContactSelect
+            masquerSelection
             value={form.contact_id || ""}
             onChange={(cid, c) => { setForm((f) => ({ ...f, contact_id: cid })); setSelectedContact(c); }}
           />

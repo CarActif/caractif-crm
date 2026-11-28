@@ -101,7 +101,7 @@ export default function VehicleList() {
         ) : (
           <div className="flex gap-4 overflow-x-auto pb-4 items-start snap-x">
             {colonnes.map(statut => (
-              <section key={statut} className="mandate-column !w-[310px] shrink-0 snap-start max-h-[calc(100vh-11rem)]">
+              <section key={statut} className="mandate-column !w-[310px] shrink-0 snap-start max-h-[calc(100dvh-11rem)]">
                 <header className="sticky top-0 z-10">
                   <h3 className="font-semibold text-sm text-slate-900 flex items-center gap-2 min-w-0">
                     <span className={`h-2.5 w-2.5 rounded-full shrink-0 ${POINT[statut]}`} />

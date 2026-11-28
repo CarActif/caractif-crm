@@ -29,6 +29,7 @@
       sans-serif;
     color: var(--ui-text);
     min-height: 100vh;
+    min-height: 100dvh;
     background-color: var(--ui-bg);
     background-image:
       radial-gradient(ellipse 90% 70% at 0% 0%, rgb(147 197 253 / 0.45), transparent 50%),
@@ -40,6 +41,7 @@
 
   #root {
     min-height: 100vh;
+    min-height: 100dvh;
   }
 
   h1,
@@ -115,6 +117,7 @@
 
   .glass-page {
     @apply min-h-screen px-4 py-6 md:px-6;
+    min-height: 100dvh;
   }
 
   .glass-page-inner {
@@ -443,5 +446,170 @@
 
   .btn.btn-primary {
     @apply glass-btn-primary w-full;
+  }
+}
+
+
+/* =====================================================================
+   MOBILE / APPLICATION : mise en page uniquement (aucun contenu ni fonction)
+   ===================================================================== */
+
+/* Aucun débordement horizontal de la page, sur tous les écrans */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
+  max-width: 100%;
+}
+body {
+  overflow-x: clip;
+  max-width: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+img, video, canvas, svg {
+  max-width: 100%;
+}
+button, [role="button"], a, summary, select, label, input[type="checkbox"], input[type="radio"] {
+  touch-action: manipulation;
+}
+
+/* Zones sûres iPhone (encoche, barre d'accueil, paysage) */
+#root {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Pas de survol « collé » sur écran tactile */
+@media (hover: none) {
+  .glass-card-interactive:hover,
+  .glass-mandat-row:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .glass-btn-primary:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* Fluidité : plus d'animation permanente ni de flou lourd sur téléphone */
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  body {
+    background-attachment: scroll;
+  }
+  .glass-surface,
+  .glass-animate-in {
+    animation: none;
+  }
+  .glass-animate-in {
+    animation: glass-rise 0.3s ease-out both;
+  }
+  .glass-surface,
+  .glass-input,
+  .input,
+  .glass-btn-secondary,
+  .glass-topbar,
+  .glass-sidebar,
+  .glass-table th {
+    backdrop-filter: blur(10px) saturate(1.4);
+    -webkit-backdrop-filter: blur(10px) saturate(1.4);
+  }
+  .glass-surface {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+  }
+}
+
+@media (max-width: 767px) {
+  /* Marges : on récupère l'espace perdu */
+  .glass-page {
+    padding: 10px 10px calc(16px + env(safe-area-inset-bottom));
+    min-height: 0;
+  }
+  .glass-page-inner {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .glass-card,
+  .glass-surface {
+    border-radius: 16px;
+  }
+  .glass-card[class~="p-4"], .glass-card[class~="p-5"], .glass-card[class~="p-6"], .glass-card[class~="p-8"],
+  .glass-kpi[class~="p-4"], .glass-kpi[class~="p-5"], .glass-kpi[class~="p-6"] {
+    padding: 12px;
+  }
+  .glass-heading {
+    font-size: 1.375rem;
+    line-height: 1.75rem;
+  }
+  .glass-modal {
+    padding: 14px;
+    max-height: calc(100dvh - 16px);
+  }
+  .glass-overlay {
+    padding: calc(8px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom));
+  }
+  .glass-toast {
+    top: calc(8px + env(safe-area-inset-top));
+    right: 8px;
+    left: 8px;
+    max-width: none;
+  }
+  /* Colonnes de mandats : jamais plus larges que l'écran */
+  .mandate-column {
+    width: min(310px, calc(100vw - 44px)) !important;
+    max-height: calc(100dvh - 11rem) !important;
+  }
+  .mandate-card {
+    padding: 12px;
+  }
+  .glass-column {
+    min-width: min(240px, calc(100vw - 44px));
+  }
+  /* Barres collantes du bas au-dessus de la barre d'accueil iPhone */
+  .sticky.bottom-0 {
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  }
+  /* Texte long : retour à la ligne, jamais de débordement */
+  h1, h2, h3, h4, p, td, th, label, .glass-card {
+    overflow-wrap: break-word;
+  }
+  /* Champs : 16 px minimum, sinon iOS zoome au focus et la page reste agrandie */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Doigt : cibles tactiles confortables (44 px) */
+@media (pointer: coarse) {
+  .glass-btn-primary,
+  .glass-btn-secondary,
+  .glass-btn-danger,
+  .btn,
+  .glass-nav-link {
+    min-height: 44px;
+  }
+  /* Tous les autres boutons : 40 px minimum de haut (liens-boutons et pastilles compris) */
+  :where(button, [role="button"], a[class*="hover:underline"]) {
+    min-height: 40px;
+  }
+  a[class*="hover:underline"],
+  button[class*="hover:underline"] {
+    display: inline-flex;
+    align-items: center;
+  }
+  button.w-9, button.h-9 {
+    min-width: 40px;
+  }
+  input[type="checkbox"]:not(.sr-only),
+  input[type="radio"]:not(.sr-only) {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .glass-input,
+  .input,
+  select,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]) {
+    min-height: 44px;
   }
 }

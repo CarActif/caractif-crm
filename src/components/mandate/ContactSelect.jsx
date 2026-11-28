@@ -4,7 +4,7 @@ import Swal from "sweetalert2";
 
 const VIDE = { nom_complet: "", telephone: "", email: "", societe: "" };
 
-export default function ContactSelect({ value, onChange }) {
+export default function ContactSelect({ value, onChange, masquerSelection = false }) {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -26,7 +26,7 @@ export default function ContactSelect({ value, onChange }) {
 
   useEffect(() => {
     const q = query.trim().replace(/[,()%*]/g, " ");
-    if (!q) { setResults([]); return; }
+    if (!q) { setResults([]); setLoading(false); return; }
     let active = true;
     setLoading(true);
     const t = setTimeout(async () => {
@@ -81,7 +81,7 @@ export default function ContactSelect({ value, onChange }) {
 
   return (
     <div>
-      {selected && (
+      {selected && !masquerSelection && (
         <div className="mb-2 p-2 bg-blue-50 rounded text-sm">
           <span className="font-semibold">Contact sélectionné :</span> {selected.nom_complet} <span className="text-gray-500">{selected.telephone} {selected.email} {selected.societe}</span>
         </div>

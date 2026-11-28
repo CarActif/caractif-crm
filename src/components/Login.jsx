@@ -36,7 +36,7 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 glass-page">
+    <div className="min-h-dvh flex items-center justify-center px-4 glass-page">
       <form
         onSubmit={handleSubmit}
         className="w-full max-w-md glass-card p-8 space-y-6"

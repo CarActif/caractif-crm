@@ -30,7 +30,7 @@ export default function DefinirMotDePasse() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 glass-page">
+    <div className="min-h-dvh flex items-center justify-center px-4 glass-page">
       <form onSubmit={envoyer} className="w-full max-w-md glass-card p-8 space-y-5">
         <div className="text-center space-y-2">
           <img src="/caractiflogo.png" alt="CarActif" className="h-24 mx-auto object-contain" />
