@@ -40,7 +40,7 @@ export default function MobileTopbar() {
   // Hauteur de la barre : utilisée par les barres collantes des formulaires.
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 767px)");
-    const apply = () => document.documentElement.style.setProperty("--topbar-h", mq.matches ? "calc(3rem + env(safe-area-inset-top))" : "0px");
+    const apply = () => document.documentElement.style.setProperty("--topbar-h", mq.matches ? "calc(3.75rem + env(safe-area-inset-top))" : "0px");
     apply();
     mq.addEventListener("change", apply);
     return () => { mq.removeEventListener("change", apply); document.documentElement.style.removeProperty("--topbar-h"); };
@@ -58,8 +58,8 @@ export default function MobileTopbar() {
   return (
     <>
       <div
-        className="md:hidden sticky top-0 z-40 flex items-center gap-3 glass-topbar px-3 min-h-[3rem]"
-        style={{ paddingTop: "env(safe-area-inset-top)" }}
+        className="md:hidden sticky z-40 mx-2.5 flex items-center gap-3 glass-topbar px-3 min-h-[3rem]"
+        style={{ top: "calc(env(safe-area-inset-top) + 0.5rem)", marginTop: "calc(env(safe-area-inset-top) + 0.5rem)" }}
       >
         <button
           type="button"
