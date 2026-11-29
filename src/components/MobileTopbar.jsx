@@ -70,9 +70,9 @@ export default function MobileTopbar() {
           aria-label="Ouvrir la navigation"
           aria-expanded={open}
           onClick={() => setOpen(true)}
-          className="h-11 w-11 shrink-0 rounded-xl bg-white/80 ring-1 ring-slate-200/70 shadow-sm grid place-items-center text-slate-700 active:bg-white"
+          className="h-11 w-9 shrink-0 -ml-1 grid place-items-center text-slate-800 active:opacity-60"
         >
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+          <svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
             <path d="M3 6h14M3 10h14M3 14h9" />
           </svg>
         </button>
