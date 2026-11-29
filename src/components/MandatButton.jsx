@@ -123,8 +123,11 @@ export default function MandatButton({ item, compact = false }) {
       {st && (
         <div className="flex flex-wrap items-center gap-1.5">
           <span className={`text-[11px] px-2 py-0.5 rounded-full ${st.c}`}>{st.l}{sig.test_mode ? " (test)" : ""}</span>
-          {sig.statut === "signe" && <button onClick={telechargerSigne} className="text-[11px] underline text-blue-700">Télécharger le PDF signé</button>}
-          {sig.statut === "en_attente" && <button onClick={chargerSignature} className="text-[11px] underline text-slate-600">Actualiser</button>}
+          {sig.statut === "signe" && <button onClick={telechargerSigne} className="inline-flex items-center gap-1 !min-h-0 h-7 rounded-full bg-emerald-600 px-3 text-[11px] font-semibold text-white shadow-sm hover:bg-emerald-700 transition no-underline">
+            <svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M4 16h12"/></svg>
+            PDF signé
+          </button>}
+          {sig.statut === "en_attente" && <button onClick={chargerSignature} className="inline-flex items-center !min-h-0 h-7 rounded-full bg-slate-100 px-3 text-[11px] font-semibold text-slate-700 ring-1 ring-slate-200 hover:bg-slate-200 transition no-underline">Actualiser</button>}
           {sig.statut === "erreur" && sig.detail && <span className="text-[11px] text-red-600">{sig.detail}</span>}
         </div>
       )}
