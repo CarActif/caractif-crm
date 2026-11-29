@@ -1,6 +1,6 @@
 // src/config/navigation.js
 
-import { MessageSquare, Home, List, PlusCircle, Receipt, ShieldCheck, Target, Users, Car, Inbox, Briefcase, FileUser, Settings, ClipboardCheck, BarChart3, Archive, Shield, UserCog } from "lucide-react";
+import { MessageSquare, Home, List, PlusCircle, Receipt, ShieldCheck, Target, Users, Car, Inbox, Briefcase, FileUser, Settings, ClipboardCheck, BarChart3, Archive, Shield, UserCog, CalendarDays, Calculator, Contact, PhoneCall, LayoutDashboard } from "lucide-react";
 
 export const NAV_ITEMS = [
   { key: "dashboard",   label: "Dashboard",     path: "/dashboard",   icon: Home, exact: true },
@@ -8,12 +8,12 @@ export const NAV_ITEMS = [
   { key: "messagerie", label: "Messagerie", path: "/messagerie", icon: MessageSquare },
   { key: "addvehicle",  label: "Ajouter véhicule", path: "/add",     icon: PlusCircle },
   { key: "facturation", label: "Mes commissions",   path: "/facturation", icon: Receipt },
-  { key: "estimation", label: "Estimation", path: "/estimation", icon: List },
-  { key: "agenda", label: "Agenda", path: "/agenda", icon: Home },
+  { key: "estimation", label: "Estimation", path: "/estimation", icon: Calculator },
+  { key: "agenda", label: "Agenda", path: "/agenda", icon: CalendarDays },
   { key: "bilan", label: "Bilan du jour", path: "/bilan", icon: ClipboardCheck },
   { key: "kpi", label: "Mes KPI", path: "/kpi", icon: Target },
-  { key: "prospection", label: "Prospection", path: "/prospection", icon: Users },
-  { key: "contacts", label: "Contacts", path: "/contact", icon: List },
+  { key: "prospection", label: "Prospection", path: "/prospection", icon: PhoneCall },
+  { key: "contacts", label: "Contacts", path: "/contact", icon: Contact },
   { key: "garanties", label: "Garanties", path: "/garanties", icon: Shield },
   { key: "leads", label: "Demandes du site", path: "/leads", icon: Inbox },
   { key: "mon-dossier", label: "Mon dossier RH", path: "/mon-dossier", icon: FileUser },
@@ -21,7 +21,7 @@ export const NAV_ITEMS = [
 
 /** Visible pour les chefs de secteur (et le gérant). */
 export const CHEF_NAV_ITEMS = [
-  { key: "chef-equipe", label: "Vue d'ensemble", path: "/equipe", icon: Users, exact: true },
+  { key: "chef-equipe", label: "Vue d'ensemble", path: "/equipe", icon: LayoutDashboard, exact: true },
   { key: "chef-commerciaux", label: "Mes commerciaux", path: "/equipe/commerciaux", icon: Users },
   { key: "chef-bilans", label: "Bilans et KPI", path: "/equipe/bilans", icon: BarChart3 },
   { key: "chef-archive", label: "Archive", path: "/equipe/archive", icon: Archive },
