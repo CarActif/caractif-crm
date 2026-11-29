@@ -97,26 +97,28 @@ export default function MandatButton({ item, compact = false }) {
 
   return (
     <div className={compact ? "w-full space-y-1.5" : "mb-1 flex flex-wrap items-center gap-2"}>
+      <div className={compact ? `grid ${peutEnvoyer ? "grid-cols-2" : "grid-cols-1"} gap-1.5` : "contents"}>
       <button
-        className={`glass-btn-primary text-xs py-1 px-2 disabled:opacity-60 disabled:cursor-not-allowed ${compact ? "w-full justify-center" : ""}`}
+        className={`glass-btn-primary text-xs py-1 px-2 disabled:opacity-60 disabled:cursor-not-allowed ${compact ? "w-full justify-center !h-9 !min-h-0 gap-1 whitespace-nowrap" : ""}`}
         onClick={handleClick}
         disabled={loading}
         title="Télécharger le mandat en PDF"
       >
-        <FileTextIcon size={16} />
-        {loading ? "Génération…" : "Générer mandat (PDF)"}
+        <FileTextIcon size={14} />
+        {loading ? "Génération…" : compact ? "Mandat PDF" : "Générer mandat (PDF)"}
       </button>
 
       {peutEnvoyer && (
         <button
-          className={`glass-btn-secondary text-xs py-1 px-2 disabled:opacity-60 ${compact ? "w-full justify-center" : ""}`}
+          className={`glass-btn-secondary text-xs py-1 px-2 disabled:opacity-60 ${compact ? "w-full justify-center !h-9 !min-h-0 gap-1 whitespace-nowrap" : ""}`}
           onClick={envoyerSignature}
           disabled={envoi}
           title="Envoyer le mandat au client pour signature électronique"
         >
-          {envoi ? "Envoi…" : "✍️ Envoyer pour signature"}
+          {envoi ? "Envoi…" : compact ? "✍️ Signature" : "✍️ Envoyer pour signature"}
         </button>
       )}
+      </div>
 
       {st && (
         <div className="flex flex-wrap items-center gap-1.5">

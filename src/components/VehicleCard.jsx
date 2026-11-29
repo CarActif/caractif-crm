@@ -41,15 +41,14 @@ export default function VehicleCard({ item, onChangeStatus, onEdit, onDelete }) 
           )}
         </div>
 
-        <div className="space-y-1.5 min-w-0 flex-1">
+        <div className="space-y-1 min-w-0 flex-1">
           <h3 className="text-[15px] font-semibold leading-snug text-slate-900 break-words">{marque} {modele}</h3>
           <span className="block text-base font-bold text-slate-900 whitespace-nowrap md:hidden">{eur(prix)}</span>
           {item.annee != null && (
             <p className="text-xs glass-muted">{item.annee} · {item.kilometrage?.toLocaleString('fr-FR') ?? '—'} km</p>
           )}
           <div className="text-xs text-slate-600 md:pt-1.5 md:border-t md:border-slate-100 space-y-0.5">
-            <p className="truncate">👤 {nom}</p>
-            {telephone && <p>📞 {telephone}</p>}
+            <p className="truncate">👤 {nom}{telephone ? ` · ${telephone}` : ""}</p>
           </div>
         </div>
       </div>
@@ -59,23 +58,23 @@ export default function VehicleCard({ item, onChangeStatus, onEdit, onDelete }) 
         <span className="hidden md:inline text-[15px] font-bold text-slate-900 whitespace-nowrap">{eur(prix)}</span>
       </div>
 
-      <div className="space-y-2">
-        <MandatButton item={item} compact />
-        <select
-          value={item.statut ?? ""}
-          onChange={e => onChangeStatus?.(item.id, e.target.value)}
-          className="glass-input text-sm md:text-xs py-1.5 w-full min-w-0"
-        >
-          {STATI.map(s => (<option key={s} value={s}>{s}</option>))}
-        </select>
-        <div className="grid grid-cols-2 gap-2">
-          <button type="button" className="glass-btn-secondary py-1.5 text-sm md:text-xs justify-center gap-1" onClick={() => onEdit?.(item)}>
-            <Pencil className="w-3.5 h-3.5 shrink-0" /><span>Modifier</span>
+      <div className="space-y-1.5 pt-2 border-t border-slate-100">
+        <div className="flex items-center gap-1.5">
+          <select
+            value={item.statut ?? ""}
+            onChange={e => onChangeStatus?.(item.id, e.target.value)}
+            className="glass-input text-sm md:text-xs !h-9 !min-h-0 !py-0 flex-1 min-w-0"
+          >
+            {STATI.map(s => (<option key={s} value={s}>{s}</option>))}
+          </select>
+          <button type="button" aria-label="Modifier" title="Modifier" className="glass-btn-secondary !h-9 !w-9 !min-h-0 !p-0 shrink-0 justify-center" onClick={() => onEdit?.(item)}>
+            <Pencil className="w-3.5 h-3.5" />
           </button>
-          <button type="button" className="glass-btn-danger py-1.5 text-sm md:text-xs justify-center gap-1" onClick={() => onDelete?.(item.id)}>
-            <Trash2 className="w-3.5 h-3.5 shrink-0" /><span>Supprimer</span>
+          <button type="button" aria-label="Supprimer" title="Supprimer" className="glass-btn-danger !h-9 !w-9 !min-h-0 !p-0 shrink-0 justify-center" onClick={() => onDelete?.(item.id)}>
+            <Trash2 className="w-3.5 h-3.5" />
           </button>
         </div>
+        <MandatButton item={item} compact />
       </div>
     </article>
   );
