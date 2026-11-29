@@ -11,14 +11,14 @@ const tabSpring = { type: "spring", stiffness: 300, damping: 30 };
 
 function NavList({ items, badges = {}, compact = false }) {
   return (
-    <ul className={compact ? "space-y-0.5" : "space-y-1"}>
+    <ul className={compact ? "space-y-1.5" : "space-y-1"}>
       {items.map((item) => (
         <li key={item.key}>
           <NavLink
             to={item.path}
             end={!!item.exact}
             className={({ isActive }) =>
-              `glass-nav-link w-full ${isActive ? "glass-nav-link-active" : ""} ${compact ? "!px-2 !py-1.5 !rounded-2xl !text-[15px]" : ""}`
+              `glass-nav-link w-full ${isActive ? "glass-nav-link-active" : ""} ${compact ? "!px-2.5 !py-2 !rounded-3xl !text-[15px] !font-medium" : ""}`
             }
           >
             {({ isActive }) => (
@@ -26,7 +26,7 @@ function NavList({ items, badges = {}, compact = false }) {
                 {isActive && (
                   <motion.span
                     layoutId="activeTab"
-                    className={compact ? "absolute inset-0 rounded-2xl bg-blue-600/10 ring-1 ring-blue-600/15" : "absolute inset-0 rounded-lg bg-white/30 backdrop-blur-md border border-white/20 shadow-lg"}
+                    className={compact ? "absolute inset-0 rounded-3xl bg-gradient-to-r from-blue-50 to-indigo-50" : "absolute inset-0 rounded-lg bg-white/30 backdrop-blur-md border border-white/20 shadow-lg"}
                     transition={tabSpring}
                     aria-hidden
                   />
@@ -34,7 +34,7 @@ function NavList({ items, badges = {}, compact = false }) {
                 <span className="relative z-10 flex items-center gap-3 min-w-0">
                   {item.icon ? (
                     compact ? (
-                      <span className={`h-9 w-9 shrink-0 rounded-xl grid place-items-center transition-colors ${isActive ? "bg-blue-600 text-white shadow-md shadow-blue-600/30" : "bg-white/80 text-slate-500 ring-1 ring-slate-200/70"}`}>
+                      <span className={`h-10 w-10 shrink-0 rounded-2xl grid place-items-center transition-colors ${isActive ? "bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-lg shadow-blue-600/25" : "bg-slate-100/80 text-slate-500"}`}>
                         <item.icon className="h-[18px] w-[18px]" />
                       </span>
                     ) : (
@@ -83,8 +83,8 @@ export default function AppSidebar({ compact = false }) {
         <NavList compact={compact} badges={{ messagerie: nonLus }} items={isAdminRh ? NAV_ITEMS.filter((i) => ["messagerie", "agenda", "contacts", "mon-dossier"].includes(i.key)) : isGerant ? NAV_ITEMS.filter((i) => ["messagerie", "agenda", "estimation", "contacts", "garanties", "mon-dossier"].includes(i.key)) : NAV_ITEMS} />
 
         {isChef && (
-          <div className={compact ? "mt-5" : "mt-6"}>
-            <p className={compact ? "px-2 mb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400" : "px-2 mb-2 text-xs font-semibold uppercase tracking-wide text-blue-600/80"}>
+          <div className={compact ? "mt-7" : "mt-6"}>
+            <p className={compact ? "px-3 mb-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400" : "px-2 mb-2 text-xs font-semibold uppercase tracking-wide text-blue-600/80"}>
               Chef de secteur
             </p>
             <NavList compact={compact} items={CHEF_NAV_ITEMS} />
@@ -92,8 +92,8 @@ export default function AppSidebar({ compact = false }) {
         )}
 
         {isAdminRh && (
-          <div className={compact ? "mt-5" : "mt-6"}>
-            <p className={compact ? "px-2 mb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400" : "px-2 mb-2 text-xs font-semibold uppercase tracking-wide text-blue-600/80"}>
+          <div className={compact ? "mt-7" : "mt-6"}>
+            <p className={compact ? "px-3 mb-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400" : "px-2 mb-2 text-xs font-semibold uppercase tracking-wide text-blue-600/80"}>
               Administratif et RH
             </p>
             <NavList compact={compact} items={ADMIN_RH_NAV_ITEMS} />
@@ -101,8 +101,8 @@ export default function AppSidebar({ compact = false }) {
         )}
 
         {isGerant && (
-          <div className={compact ? "mt-5" : "mt-6"}>
-            <p className={compact ? "px-2 mb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400" : "px-2 mb-2 text-xs font-semibold uppercase tracking-wide text-blue-600/80"}>
+          <div className={compact ? "mt-7" : "mt-6"}>
+            <p className={compact ? "px-3 mb-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400" : "px-2 mb-2 text-xs font-semibold uppercase tracking-wide text-blue-600/80"}>
               Espace gérant
             </p>
             <NavList compact={compact} items={GERANT_NAV_ITEMS} />

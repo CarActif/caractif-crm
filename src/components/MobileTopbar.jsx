@@ -11,7 +11,7 @@ const ROLE = { gerant: "Gérant", chef: "Chef de secteur", admin_rh: "Administra
 function Marque({ taille = 36 }) {
   return (
     <span
-      className="grid place-items-center shrink-0 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-bold shadow-md shadow-blue-600/30"
+      className="grid place-items-center shrink-0 rounded-[30%] bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-bold shadow-md shadow-blue-600/30"
       style={{ width: taille, height: taille, fontSize: taille * 0.45 }}
       aria-hidden
     >
@@ -91,16 +91,16 @@ export default function MobileTopbar() {
               role="dialog"
               aria-modal="true"
               aria-label="Navigation"
-              className="absolute left-0 top-0 bottom-0 w-[20rem] max-w-[86vw] flex flex-col bg-white rounded-r-3xl shadow-2xl"
+              className="absolute left-2.5 top-2.5 bottom-2.5 w-[19.5rem] max-w-[calc(100vw-3.5rem)] flex flex-col bg-white rounded-[28px] shadow-[0_24px_60px_-12px_rgba(15,23,42,0.35)] overflow-hidden"
               initial={{ x: "-100%" }}
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "spring", stiffness: 380, damping: 38 }}
               onClick={(e) => e.stopPropagation()}
-              style={{ paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" }}
+              style={{ marginTop: "env(safe-area-inset-top)", marginBottom: "env(safe-area-inset-bottom)" }}
             >
-              <div className="flex items-center gap-3 px-4 pt-4 pb-3">
-                <Marque taille={40} />
+              <div className="flex items-center gap-3 px-5 pt-6 pb-5">
+                <Marque taille={44} />
                 <div className="min-w-0 flex-1">
                   <p className="font-semibold text-slate-900 leading-tight tracking-tight">CarActif CRM</p>
                   <p className="text-xs text-slate-500 leading-tight mt-0.5">Gestion des mandats</p>
@@ -109,7 +109,7 @@ export default function MobileTopbar() {
                   type="button"
                   aria-label="Fermer"
                   onClick={() => setOpen(false)}
-                  className="h-11 w-11 shrink-0 rounded-xl bg-slate-100 text-slate-600 grid place-items-center active:bg-slate-200"
+                  className="h-10 w-10 shrink-0 rounded-full bg-slate-100/80 text-slate-500 grid place-items-center active:bg-slate-200"
                 >
                   <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
                     <path d="M4 4l10 10M14 4L4 14" />
@@ -117,13 +117,13 @@ export default function MobileTopbar() {
                 </button>
               </div>
 
-              <div className="flex-1 overflow-y-auto overscroll-contain px-3 pb-3">
+              <div className="flex-1 overflow-y-auto overscroll-contain px-3.5 pb-4">
                 <AppSidebar compact />
               </div>
 
-              <div className="border-t border-slate-200/70 p-3 space-y-2">
+              <div className="p-4 pt-3 space-y-2.5 bg-gradient-to-t from-slate-50 to-white">
                 {agent && (
-                  <div className="flex items-center gap-3 rounded-2xl bg-slate-50 px-3 py-2.5">
+                  <div className="flex items-center gap-3 rounded-3xl bg-white shadow-sm ring-1 ring-slate-100 px-3.5 py-3">
                     <span className="h-10 w-10 shrink-0 rounded-full bg-gradient-to-br from-slate-700 to-slate-900 text-white text-sm font-semibold grid place-items-center">{initiales}</span>
                     <div className="min-w-0">
                       <p className="text-sm font-semibold text-slate-900 truncate">{nom}</p>
@@ -134,7 +134,7 @@ export default function MobileTopbar() {
                 <button
                   type="button"
                   onClick={deconnexion}
-                  className="w-full h-12 rounded-2xl text-sm font-medium text-red-600 bg-red-50 ring-1 ring-red-100 flex items-center justify-center gap-2 active:bg-red-100"
+                  className="w-full h-12 rounded-full text-sm font-medium text-slate-600 bg-slate-100/80 flex items-center justify-center gap-2 active:bg-slate-200"
                 >
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                     <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" />
