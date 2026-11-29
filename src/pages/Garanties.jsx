@@ -73,7 +73,7 @@ export default function Garanties() {
   return (
     <div className="p-4 md:p-6 space-y-5 max-w-6xl mx-auto">
       <div className="flex items-center gap-3">
-        <ShieldCheck className="w-7 h-7 text-emerald-600" />
+        <ShieldCheck className="w-7 h-7 shrink-0 text-emerald-600" />
         <div>
           <h1 className="text-2xl font-bold">Garanties panne mécanique</h1>
           <p className="text-sm text-gray-500">Gamme Auto Confiance. Renseignez l'année et le kilométrage : les garanties possibles, leur coût et votre gain s'affichent.</p>
