@@ -66,10 +66,16 @@ export default function MandatButton({ item, compact = false }) {
   };
 
   const telechargerSigne = async () => {
+    // Fenêtre ouverte tout de suite (clic utilisateur) sinon iPhone/Safari bloque l'ouverture après l'appel réseau
+    const fenetre = window.open("", "_blank");
     try {
       const r = await appelerSignature({ action: "telecharger", signature_id: sig.id });
-      window.open(r.url, "_blank", "noopener");
-    } catch (e) { setError(e.message); setTimeout(() => setError(""), 6000); }
+      if (fenetre) fenetre.location.href = r.url;
+      else window.location.href = r.url;
+    } catch (e) {
+      if (fenetre) fenetre.close();
+      setError(e.message); setTimeout(() => setError(""), 6000);
+    }
   };
   const [error, setError] = useState("");
 
