@@ -122,9 +122,22 @@ function Barres({ data, cible, unite }) {
   );
 }
 
+function Paires({ items }) {
+  return (
+    <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm">
+      {items.map(([l, v]) => (
+        <div key={l} className="min-w-0">
+          <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">{l}</dt>
+          <dd className="font-medium text-slate-900">{v}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 function Initiales({ a }) {
   return (
-    <div className="h-20 w-20 shrink-0 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center text-2xl font-bold shadow-md">
+    <div className="h-16 w-16 md:h-20 md:w-20 shrink-0 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center text-xl md:text-2xl font-bold shadow-md">
       {(a.prenom?.[0] ?? "").toUpperCase()}{(a.nom?.[0] ?? "").toUpperCase()}
     </div>
   );
@@ -305,9 +318,9 @@ export default function FicheAgent({ forcedId = null }) {
   };
   const appliquerATous = async (valeur) => { for (const m of equipe) await sauverObjectif(m.id, valeur); setMsg(`Objectif de ${formatEuro(Number(valeur))} HT appliqué à toute l'équipe pour ${libelleMois(ref)}.`); };
   const groupes = [
-    { k: "inactifs", icone: "📴", titre: "Inactifs", sous: `Pas connectés depuis ${P.alerte_inactivite_jours} jours`, style: "from-amber-50 to-amber-100 border-amber-300 text-amber-900", items: [] },
-    { k: "retard", icone: "📉", titre: "En retard", sous: `Moins de ${P.alerte_retard_pct} % du CA HT visé au ${P.alerte_retard_jour} du mois`, style: "from-red-50 to-red-100 border-red-300 text-red-900", items: [] },
-    { k: "cr", icone: "📝", titre: "Comptes rendus", sous: "RDV passés sans retour", style: "from-orange-50 to-orange-100 border-orange-300 text-orange-900", items: [] },
+    { k: "inactifs", icone: "📴", titre: "Inactifs", sous: `Pas connectés depuis ${P.alerte_inactivite_jours} jours`, accent: "border-l-amber-400", pastille: "bg-amber-100 text-amber-800", items: [] },
+    { k: "retard", icone: "📉", titre: "En retard", sous: `Moins de ${P.alerte_retard_pct} % du CA HT visé au ${P.alerte_retard_jour} du mois`, accent: "border-l-red-400", pastille: "bg-red-100 text-red-800", items: [] },
+    { k: "cr", icone: "📝", titre: "Comptes rendus", sous: "RDV passés sans retour", accent: "border-l-orange-400", pastille: "bg-orange-100 text-orange-800", items: [] },
   ];
   if (estChef) {
     const courant = ref.y === auj.getFullYear() && ref.m === auj.getMonth();
@@ -341,56 +354,61 @@ export default function FicheAgent({ forcedId = null }) {
       {!forcedId && <Link to={chefMode ? "/equipe" : "/gerant/commerciaux"} className="text-sm text-blue-600 hover:underline">← Retour à l'équipe</Link>}
 
       {/* En-tête */}
-      <div className="glass-card p-5 flex flex-col md:flex-row gap-5 md:items-center">
-        {agent.photo_url ? <img src={agent.photo_url} alt="" className="h-20 w-20 rounded-full object-cover" /> : <Initiales a={agent} />}
-        <div className="flex-1 space-y-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-bold text-slate-800">{agent.prenom} {agent.nom}</h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-700">{ROLES[agent.role] ?? agent.role}</span>
-            {agent.statut_contrat && <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">{CONTRATS[agent.statut_contrat] ?? agent.statut_contrat}</span>}
-            <span className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${agent.actif === false ? "bg-red-100 text-red-700" : "bg-emerald-100 text-emerald-700"}`}>{agent.actif === false ? "Inactif" : "Actif"}</span>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-1 text-sm text-slate-700">
-            <div>📞 {agent.telephone ? <a className="hover:underline" href={`tel:${agent.telephone}`}>{agent.telephone}</a> : "—"}</div>
-            <div>✉️ {agent.email ? <a className="hover:underline" href={`mailto:${agent.email}`}>{agent.email}</a> : "—"}</div>
-            <div>📍 {agent.secteur || "—"}</div>
-            <div>🗺️ Départements : {(agent.departements ?? []).length ? agent.departements.join(", ") : "—"}</div>
-            <div>📅 Arrivé le {dateFr(agent.created_at)}</div>
-            {chef && <div>👤 Chef de secteur : {chefMode ? `${chef.prenom} ${chef.nom}` : <Link className="text-blue-600 hover:underline" to={`${base}/${chef.id}`}>{chef.prenom} {chef.nom}</Link>}</div>}
-            <div>🟢 Dernière connexion : <PastilleConnexion iso={estChef ? (equipe.map((m) => derniereCx(m.id)).filter(Boolean).sort().pop() ?? null) : derniereCx(agent.id)} /></div>
-            {estChef && <div>👥 Équipe : {equipe.length} commercial{equipe.length > 1 ? "aux" : ""}</div>}
+      <div className="glass-card p-4 md:p-5">
+        <div className="flex items-center gap-4">
+          {agent.photo_url ? <img src={agent.photo_url} alt="" className="h-16 w-16 md:h-20 md:w-20 shrink-0 rounded-full object-cover ring-2 ring-white shadow" /> : <Initiales a={agent} />}
+          <div className="min-w-0 flex-1">
+            <h1 className="text-xl md:text-2xl font-bold text-slate-900 leading-tight break-words">{agent.prenom} {agent.nom}</h1>
+            <div className="mt-2 flex flex-wrap items-center gap-1.5">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-700">{ROLES[agent.role] ?? agent.role}</span>
+              {agent.statut_contrat && <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 ring-1 ring-slate-200">{CONTRATS[agent.statut_contrat] ?? agent.statut_contrat}</span>}
+              <span className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${agent.actif === false ? "bg-red-100 text-red-700" : "bg-emerald-100 text-emerald-700"}`}>{agent.actif === false ? "Inactif" : "Actif"}</span>
+            </div>
           </div>
         </div>
+
+        <dl className="mt-4 pt-4 border-t border-slate-200 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-4 text-sm">
+          <div className="min-w-0"><dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Téléphone</dt><dd className="mt-0.5 text-slate-900">{agent.telephone ? <a className="text-blue-700 font-medium" href={`tel:${agent.telephone}`}>{agent.telephone}</a> : "—"}</dd></div>
+          <div className="min-w-0"><dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Secteur</dt><dd className="mt-0.5 text-slate-900 break-words">{agent.secteur || "—"}</dd></div>
+          <div className="min-w-0 col-span-2 lg:col-span-1"><dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Email</dt><dd className="mt-0.5 text-slate-900 break-all">{agent.email ? <a className="text-blue-700 font-medium" href={`mailto:${agent.email}`}>{agent.email}</a> : "—"}</dd></div>
+          <div className="min-w-0"><dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Départements</dt><dd className="mt-0.5 text-slate-900">{(agent.departements ?? []).length ? agent.departements.join(", ") : "—"}</dd></div>
+          <div className="min-w-0"><dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Arrivé le</dt><dd className="mt-0.5 text-slate-900">{dateFr(agent.created_at)}</dd></div>
+          {chef && <div className="min-w-0"><dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Chef de secteur</dt><dd className="mt-0.5 text-slate-900">{chefMode ? `${chef.prenom} ${chef.nom}` : <Link className="text-blue-700 font-medium" to={`${base}/${chef.id}`}>{chef.prenom} {chef.nom}</Link>}</dd></div>}
+          <div className="min-w-0"><dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Dernière connexion</dt><dd className="mt-0.5 text-slate-900"><PastilleConnexion iso={estChef ? (equipe.map((m) => derniereCx(m.id)).filter(Boolean).sort().pop() ?? null) : derniereCx(agent.id)} /></dd></div>
+          {estChef && <div className="min-w-0"><dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Équipe</dt><dd className="mt-0.5 text-slate-900">{equipe.length} commercial{equipe.length > 1 ? "aux" : ""}</dd></div>}
+        </dl>
+
         {!estChef && !chefMode && (
-          <Link to={`/gerant/mandats?agent=${agent.id}`} className="px-4 py-2 rounded-xl bg-blue-600 text-white text-sm text-center hover:bg-blue-700">Tous ses mandats</Link>
+          <Link to={`/gerant/mandats?agent=${agent.id}`} className="mt-4 block px-4 py-3 rounded-xl bg-blue-600 text-white text-sm font-medium text-center hover:bg-blue-700 md:inline-block">Tous ses mandats</Link>
         )}
       </div>
 
       {/* Navigation mois */}
-      <div className="flex flex-wrap items-center gap-2">
-        <button type="button" className="glass-btn px-3 py-1.5" onClick={() => setRef(decale(ref, -1))}>←</button>
-        <div className="px-4 py-1.5 rounded-xl bg-white/60 font-semibold capitalize min-w-[11rem] text-center">{libelleMois(ref)}</div>
-        <button type="button" className="glass-btn px-3 py-1.5" onClick={() => setRef(decale(ref, 1))}>→</button>
-        <button type="button" className="text-sm text-blue-600 hover:underline ml-2" onClick={() => setRef({ y: auj.getFullYear(), m: auj.getMonth() })}>Mois en cours</button>
-        <span className="text-sm text-slate-500 ml-auto">{estChef ? "Statistiques groupées de l'équipe" : "Statistiques individuelles"}</span>
+      <div className="space-y-1.5">
+        <div className="flex items-center gap-2">
+          <button type="button" aria-label="Mois précédent" className="glass-btn-secondary !px-0 w-11 shrink-0" onClick={() => setRef(decale(ref, -1))}>←</button>
+          <div className="flex-1 md:flex-none px-4 py-2.5 rounded-xl bg-white border border-slate-300 font-semibold capitalize md:min-w-[11rem] text-center">{libelleMois(ref)}</div>
+          <button type="button" aria-label="Mois suivant" className="glass-btn-secondary !px-0 w-11 shrink-0" onClick={() => setRef(decale(ref, 1))}>→</button>
+          <button type="button" className="text-sm font-medium text-blue-700 px-2 whitespace-nowrap" onClick={() => setRef({ y: auj.getFullYear(), m: auj.getMonth() })}>Mois en cours</button>
+        </div>
+        <p className="text-xs text-slate-500 px-1">{estChef ? "Statistiques groupées de l'équipe" : "Statistiques individuelles"}</p>
       </div>
 
       {/* À surveiller */}
       {estChef && (
         aSurveiller.length === 0 ? (
-          <div className="rounded-2xl border border-emerald-300 bg-gradient-to-r from-emerald-50 to-emerald-100 px-4 py-3 text-sm text-emerald-800">✅ Rien à signaler : l'équipe est active et dans les temps.</div>
+          <div className="rounded-2xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">✅ Rien à signaler : l'équipe est active et dans les temps.</div>
         ) : (
           <div className="grid gap-3 md:grid-cols-3">
             {aSurveiller.map((g) => (
-              <div key={g.k} className={`rounded-2xl border bg-gradient-to-br p-4 shadow-sm ${g.style}`}>
-                <div className="flex items-center gap-3">
-                  <div className="text-2xl">{g.icone}</div>
-                  <div className="flex-1 leading-tight"><div className="font-semibold">{g.titre}</div><div className="text-xs opacity-75">{g.sous}</div></div>
-                  <div className="text-3xl font-extrabold">{g.items.length}</div>
+              <div key={g.k} className={`rounded-2xl bg-white border border-slate-200 border-l-4 p-4 shadow-sm ${g.accent}`}>
+                <div className="flex items-start gap-3">
+                  <div className="flex-1 min-w-0 leading-tight"><div className="font-semibold text-slate-900">{g.icone} {g.titre}</div><div className="mt-1 text-xs text-slate-500">{g.sous}</div></div>
+                  <div className={`shrink-0 min-w-9 h-9 px-2 rounded-full grid place-items-center text-sm font-bold ${g.pastille}`}>{g.items.length}</div>
                 </div>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {g.items.map((it) => (
-                    <Link key={it.id} to={`${base}/${it.id}`} className="rounded-full bg-white/80 px-2.5 py-1 text-xs font-medium hover:bg-white shadow-sm">{it.nom} · <span className="opacity-70">{it.detail}</span></Link>
+                    <Link key={it.id} to={`${base}/${it.id}`} className="rounded-full bg-slate-50 border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-800">{it.nom} <span className="text-slate-500">· {it.detail}</span></Link>
                   ))}
                 </div>
               </div>
@@ -478,7 +496,15 @@ export default function FicheAgent({ forcedId = null }) {
             <Barres data={evolution.map(({ r, s }) => ({ label: libelleMois(r, true), value: Math.round(s.commissionBrut / 100) / 10, actif: r.y === ref.y && r.m === ref.m }))} unite="k" />
           </div>
         </div>
-        <table className="glass-table glass-card overflow-hidden">
+        <div className="md:hidden space-y-2">
+          {[...evolution].reverse().map(({ r, s }) => (
+            <div key={`m-${r.y}-${r.m}`} className={`rounded-2xl border p-3 ${r.y === ref.y && r.m === ref.m ? "border-blue-300 bg-blue-50" : "border-slate-200 bg-white"}`}>
+              <div className="mb-2 font-semibold capitalize text-slate-900">{libelleMois(r)}</div>
+              <Paires items={[["Ventes", s.ventes], ["CA HT", formatEuro(s.caHt)], [LABEL_COLONNE_COMMISSION_BRUT, formatEuro(s.commissionBrut)], ["Mandats signés", s.mandatsSignes], ["RDV", s.rdvTotal], ["Taux sign.", fmtPct(s.tauxSignature)], ["Appels", s.appels], ...(estChef ? [["Commission chef", formatEuro(commissionChef(r).montant)]] : [])]} />
+            </div>
+          ))}
+        </div>
+        <table className="glass-table glass-card overflow-hidden hidden md:table">
           <thead><tr><th>Mois</th><th>Ventes</th><th>CA HT</th><th>{LABEL_COLONNE_COMMISSION_BRUT}</th><th>Mandats signés</th><th>RDV</th><th>Taux sign.</th><th>Appels</th>{estChef && <th>Commission chef</th>}</tr></thead>
           <tbody>
             {[...evolution].reverse().map(({ r, s }) => (
@@ -504,7 +530,32 @@ export default function FicheAgent({ forcedId = null }) {
               </div>
             )}
           </div>
-          <div className="overflow-x-auto">
+          <div className="md:hidden space-y-2">
+            {equipe.map((m) => {
+              const s = stats([m.id], ref);
+              const c = Number(cible(m));
+              return (
+                <div key={`c-${m.id}`} className="rounded-2xl border border-slate-200 bg-white p-3 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <Link className="text-blue-700 font-semibold" to={`${base}/${m.id}`}>{m.prenom} {m.nom}</Link>
+                    <span className="text-xs"><PastilleConnexion iso={derniereCx(m.id)} /></span>
+                  </div>
+                  <Jauge valeur={s.caHt} cible={c} petit afficheBadge={false} />
+                  <Paires items={[["CA HT", formatEuro(s.caHt)], ["Objectif", formatEuro(c)], ["Ventes", s.ventes], [LABEL_COLONNE_COMMISSION_BRUT, formatEuro(s.commissionBrut)], ["Mandats", s.mandatsSignes], ["RDV", s.rdvTotal], ["Taux sign.", fmtPct(s.tauxSignature)], ["Appels", s.appels]]} />
+                  {canEdit && (
+                    <div className="flex items-center gap-2 text-sm">
+                      <span className="text-slate-600">Objectif CA HT</span>
+                      <input key={`mo-${m.id}-${ref.m}-${c}`} type="number" min="0" step="500" defaultValue={c} className="glass-input w-28 py-1"
+                        onBlur={(e) => { if (Number(e.target.value) !== c) sauverObjectif(m.id, e.target.value); }} />
+                    </div>
+                  )}
+                  <Link to={`/agenda?agent=${m.id}`} className="inline-block text-sm font-medium text-blue-700">Voir son agenda</Link>
+                </div>
+              );
+            })}
+            {equipe.length === 0 && <p className="text-center glass-muted py-4 text-sm">Aucun commercial rattaché.</p>}
+          </div>
+          <div className="overflow-x-auto hidden md:block">
           <table className="glass-table glass-card overflow-hidden">
             <thead><tr><th>Commercial</th><th>Connexion</th><th>Objectif CA HT</th><th>Avancement</th><th>CA HT</th><th>Ventes</th><th>{LABEL_COLONNE_COMMISSION_BRUT}</th><th>Mandats</th><th>RDV</th><th>Taux sign.</th><th>Appels</th></tr></thead>
             <tbody>
@@ -545,7 +596,21 @@ export default function FicheAgent({ forcedId = null }) {
           <Tuile titre="Jours connectés" valeur={cxStats.jours} />
           <Tuile titre="Temps total" valeur={fmtDuree(cxStats.minutes)} />
         </div>
-        <div className="overflow-x-auto max-h-80 overflow-y-auto">
+        <div className="md:hidden divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white max-h-80 overflow-y-auto">
+          {cxMois.slice(0, 60).map((c) => (
+            <div key={`cx-${c.id}`} className="px-3 py-2.5 text-sm">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-medium text-slate-900 capitalize">{new Date(c.debut).toLocaleDateString("fr-FR", { weekday: "short", day: "2-digit", month: "short" })}</span>
+                <span className="text-slate-700">{fmtDuree(dureeMin(c))}</span>
+              </div>
+              <div className="text-xs text-slate-500">
+                {new Date(c.debut).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })} à {new Date(c.derniere_activite).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })} · {c.appareil ?? "—"}{estChef ? ` · ${nomAgent(c.agent_id)}` : ""}
+              </div>
+            </div>
+          ))}
+          {cxMois.length === 0 && <p className="text-center glass-muted py-4 text-sm">Aucune connexion enregistrée ce mois-ci.</p>}
+        </div>
+        <div className="overflow-x-auto max-h-80 overflow-y-auto hidden md:block">
           <table className="glass-table glass-card overflow-hidden">
             <thead><tr>{estChef && <th>Commercial</th>}<th>Date</th><th>Début</th><th>Fin</th><th>Durée</th><th>Appareil</th></tr></thead>
             <tbody>
@@ -581,17 +646,17 @@ export default function FicheAgent({ forcedId = null }) {
           <div className="glass-card p-4 space-y-4">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="font-semibold text-lg text-slate-800">{estChef ? "Mandats de l'équipe" : "Mandats"}</h2>
-              <div className="ml-auto flex rounded-xl border border-white/50 bg-white/40 p-1 text-sm">
+              <div className="w-full md:w-auto md:ml-auto flex rounded-xl border border-slate-300 bg-slate-100 p-1 text-sm">
                 {[["mois", `Ce mois (${mandatsMois.length})`], ["stock", "Stock actuel"], ["tous", "Tous"]].map(([k, l]) => (
-                  <button key={k} type="button" onClick={() => setVueMandats(k)} className={`px-3 py-1 rounded-lg ${vueMandats === k ? "bg-blue-600 text-white" : "text-slate-700"}`}>{l}</button>
+                  <button key={k} type="button" onClick={() => setVueMandats(k)} className={`flex-1 md:flex-none px-3 py-1.5 rounded-lg whitespace-nowrap ${vueMandats === k ? "bg-blue-600 text-white shadow" : "text-slate-700"}`}>{l}</button>
                 ))}
               </div>
             </div>
             {estChef && (
-              <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={() => setFiltreAgent(null)} className={`px-3 py-1 rounded-full text-xs font-medium border ${!filtreAgent ? "bg-slate-800 text-white border-slate-800" : "bg-white/60 border-white/70"}`}>Tous ({base0.length})</button>
+              <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 md:flex-wrap md:overflow-visible">
+                <button type="button" onClick={() => setFiltreAgent(null)} className={`shrink-0 px-3 py-1 rounded-full text-xs font-medium border ${!filtreAgent ? "bg-slate-800 text-white border-slate-800" : "bg-white/60 border-white/70"}`}>Tous ({base0.length})</button>
                 {equipe.map((m) => (
-                  <button key={m.id} type="button" onClick={() => setFiltreAgent(filtreAgent === m.id ? null : m.id)} className={`px-3 py-1 rounded-full text-xs font-medium border ${filtreAgent === m.id ? "bg-blue-600 text-white border-blue-600" : "bg-white/60 border-white/70"}`}>
+                  <button key={m.id} type="button" onClick={() => setFiltreAgent(filtreAgent === m.id ? null : m.id)} className={`shrink-0 px-3 py-1 rounded-full text-xs font-medium border ${filtreAgent === m.id ? "bg-blue-600 text-white border-blue-600" : "bg-white/60 border-white/70"}`}>
                     {m.prenom} ({base0.filter((x) => x.agent_id === m.id).length})
                   </button>
                 ))}
