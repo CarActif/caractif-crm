@@ -64,7 +64,49 @@ export function ContactTable({
       ) : contacts.length === 0 ? (
         <div className="py-8 text-center text-gray-400">Aucun contact</div>
       ) : (
-  <table className="glass-table">
+<>
+        <ul className="md:hidden space-y-2">
+          {contacts.map((c) => (
+            <li key={`m-${c.id}`} className="rounded-2xl border border-slate-200 bg-white p-3">
+              <div className="flex items-start justify-between gap-2">
+                <p className="font-semibold text-slate-900 break-words">{c.nom_complet}</p>
+                <span className="shrink-0 rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700">{typeLibelle[c.type_contact] || c.type_contact}</span>
+              </div>
+              <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5 text-sm">
+                <div className="min-w-0"><dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Téléphone</dt><dd className="text-slate-900">{c.telephone ? <a className="text-blue-700 font-medium" href={`tel:${c.telephone}`}>{c.telephone}</a> : '—'}</dd></div>
+                <div className="min-w-0"><dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Ville</dt><dd className="text-slate-900 break-words">{c.adresse_ville || '—'}</dd></div>
+                <div className="min-w-0 col-span-2"><dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Email</dt><dd className="text-slate-900 break-all">{c.email || '—'}</dd></div>
+                {c.societe ? <div className="min-w-0 col-span-2"><dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Société</dt><dd className="text-slate-900 break-words">{c.societe}</dd></div> : null}
+              </dl>
+              <div className="mt-3 flex items-center gap-2">
+                <button className="glass-btn-secondary text-sm py-1.5 px-3 flex-1" onClick={() => onEdit(c)}>Éditer</button>
+                <button
+                  className="glass-btn-danger text-sm py-1.5 px-3 flex-1"
+                  disabled={deletingId === c.id}
+                  onClick={async () => {
+                    if (!window.confirm('Supprimer ce contact ?')) return;
+                    setDeletingId(c.id);
+                    const { success, error } = await deleteContact(c.id);
+                    setDeletingId(null);
+                    if (success) {
+                      setContacts(prev => prev.filter(ct => ct.id !== c.id));
+                      showToast('Contact supprimé', 'success');
+                    } else {
+                      if (error === 'Session expirée') {
+                        showToast('Session expirée. Veuillez vous reconnecter.', 'error');
+                      } else {
+                        showToast(error || 'Erreur lors de la suppression', 'error');
+                      }
+                    }
+                  }}
+                >
+                  {deletingId === c.id ? <span className="loading loading-spinner loading-xs" /> : 'Supprimer'}
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <table className="glass-table hidden md:table">
           <thead>
             <tr>
               <th>Nom complet</th>
@@ -131,6 +173,7 @@ export function ContactTable({
             ))}
           </tbody>
         </table>
+        </>
       )}
       {/* Pagination */}
       {totalPages > 1 && (

@@ -77,7 +77,7 @@ function AppWrapper() {
               animate={glassFadeUp.animate}
               exit={glassFadeUp.exit}
               transition={glassFadeUp.transition}
-              className="min-h-full"
+              className={isLogin ? "min-h-full" : "min-h-full max-md:px-3.5 max-md:py-3"}
             >
               <Routes location={location}>
                 <Route path="/" element={<Login />} />

@@ -84,7 +84,7 @@ export default function VehicleList() {
 
   return (
     <div className="glass-page">
-      <div className="px-4 md:px-6 py-4 space-y-4">
+      <div className="md:px-6 py-4 space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h1 className="glass-heading">Mes mandats</h1>

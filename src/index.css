@@ -521,7 +521,7 @@ button, [role="button"], a, summary, select, label, input[type="checkbox"], inpu
 @media (max-width: 767px) {
   /* Marges : on récupère l'espace perdu */
   .glass-page {
-    padding: 10px 10px calc(16px + env(safe-area-inset-bottom));
+    padding: 0 0 calc(16px + env(safe-area-inset-bottom));
     min-height: 0;
   }
   .glass-page-inner {
@@ -620,10 +620,10 @@ button, [role="button"], a, summary, select, label, input[type="checkbox"], inpu
    se distinguent nettement (aucun contenu ni fonction modifie)
    ===================================================================== */
 :root {
-  --c-page: #dde4ef;
+  --c-page: #e8eef7;
   --c-card: #ffffff;
   --c-card-inner: #f4f7fb;
-  --c-tray: #e9eef6;
+  --c-tray: #edf1f8;
   --c-line: #cfd8e5;
   --c-line-soft: #e1e7f0;
   --c-field-border: #94a3b8;
@@ -632,7 +632,7 @@ button, [role="button"], a, summary, select, label, input[type="checkbox"], inpu
 
 body {
   background-color: var(--c-page);
-  background-image: linear-gradient(180deg, #e3e9f3 0%, #d9e1ed 100%);
+  background-image: linear-gradient(180deg, #edf2f9 0%, #e5ecf6 100%);
   background-attachment: scroll;
 }
 
@@ -728,8 +728,8 @@ main input[type="radio"] { accent-color: #2563eb; }
 
 /* Boutons : secondaire = blanc cerclé, danger = rose cerclé, principal inchangé */
 .glass-btn-secondary,
-main button[class*="bg-white"],
-main button[class*="bg-slate-50"],
+main button[class*="bg-white"]:not([class*="text-left"]),
+main button[class*="bg-slate-50"]:not([class*="text-left"]),
 main button[class*="bg-slate-100"],
 main a[class*="bg-white"][class*="rounded"] {
   background-color: #fff;
@@ -772,3 +772,7 @@ main button[class*="text-red-"][class*="border"] {
 
 /* Texte secondaire plus lisible */
 .glass-muted { color: #526077; }
+
+/* Listes de lignes cliquables (ex. conversations) : séparateurs fins, pas de cadres */
+main button[class*="text-left"][class*="w-full"] { border: 0; box-shadow: none; background-color: transparent; }
+main ul > li + li > button[class*="text-left"] { border-top: 1px solid var(--c-line-soft); }

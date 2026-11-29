@@ -136,10 +136,11 @@ export default function FacturationPage() {
           label="Commissions TTC sur mes véhicules (payées par les clients)"
           v={totals.totalCommissionTtc}
         />
-        <StatCard label="Nb ventes" v={rows.length} />
+        <StatCard label="Nb ventes" v={rows.length} suffix="nb" />
         <StatCard
           label="Validations requises"
           v={totals.validationsRequises}
+          suffix="nb"
         />
       </section>
 
@@ -387,7 +388,7 @@ function StatCard({
       <div
         className={`text-xl font-semibold ${hi ? "text-commission-glow" : "text-slate-800"}`}
       >
-        {suffix === "%" ? `${v.toFixed(1)} %` : fmt(v)}
+        {suffix === "%" ? `${v.toFixed(1)} %` : suffix === "nb" ? String(v) : fmt(v)}
       </div>
     </div>
   );

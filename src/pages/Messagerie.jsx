@@ -266,7 +266,7 @@ export default function Messagerie() {
   const ouverte = (id) => { setNouveau(false); setSelId(id); chargerListe(); };
 
   return (
-    <div className="px-3 py-3 md:px-6 md:py-6">
+    <div className="md:px-6 md:py-6">
       <div className="max-w-6xl mx-auto rounded-2xl border border-white/50 bg-white/60 backdrop-blur shadow-lg overflow-hidden grid md:grid-cols-[320px_minmax(0,1fr)] h-[calc(100dvh-6.5rem)] md:h-[calc(100svh-3rem)]"
         style={plein ? { position: "fixed", left: 0, right: 0, top: boite.top, height: boite.height, zIndex: 60, maxWidth: "none", borderRadius: 0, border: 0, margin: 0, background: "#f8fafc" } : undefined}>
 
