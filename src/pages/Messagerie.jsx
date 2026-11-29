@@ -186,7 +186,28 @@ export default function Messagerie() {
     };
   }, [agent?.id, chargerListe]);
 
-  useEffect(() => { bas.current?.scrollIntoView({ block: "end" }); }, [messages, selId]);
+  // Défilement du fil uniquement (scrollIntoView faisait aussi défiler la page entière sur iPhone)
+  const fil = useRef(null);
+  useEffect(() => { const el = fil.current; if (el) el.scrollTop = el.scrollHeight; }, [messages, selId]);
+
+  // Clavier iOS : la hauteur de la messagerie suit la zone réellement visible, la page ne bouge plus
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return undefined;
+    const root = document.documentElement;
+    const maj = () => {
+      root.style.setProperty("--vvh", `${Math.round(vv.height)}px`);
+      if (vv.height < window.innerHeight - 80) window.scrollTo(0, 0);
+    };
+    maj();
+    vv.addEventListener("resize", maj);
+    vv.addEventListener("scroll", maj);
+    return () => {
+      vv.removeEventListener("resize", maj);
+      vv.removeEventListener("scroll", maj);
+      root.style.removeProperty("--vvh");
+    };
+  }, []);
 
   const conv = useMemo(() => liste.find((c) => c.id === selId) || null, [liste, selId]);
   const listeFiltree = useMemo(() => {
@@ -236,7 +257,7 @@ export default function Messagerie() {
 
   return (
     <div className="px-3 py-3 md:px-6 md:py-6">
-      <div className="max-w-6xl mx-auto rounded-2xl border border-white/50 bg-white/60 backdrop-blur shadow-lg overflow-hidden grid md:grid-cols-[320px_minmax(0,1fr)] h-[calc(100svh-6.5rem)] md:h-[calc(100svh-3rem)]">
+      <div className="max-w-6xl mx-auto rounded-2xl border border-white/50 bg-white/60 backdrop-blur shadow-lg overflow-hidden grid md:grid-cols-[320px_minmax(0,1fr)] h-[calc(var(--vvh,100dvh)-6.5rem)] md:h-[calc(100svh-3rem)]">
 
         {/* Liste */}
         <section className={`${selId ? "hidden md:flex" : "flex"} flex-col min-h-0 border-r border-slate-200/70`}>
@@ -300,7 +321,7 @@ export default function Messagerie() {
                 </div>
               </header>
 
-              <div className="flex-1 overflow-y-auto px-3 py-4 space-y-1 bg-slate-50/60">
+              <div ref={fil} className="flex-1 overflow-y-auto overscroll-contain px-3 py-4 space-y-1 bg-slate-50/60">
                 {messages.length === 0 && <p className="text-center text-sm text-slate-500 py-6">Aucun message. Écrivez le premier.</p>}
                 {messages.map((m, i) => {
                   const moi = m.auteur_id === agent?.id;
