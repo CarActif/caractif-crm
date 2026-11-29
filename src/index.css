@@ -673,12 +673,12 @@ body {
 }
 
 /* Éléments « blanc translucide » écrits en dur dans les pages */
-main [class*="bg-white/"] {
+main :is([class^="bg-white/"], [class*=" bg-white/"]) {
   background-color: #ffffff !important;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
-main :is(.glass-card, .glass-surface, .glass-kpi, .mandate-card, .glass-modal) [class*="bg-white/"] {
+main :is(.glass-card, .glass-surface, .glass-kpi, .mandate-card, .glass-modal) :is([class^="bg-white/"], [class*=" bg-white/"]) {
   background-color: var(--c-card-inner) !important;
   outline: 1px solid var(--c-line-soft);
   outline-offset: -1px;
@@ -728,10 +728,8 @@ main input[type="radio"] { accent-color: #2563eb; }
 
 /* Boutons : secondaire = blanc cerclé, danger = rose cerclé, principal inchangé */
 .glass-btn-secondary,
-main button[class*="bg-white"]:not([class*="text-left"]),
-main button[class*="bg-slate-50"]:not([class*="text-left"]),
-main button[class*="bg-slate-100"],
-main a[class*="bg-white"][class*="rounded"] {
+main button:is([class^="bg-white"], [class*=" bg-white"], [class^="bg-slate-50"], [class*=" bg-slate-50"], [class^="bg-slate-100"], [class*=" bg-slate-100"]):not([class*="text-left"]),
+main a:is([class^="bg-white"], [class*=" bg-white"])[class*="rounded"] {
   background-color: #fff;
   border: 1.5px solid var(--c-action-border);
   color: #1e293b;
@@ -739,7 +737,7 @@ main a[class*="bg-white"][class*="rounded"] {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
-main button[class*="bg-slate-100"] { background-color: #eef2f8; }
+main button:is([class^="bg-slate-100"], [class*=" bg-slate-100"]) { background-color: #eef2f8; }
 .glass-btn-danger,
 main button[class*="text-red-"][class*="border"] {
   background-color: #fff5f5;
@@ -776,3 +774,12 @@ main button[class*="text-red-"][class*="border"] {
 /* Listes de lignes cliquables (ex. conversations) : séparateurs fins, pas de cadres */
 main button[class*="text-left"][class*="w-full"] { border: 0; box-shadow: none; background-color: transparent; }
 main ul > li + li > button[class*="text-left"] { border-top: 1px solid var(--c-line-soft); }
+
+/* Marges latérales uniques sur mobile : c'est App.jsx qui fournit la marge,
+   la racine de chaque page ne la double plus */
+@media (max-width: 767px) {
+  main[class*="overflow-y-auto"] > div > :is([class*="p-4"], [class*="p-5"], [class*="p-6"], [class*="p-8"], [class*="px-3"], [class*="px-4"], [class*="px-5"], [class*="px-6"]):not(.glass-card):not(.glass-kpi) {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
