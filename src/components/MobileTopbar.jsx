@@ -8,14 +8,18 @@ import { useNavigate } from "react-router-dom";
 
 const ROLE = { gerant: "Gérant", chef: "Chef de secteur", admin_rh: "Administratif et RH" };
 
-function Marque({ taille = 36 }) {
+function Avatar({ agent, initiales, taille = 36 }) {
+  const style = { width: taille, height: taille, fontSize: taille * 0.38 };
+  if (agent?.photo_url) {
+    return <img src={agent.photo_url} alt="" className="shrink-0 rounded-full object-cover ring-2 ring-white shadow-md" style={style} />;
+  }
   return (
     <span
-      className="grid place-items-center shrink-0 rounded-[30%] bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-bold shadow-md shadow-blue-600/30"
-      style={{ width: taille, height: taille, fontSize: taille * 0.45 }}
+      className="grid place-items-center shrink-0 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-semibold ring-2 ring-white shadow-md shadow-blue-600/25"
+      style={style}
       aria-hidden
     >
-      C
+      {initiales || "·"}
     </span>
   );
 }
@@ -72,8 +76,11 @@ export default function MobileTopbar() {
             <path d="M3 6h14M3 10h14M3 14h9" />
           </svg>
         </button>
-        <Marque taille={28} />
-        <div className="font-semibold text-slate-900 tracking-tight truncate">CarActif CRM</div>
+        <Avatar agent={agent} initiales={initiales} taille={34} />
+        <div className="min-w-0 leading-tight">
+          <p className="text-sm font-semibold text-slate-900 tracking-tight truncate">{nom || "CarActif CRM"}</p>
+          {agent && <p className="text-[11px] text-slate-500 truncate">{role}</p>}
+        </div>
       </div>
 
       <AnimatePresence>
@@ -100,10 +107,10 @@ export default function MobileTopbar() {
               style={{ marginTop: "env(safe-area-inset-top)", marginBottom: "env(safe-area-inset-bottom)" }}
             >
               <div className="flex items-center gap-3 px-5 pt-6 pb-5">
-                <Marque taille={44} />
+                <Avatar agent={agent} initiales={initiales} taille={52} />
                 <div className="min-w-0 flex-1">
-                  <p className="font-semibold text-slate-900 leading-tight tracking-tight">CarActif CRM</p>
-                  <p className="text-xs text-slate-500 leading-tight mt-0.5">Gestion des mandats</p>
+                  <p className="font-semibold text-slate-900 leading-tight tracking-tight truncate">{nom || "CarActif CRM"}</p>
+                  <p className="text-xs text-slate-500 leading-tight mt-0.5 truncate">{agent ? role : "Gestion des mandats"}</p>
                 </div>
                 <button
                   type="button"
@@ -122,15 +129,6 @@ export default function MobileTopbar() {
               </div>
 
               <div className="p-4 pt-3 space-y-2.5 bg-gradient-to-t from-slate-50 to-white">
-                {agent && (
-                  <div className="flex items-center gap-3 rounded-3xl bg-white shadow-sm ring-1 ring-slate-100 px-3.5 py-3">
-                    <span className="h-10 w-10 shrink-0 rounded-full bg-gradient-to-br from-slate-700 to-slate-900 text-white text-sm font-semibold grid place-items-center">{initiales}</span>
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-slate-900 truncate">{nom}</p>
-                      <p className="text-xs text-slate-500 truncate">{role}</p>
-                    </div>
-                  </div>
-                )}
                 <button
                   type="button"
                   onClick={deconnexion}

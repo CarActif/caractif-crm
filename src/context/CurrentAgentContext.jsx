@@ -37,7 +37,7 @@ export function CurrentAgentProvider({ children }) {
 
       const { data: agent, error } = await supabase
         .from("agents")
-        .select("id, prenom, nom, email, role, statut_contrat, actif, departements, superviseur_id")
+        .select("id, prenom, nom, email, role, statut_contrat, actif, departements, superviseur_id, photo_url")
         .eq("user_id", session.user.id)
         .maybeSingle();
 
