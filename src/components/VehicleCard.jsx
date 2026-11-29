@@ -25,34 +25,38 @@ export default function VehicleCard({ item, onChangeStatus, onEdit, onDelete }) 
 
   return (
     <article className="mandate-card !p-3 !gap-3">
-      <div className="w-full aspect-[16/10] rounded-lg overflow-hidden bg-slate-100/70 border-[0.5px] border-slate-200">
-        {src ? (
-          <img
-            src={src}
-            alt={`${marque} ${modele}`.trim() || "Véhicule"}
-            className="w-full h-full object-cover"
-            loading="lazy"
-            decoding="async"
-            onError={e => { e.currentTarget.style.display = 'none'; }}
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center text-xs glass-muted">Aucune photo</div>
-        )}
+      <div className="flex gap-3 md:flex-col md:gap-3">
+        <div className="w-28 shrink-0 self-start aspect-[4/3] md:w-full md:aspect-[16/10] rounded-xl overflow-hidden bg-slate-100 border border-slate-200">
+          {src ? (
+            <img
+              src={src}
+              alt={`${marque} ${modele}`.trim() || "Véhicule"}
+              className="w-full h-full object-cover"
+              loading="lazy"
+              decoding="async"
+              onError={e => { e.currentTarget.style.display = 'none'; }}
+            />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center text-xs glass-muted text-center px-1">Aucune photo</div>
+          )}
+        </div>
+
+        <div className="space-y-1.5 min-w-0 flex-1">
+          <h3 className="text-[15px] font-semibold leading-snug text-slate-900 break-words">{marque} {modele}</h3>
+          <span className="block text-base font-bold text-slate-900 whitespace-nowrap md:hidden">{eur(prix)}</span>
+          {item.annee != null && (
+            <p className="text-xs glass-muted">{item.annee} · {item.kilometrage?.toLocaleString('fr-FR') ?? '—'} km</p>
+          )}
+          <div className="text-xs text-slate-600 md:pt-1.5 md:border-t md:border-slate-100 space-y-0.5">
+            <p className="truncate">👤 {nom}</p>
+            {telephone && <p>📞 {telephone}</p>}
+          </div>
+        </div>
       </div>
 
-      <div className="space-y-1.5 min-w-0">
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="text-[15px] font-semibold leading-snug text-slate-900 min-w-0 break-words">{marque} {modele}</h3>
-          <span className="text-[15px] font-bold text-slate-900 whitespace-nowrap">{eur(prix)}</span>
-        </div>
-        {item.annee != null && (
-          <p className="text-xs glass-muted">{item.annee} · {item.kilometrage?.toLocaleString('fr-FR') ?? '—'} km</p>
-        )}
-        <div className="text-xs text-slate-600 pt-1.5 border-t border-slate-100 space-y-0.5">
-          <p className="truncate">👤 {nom}</p>
-          {telephone && <p>📞 {telephone}</p>}
-        </div>
+      <div className="flex items-center justify-between gap-2 min-w-0">
         <span className="glass-commission-chip text-xs py-0.5 px-2 inline-block">Commission TTC : {eur(comTTC)}</span>
+        <span className="hidden md:inline text-[15px] font-bold text-slate-900 whitespace-nowrap">{eur(prix)}</span>
       </div>
 
       <div className="space-y-2">
@@ -60,15 +64,15 @@ export default function VehicleCard({ item, onChangeStatus, onEdit, onDelete }) 
         <select
           value={item.statut ?? ""}
           onChange={e => onChangeStatus?.(item.id, e.target.value)}
-          className="glass-input text-xs py-1.5 w-full min-w-0"
+          className="glass-input text-sm md:text-xs py-1.5 w-full min-w-0"
         >
           {STATI.map(s => (<option key={s} value={s}>{s}</option>))}
         </select>
         <div className="grid grid-cols-2 gap-2">
-          <button type="button" className="glass-btn-secondary py-1.5 text-xs justify-center gap-1" onClick={() => onEdit?.(item)}>
+          <button type="button" className="glass-btn-secondary py-1.5 text-sm md:text-xs justify-center gap-1" onClick={() => onEdit?.(item)}>
             <Pencil className="w-3.5 h-3.5 shrink-0" /><span>Modifier</span>
           </button>
-          <button type="button" className="glass-btn-danger py-1.5 text-xs justify-center gap-1" onClick={() => onDelete?.(item.id)}>
+          <button type="button" className="glass-btn-danger py-1.5 text-sm md:text-xs justify-center gap-1" onClick={() => onDelete?.(item.id)}>
             <Trash2 className="w-3.5 h-3.5 shrink-0" /><span>Supprimer</span>
           </button>
         </div>

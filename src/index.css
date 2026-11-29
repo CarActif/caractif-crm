@@ -620,10 +620,10 @@ button, [role="button"], a, summary, select, label, input[type="checkbox"], inpu
    se distinguent nettement (aucun contenu ni fonction modifie)
    ===================================================================== */
 :root {
-  --c-page: #e8eef7;
+  --c-page: #eff4fa;
   --c-card: #ffffff;
   --c-card-inner: #f4f7fb;
-  --c-tray: #edf1f8;
+  --c-tray: #f1f5fa;
   --c-line: #cfd8e5;
   --c-line-soft: #e1e7f0;
   --c-field-border: #94a3b8;
@@ -632,7 +632,7 @@ button, [role="button"], a, summary, select, label, input[type="checkbox"], inpu
 
 body {
   background-color: var(--c-page);
-  background-image: linear-gradient(180deg, #edf2f9 0%, #e5ecf6 100%);
+  background-image: linear-gradient(180deg, #f4f8fc 0%, #edf2f9 100%);
   background-attachment: scroll;
 }
 
@@ -801,3 +801,6 @@ main ul > li + li > button[class*="text-left"] { border-top: 1px solid var(--c-l
 }
 .glass-btn:disabled, .glass-button:disabled { opacity: 0.5; }
 @media (pointer: coarse) { .glass-btn, .glass-button { min-height: 44px; } }
+
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

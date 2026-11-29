@@ -589,23 +589,32 @@ export default function FicheAgent({ forcedId = null }) {
       )}
 
       {/* Connexions */}
-      <div className="glass-card p-4 space-y-3">
-        <h2 className="font-semibold text-lg text-slate-800 capitalize">Connexions au CRM — {libelleMois(ref)}</h2>
-        <div className="grid grid-cols-3 gap-3">
-          <Tuile titre="Sessions" valeur={cxStats.sessions} />
-          <Tuile titre="Jours connectés" valeur={cxStats.jours} />
-          <Tuile titre="Temps total" valeur={fmtDuree(cxStats.minutes)} />
+      <div className="glass-card p-4 md:p-5 space-y-4">
+        <div>
+          <h2 className="font-semibold text-lg text-slate-900 capitalize">Connexions au CRM</h2>
+          <p className="text-sm text-slate-500 capitalize">{libelleMois(ref)}</p>
         </div>
-        <div className="md:hidden divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white max-h-80 overflow-y-auto">
+        <div className="grid grid-cols-3 gap-2.5">
+          {[["Sessions", cxStats.sessions], ["Jours", cxStats.jours], ["Temps total", fmtDuree(cxStats.minutes)]].map(([l, v]) => (
+            <div key={l} className="rounded-2xl bg-slate-50 ring-1 ring-slate-200 px-3 py-3 text-center">
+              <div className="text-xl md:text-2xl font-bold text-slate-900 leading-tight break-words">{v}</div>
+              <div className="mt-1 text-[11px] font-semibold uppercase tracking-wide text-slate-400">{l}</div>
+            </div>
+          ))}
+        </div>
+        <div className="md:hidden space-y-2 max-h-96 overflow-y-auto">
           {cxMois.slice(0, 60).map((c) => (
-            <div key={`cx-${c.id}`} className="px-3 py-2.5 text-sm">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-medium text-slate-900 capitalize">{new Date(c.debut).toLocaleDateString("fr-FR", { weekday: "short", day: "2-digit", month: "short" })}</span>
-                <span className="text-slate-700">{fmtDuree(dureeMin(c))}</span>
+            <div key={`cx-${c.id}`} className="flex items-center gap-3 rounded-2xl bg-white ring-1 ring-slate-200 px-3 py-2.5">
+              <div className="h-10 w-10 shrink-0 rounded-xl bg-blue-50 text-blue-700 grid place-items-center text-xs font-bold leading-none text-center">
+                {new Date(c.debut).toLocaleDateString("fr-FR", { day: "2-digit" })}
               </div>
-              <div className="text-xs text-slate-500">
-                {new Date(c.debut).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })} à {new Date(c.derniere_activite).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })} · {c.appareil ?? "—"}{estChef ? ` · ${nomAgent(c.agent_id)}` : ""}
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-medium text-slate-900 capitalize truncate">{new Date(c.debut).toLocaleDateString("fr-FR", { weekday: "long", month: "short" })}{estChef ? ` · ${nomAgent(c.agent_id)}` : ""}</p>
+                <p className="text-xs text-slate-500">
+                  {new Date(c.debut).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })} à {new Date(c.derniere_activite).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })} · {c.appareil ?? "—"}
+                </p>
               </div>
+              <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">{fmtDuree(dureeMin(c))}</span>
             </div>
           ))}
           {cxMois.length === 0 && <p className="text-center glass-muted py-4 text-sm">Aucune connexion enregistrée ce mois-ci.</p>}

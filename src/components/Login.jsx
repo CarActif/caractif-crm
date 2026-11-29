@@ -20,10 +20,8 @@ export default function Login() {
       email: email.trim(),
       password: password.trim(),
     };
-    console.log("[Login] signInWithPassword — payload:", credentials);
 
-    const { data, error } = await supabase.auth.signInWithPassword(credentials);
-    console.log("[Login] signInWithPassword — résultat:", { data, error });
+    const { error } = await supabase.auth.signInWithPassword(credentials);
 
     setLoading(false);
 
@@ -36,33 +34,38 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-dvh flex items-center justify-center px-4 glass-page">
+    <div
+      className="min-h-dvh flex flex-col items-center justify-center px-5 py-8"
+      style={{ paddingTop: "max(2rem, env(safe-area-inset-top))", paddingBottom: "max(2rem, env(safe-area-inset-bottom))" }}
+    >
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-md glass-card p-8 space-y-6"
+        className="w-full max-w-sm rounded-[28px] bg-white p-6 sm:p-8 space-y-6 border border-slate-200 shadow-[0_24px_60px_-16px_rgba(15,23,42,0.25)]"
       >
-        <div className="text-center space-y-2">
+        <div className="text-center space-y-3">
           <img
             src="/caractiflogo.png"
             alt="CarActif"
-            className="h-24 mx-auto object-contain"
+            className="h-16 mx-auto object-contain"
           />
-          <h1 className="glass-heading">Connexion CRM</h1>
-          <p className="text-sm glass-muted">Accédez à votre espace CarActif</p>
+          <div className="space-y-1">
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900">Connexion</h1>
+            <p className="text-sm text-slate-500">Accédez à votre espace CarActif</p>
+          </div>
         </div>
 
         {errorMsg && (
           <div
             role="alert"
-            className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+            className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
           >
             {errorMsg}
           </div>
         )}
 
         <div className="space-y-4">
-          <div>
-            <label htmlFor="email" className="glass-label">
+          <div className="space-y-1.5">
+            <label htmlFor="email" className="block text-sm font-medium text-slate-700">
               Email
             </label>
             <input
@@ -73,12 +76,12 @@ export default function Login() {
               required
               autoComplete="email"
               placeholder="agent@caractif.fr"
-              className="glass-input"
+              className="glass-input !h-12 !rounded-2xl !px-4"
             />
           </div>
 
-          <div>
-            <label htmlFor="password" className="glass-label">
+          <div className="space-y-1.5">
+            <label htmlFor="password" className="block text-sm font-medium text-slate-700">
               Mot de passe
             </label>
             <input
@@ -89,7 +92,7 @@ export default function Login() {
               required
               autoComplete="current-password"
               placeholder="••••••••"
-              className="glass-input"
+              className="glass-input !h-12 !rounded-2xl !px-4"
             />
           </div>
         </div>
@@ -97,11 +100,12 @@ export default function Login() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full glass-btn-primary py-3 disabled:opacity-60 disabled:cursor-not-allowed"
+          className="w-full h-12 rounded-2xl glass-btn-primary text-base disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {loading ? "Connexion en cours…" : "Se connecter"}
         </button>
       </form>
+      <p className="mt-6 text-xs text-slate-400">CarActif · Gestion des mandats</p>
     </div>
   );
 }
