@@ -210,7 +210,7 @@ export default function Agenda() {
           </div>
           <div className="grid relative" style={{ gridTemplateColumns: "56px repeat(7, 1fr)" }}>
             <div>
-              {heures.map((h) => <div key={h} className="text-[11px] text-slate-400 text-right pr-2 -mt-2" style={{ height: PX }}>{h > H0 ? `${h}:00` : ""}</div>)}
+              {heures.map((h) => <div key={h} className="text-xs text-slate-400 text-right pr-2 -mt-2" style={{ height: PX }}>{h > H0 ? `${h}:00` : ""}</div>)}
             </div>
             {jours.map((j) => (
               <div key={j.toISOString()} className="relative border-l border-slate-100" style={{ height: (H1 - H0) * PX }}>

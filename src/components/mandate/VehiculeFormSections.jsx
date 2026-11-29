@@ -22,7 +22,7 @@ export const SECTIONS = [
 export function NavSections({ sections = SECTIONS }) {
   const aller = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   return (
-    <nav className="sticky top-0 z-20 -mx-1 mb-4 flex gap-2 overflow-x-auto rounded-xl bg-white/80 p-2 backdrop-blur border border-white/60 shadow-sm">
+    <nav className="sticky top-[var(--topbar-h,0px)] z-20 -mx-1 mb-4 flex gap-2 overflow-x-auto rounded-xl bg-white/80 p-2 backdrop-blur border border-white/60 shadow-sm">
       {sections.map((s) => (
         <button key={s.id} type="button" onClick={() => aller(s.id)} className="whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100">
           {s.label}

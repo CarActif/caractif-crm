@@ -73,7 +73,7 @@ export default function ContactEditPage() {
   const bicValid = !form.bic || /^([A-Z0-9]{8}|[A-Z0-9]{11})$/.test(form.bic.replace(/\s/g, ''));
   const emailValid = !form.email || /^\S+@\S+\.\S+$/.test(form.email);
 
-  if (loading) return <div className="min-h-screen flex items-center justify-center">Chargement…</div>;
+  if (loading) return <div className="min-h-dvh flex items-center justify-center">Chargement…</div>;
 
   return (
     <div className="glass-page w-full flex flex-col justify-start items-center">
