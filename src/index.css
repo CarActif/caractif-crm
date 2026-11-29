@@ -804,3 +804,23 @@ main ul > li + li > button[class*="text-left"] { border-top: 1px solid var(--c-l
 
 .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Navbar en relief */
+.glass-topbar {
+  background: #ffffff;
+  border-bottom: 0;
+  border-radius: 0 0 22px 22px;
+  box-shadow: 0 10px 28px -6px rgba(15, 23, 42, 0.28), 0 2px 6px rgba(15, 23, 42, 0.10), inset 0 -1px 0 rgba(15, 23, 42, 0.06);
+}
+.glass-topbar button[aria-label] {
+  background: linear-gradient(180deg, #ffffff 0%, #eef2f8 100%);
+  border: 1px solid #d5ddea;
+  box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.22), inset 0 1px 0 #fff;
+}
+.glass-sidebar {
+  background: #ffffff;
+  border-right: 0;
+  box-shadow: 10px 0 30px -8px rgba(15, 23, 42, 0.22), 2px 0 6px rgba(15, 23, 42, 0.08);
+  position: relative;
+  z-index: 20;
+}
