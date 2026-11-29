@@ -190,24 +190,34 @@ export default function Messagerie() {
   const fil = useRef(null);
   useEffect(() => { const el = fil.current; if (el) el.scrollTop = el.scrollHeight; }, [messages, selId]);
 
-  // Clavier iOS : la hauteur de la messagerie suit la zone réellement visible, la page ne bouge plus
+  // Clavier iOS : sur mobile, le fil ouvert est épinglé à la zone réellement visible
+  // (au-dessus du clavier), la page ne peut plus défiler dessous.
+  const [mobile, setMobile] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches);
+  const [boite, setBoite] = useState({ top: 0, height: typeof window !== "undefined" ? window.innerHeight : 0 });
   useEffect(() => {
-    const vv = window.visualViewport;
-    if (!vv) return undefined;
-    const root = document.documentElement;
-    const maj = () => {
-      root.style.setProperty("--vvh", `${Math.round(vv.height)}px`);
-      if (vv.height < window.innerHeight - 80) window.scrollTo(0, 0);
-    };
-    maj();
-    vv.addEventListener("resize", maj);
-    vv.addEventListener("scroll", maj);
-    return () => {
-      vv.removeEventListener("resize", maj);
-      vv.removeEventListener("scroll", maj);
-      root.style.removeProperty("--vvh");
-    };
+    const mq = window.matchMedia("(max-width: 767px)");
+    const f = () => setMobile(mq.matches);
+    mq.addEventListener("change", f);
+    return () => mq.removeEventListener("change", f);
   }, []);
+  const plein = mobile && !!selId;
+  useEffect(() => {
+    if (!plein) return undefined;
+    const vv = window.visualViewport;
+    const maj = () => setBoite({ top: vv ? vv.offsetTop : 0, height: vv ? vv.height : window.innerHeight });
+    maj();
+    const prev = { h: document.documentElement.style.overflow, b: document.body.style.overflow };
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    if (vv) { vv.addEventListener("resize", maj); vv.addEventListener("scroll", maj); }
+    window.addEventListener("scroll", maj);
+    return () => {
+      if (vv) { vv.removeEventListener("resize", maj); vv.removeEventListener("scroll", maj); }
+      window.removeEventListener("scroll", maj);
+      document.documentElement.style.overflow = prev.h;
+      document.body.style.overflow = prev.b;
+    };
+  }, [plein]);
 
   const conv = useMemo(() => liste.find((c) => c.id === selId) || null, [liste, selId]);
   const listeFiltree = useMemo(() => {
@@ -257,7 +267,8 @@ export default function Messagerie() {
 
   return (
     <div className="px-3 py-3 md:px-6 md:py-6">
-      <div className="max-w-6xl mx-auto rounded-2xl border border-white/50 bg-white/60 backdrop-blur shadow-lg overflow-hidden grid md:grid-cols-[320px_minmax(0,1fr)] h-[calc(var(--vvh,100dvh)-6.5rem)] md:h-[calc(100svh-3rem)]">
+      <div className="max-w-6xl mx-auto rounded-2xl border border-white/50 bg-white/60 backdrop-blur shadow-lg overflow-hidden grid md:grid-cols-[320px_minmax(0,1fr)] h-[calc(100dvh-6.5rem)] md:h-[calc(100svh-3rem)]"
+        style={plein ? { position: "fixed", left: 0, right: 0, top: boite.top, height: boite.height, zIndex: 60, maxWidth: "none", borderRadius: 0, border: 0, margin: 0, background: "#f8fafc" } : undefined}>
 
         {/* Liste */}
         <section className={`${selId ? "hidden md:flex" : "flex"} flex-col min-h-0 border-r border-slate-200/70`}>
@@ -308,7 +319,7 @@ export default function Messagerie() {
             </div>
           ) : (
             <>
-              <header className="flex items-center gap-3 px-3 py-3 border-b border-slate-200/70">
+              <header className="flex items-center gap-3 px-3 py-3 border-b border-slate-200/70 bg-white" style={{ paddingTop: plein ? "max(0.75rem, env(safe-area-inset-top))" : undefined }}>
                 <button type="button" onClick={() => setSelId(null)} className="md:hidden p-1 rounded hover:bg-slate-100" aria-label="Retour"><ArrowLeft size={20} /></button>
                 {conv.type === "direct"
                   ? <Avatar nom={conv.titre} photo={conv.interlocuteur?.photo_url} />
@@ -370,7 +381,7 @@ export default function Messagerie() {
                 <div ref={bas} />
               </div>
 
-              <footer className="border-t border-slate-200/70 p-2 bg-white/70 space-y-2">
+              <footer className="border-t border-slate-200/70 p-2 bg-white space-y-2" style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}>
                 {mandat && (
                   <div className="flex items-center gap-2 rounded-lg bg-blue-50 border border-blue-200 px-3 py-2 text-sm">
                     <Car size={16} className="text-blue-600" />
