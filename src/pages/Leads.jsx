@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import Swal from "sweetalert2";
+import LeadCardBody from "@/components/LeadCardBody";
 import { useCurrentAgent } from "@/context/CurrentAgentContext";
 import {
   fetchNouvellesDemandes,
@@ -138,16 +139,10 @@ function NouvellesDemandesTab({ agentId, onTaken }) {
       <div className="md:hidden space-y-3">
         {filtered.map((d) => (
           <div key={d.id} className="glass-card p-4 space-y-3">
-            <div className="flex items-start justify-between gap-3">
-              <p className="font-semibold text-slate-800 break-words min-w-0">{d.prenom} {d.nom}</p>
-              <span className="text-xs glass-muted whitespace-nowrap">{formatDate(d.created_at)}</span>
-            </div>
-            <div className="text-sm space-y-1.5">
-              <a href={`tel:${d.telephone}`} className="block text-blue-700 font-medium">📞 {d.telephone}</a>
-              <a href={`mailto:${d.email}`} className="block text-blue-700 break-all">✉️ {d.email}</a>
-              <p className="glass-muted">📍 <LocalisationCell lead={d} /></p>
-            </div>
-            {d.message && <p className="text-sm italic glass-muted break-words">« {d.message} »</p>}
+            <LeadCardBody lead={d}>
+              <span className="text-xs text-slate-400 whitespace-nowrap">{formatDate(d.created_at)}</span>
+            </LeadCardBody>
+            {d.message && <p className="text-sm text-slate-600 bg-slate-50 rounded-xl px-3 py-2 break-words">{d.message}</p>}
             <button
               onClick={() => handleTake(d)}
               disabled={takingId === d.id}
@@ -205,13 +200,8 @@ function MesLeadsTab({ agentId, refreshKey }) {
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div className="min-w-0">
               <p className="font-semibold text-slate-800 break-words">{lead.prenom} {lead.nom}</p>
-              <div className="text-sm space-y-1 sm:space-y-0">
-                <a href={`tel:${lead.telephone}`} className="block sm:inline text-blue-700 font-medium">📞 {lead.telephone}</a>
-                <span className="hidden sm:inline glass-muted"> · </span>
-                <a href={`mailto:${lead.email}`} className="block sm:inline text-blue-700 break-all">✉️ {lead.email}</a>
-                <span className="hidden sm:inline glass-muted"> · </span>
-                <span className="block sm:inline glass-muted">📍 <LocalisationCell lead={lead} /></span>
-              </div>
+              <p className="text-sm text-slate-600 break-all">{lead.telephone} · {lead.email}</p>
+              <p className="text-xs text-slate-500 mt-0.5">Secteur {lead.code_postal || lead.departement || "—"}</p>
               <p className="text-xs glass-muted">Attribué le {formatDate(lead.attribuee_le)}</p>
             </div>
             <select

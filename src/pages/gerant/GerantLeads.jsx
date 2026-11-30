@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import LeadCardBody from "@/components/LeadCardBody";
 import Swal from "sweetalert2";
 import { supabase } from "@/supabaseClient";
 import { fetchAllDemandes, reassignDemande, releaseDemande, deleteDemande } from "@/lib/leads";
@@ -158,18 +159,12 @@ export default function GerantLeads() {
       <div className="md:hidden space-y-3">
         {demandes.map((d) => (
           <div key={d.id} className="glass-card p-4 space-y-3">
-            <div className="flex items-start justify-between gap-3">
-              <p className="font-semibold text-slate-800 break-words min-w-0">{d.prenom} {d.nom}</p>
-              <span className="text-xs glass-muted whitespace-nowrap">{formatDate(d.created_at)}</span>
-            </div>
-            <div className="text-sm space-y-1.5">
-              <a href={`tel:${d.telephone}`} className="block text-blue-700 font-medium">📞 {d.telephone}</a>
-              <a href={`mailto:${d.email}`} className="block text-blue-700 break-all">✉️ {d.email}</a>
-              <p className="glass-muted">📍 {d.code_postal || d.departement || "—"}</p>
-              <p className="glass-muted">
-                {STATUT_LABELS[d.statut] ?? d.statut} · {d.agents ? `${d.agents.prenom} ${d.agents.nom}` : "Non attribuée"}
-              </p>
-            </div>
+            <LeadCardBody lead={d}>
+              <span className="text-xs text-slate-400 whitespace-nowrap">{formatDate(d.created_at)}</span>
+            </LeadCardBody>
+            <p className="text-xs text-slate-500">
+              {STATUT_LABELS[d.statut] ?? d.statut} · {d.agents ? `${d.agents.prenom} ${d.agents.nom}` : "Non attribuée"}
+            </p>
             <select
               className="glass-input w-full"
               disabled={busyId === d.id}
