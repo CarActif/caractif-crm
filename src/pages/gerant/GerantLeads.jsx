@@ -93,7 +93,7 @@ export default function GerantLeads() {
         libérer pour qu'il revienne dans la liste commune.
       </p>
 
-      <table className="glass-table glass-card overflow-hidden">
+      <table className="glass-table glass-card overflow-hidden hidden md:table">
         <thead>
           <tr>
             <th>Nom</th>
@@ -155,6 +155,58 @@ export default function GerantLeads() {
           )}
         </tbody>
       </table>
+      <div className="md:hidden space-y-3">
+        {demandes.map((d) => (
+          <div key={d.id} className="glass-card p-4 space-y-3">
+            <div className="flex items-start justify-between gap-3">
+              <p className="font-semibold text-slate-800 break-words min-w-0">{d.prenom} {d.nom}</p>
+              <span className="text-xs glass-muted whitespace-nowrap">{formatDate(d.created_at)}</span>
+            </div>
+            <div className="text-sm space-y-1.5">
+              <a href={`tel:${d.telephone}`} className="block text-blue-700 font-medium">📞 {d.telephone}</a>
+              <a href={`mailto:${d.email}`} className="block text-blue-700 break-all">✉️ {d.email}</a>
+              <p className="glass-muted">📍 {d.code_postal || d.departement || "—"}</p>
+              <p className="glass-muted">
+                {STATUT_LABELS[d.statut] ?? d.statut} · {d.agents ? `${d.agents.prenom} ${d.agents.nom}` : "Non attribuée"}
+              </p>
+            </div>
+            <select
+              className="glass-input w-full"
+              disabled={busyId === d.id}
+              value=""
+              onChange={(e) => handleReassign(d.id, e.target.value)}
+            >
+              <option value="">Réattribuer à…</option>
+              {commerciaux
+                .filter((a) => a.id !== d.commercial_id)
+                .map((a) => (
+                  <option key={a.id} value={a.id}>{a.prenom} {a.nom}</option>
+                ))}
+            </select>
+            <div className="flex gap-2">
+              {d.commercial_id && (
+                <button
+                  onClick={() => handleRelease(d.id)}
+                  disabled={busyId === d.id}
+                  className="glass-btn-secondary flex-1 py-2.5 text-sm disabled:opacity-60"
+                >
+                  Libérer
+                </button>
+              )}
+              <button
+                onClick={() => handleDelete(d)}
+                disabled={busyId === d.id}
+                className="glass-btn-danger flex-1 py-2.5 text-sm disabled:opacity-60"
+              >
+                Supprimer
+              </button>
+            </div>
+          </div>
+        ))}
+        {!loading && demandes.length === 0 && (
+          <p className="text-center glass-muted py-4">Aucune demande pour le moment.</p>
+        )}
+      </div>
     </div>
   );
 }

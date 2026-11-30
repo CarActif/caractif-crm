@@ -99,7 +99,7 @@ function NouvellesDemandesTab({ agentId, onTaken }) {
         </select>
       </div>
 
-      <table className="glass-table glass-card overflow-hidden">
+      <table className="glass-table glass-card overflow-hidden hidden md:table">
         <thead>
           <tr>
             <th>Nom</th>
@@ -134,6 +134,33 @@ function NouvellesDemandesTab({ agentId, onTaken }) {
           )}
         </tbody>
       </table>
+
+      <div className="md:hidden space-y-3">
+        {filtered.map((d) => (
+          <div key={d.id} className="glass-card p-4 space-y-3">
+            <div className="flex items-start justify-between gap-3">
+              <p className="font-semibold text-slate-800 break-words min-w-0">{d.prenom} {d.nom}</p>
+              <span className="text-xs glass-muted whitespace-nowrap">{formatDate(d.created_at)}</span>
+            </div>
+            <div className="text-sm space-y-1.5">
+              <a href={`tel:${d.telephone}`} className="block text-blue-700 font-medium">📞 {d.telephone}</a>
+              <a href={`mailto:${d.email}`} className="block text-blue-700 break-all">✉️ {d.email}</a>
+              <p className="glass-muted">📍 <LocalisationCell lead={d} /></p>
+            </div>
+            {d.message && <p className="text-sm italic glass-muted break-words">« {d.message} »</p>}
+            <button
+              onClick={() => handleTake(d)}
+              disabled={takingId === d.id}
+              className="glass-btn-primary w-full py-3 text-sm disabled:opacity-60"
+            >
+              {takingId === d.id ? "…" : "Prendre ce lead"}
+            </button>
+          </div>
+        ))}
+        {!loading && filtered.length === 0 && (
+          <p className="text-center glass-muted py-4">Aucune nouvelle demande.</p>
+        )}
+      </div>
     </div>
   );
 }
@@ -175,14 +202,20 @@ function MesLeadsTab({ agentId, refreshKey }) {
     <div className="space-y-3">
       {leads.map((lead) => (
         <div key={lead.id} className="glass-card p-4 space-y-2">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <p className="font-semibold text-slate-800">{lead.prenom} {lead.nom}</p>
-              <p className="text-sm glass-muted">{lead.telephone} · {lead.email} · <LocalisationCell lead={lead} /></p>
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div className="min-w-0">
+              <p className="font-semibold text-slate-800 break-words">{lead.prenom} {lead.nom}</p>
+              <div className="text-sm space-y-1 sm:space-y-0">
+                <a href={`tel:${lead.telephone}`} className="block sm:inline text-blue-700 font-medium">📞 {lead.telephone}</a>
+                <span className="hidden sm:inline glass-muted"> · </span>
+                <a href={`mailto:${lead.email}`} className="block sm:inline text-blue-700 break-all">✉️ {lead.email}</a>
+                <span className="hidden sm:inline glass-muted"> · </span>
+                <span className="block sm:inline glass-muted">📍 <LocalisationCell lead={lead} /></span>
+              </div>
               <p className="text-xs glass-muted">Attribué le {formatDate(lead.attribuee_le)}</p>
             </div>
             <select
-              className="glass-input"
+              className="glass-input w-full sm:w-auto"
               value={lead.statut}
               onChange={(e) => handleStatutChange(lead.id, e.target.value)}
             >
@@ -203,7 +236,7 @@ function MesLeadsTab({ agentId, refreshKey }) {
             <button
               onClick={() => handleSaveNotes(lead.id)}
               disabled={savingNotesId === lead.id}
-              className="glass-btn-primary text-xs px-3 py-1.5 self-start disabled:opacity-60"
+              className="glass-btn-primary text-sm sm:text-xs px-3 py-2.5 sm:py-1.5 w-full sm:w-auto sm:self-start disabled:opacity-60"
             >
               {savingNotesId === lead.id ? "…" : "Enregistrer"}
             </button>
@@ -233,13 +266,13 @@ export default function Leads() {
 
       <div className="flex gap-2">
         <button
-          className={tab === "nouvelles" ? "glass-btn-primary px-4 py-2" : "glass-btn-secondary px-4 py-2"}
+          className={tab === "nouvelles" ? "glass-btn-primary flex-1 sm:flex-none px-4 py-2.5" : "glass-btn-secondary flex-1 sm:flex-none px-4 py-2.5"}
           onClick={() => setTab("nouvelles")}
         >
           Nouvelles demandes
         </button>
         <button
-          className={tab === "mes" ? "glass-btn-primary px-4 py-2" : "glass-btn-secondary px-4 py-2"}
+          className={tab === "mes" ? "glass-btn-primary flex-1 sm:flex-none px-4 py-2.5" : "glass-btn-secondary flex-1 sm:flex-none px-4 py-2.5"}
           onClick={() => setTab("mes")}
         >
           Mes leads
