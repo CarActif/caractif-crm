@@ -88,9 +88,10 @@ export default function Garanties() {
     .filter((x) => x.l);
 
   const totaux = (l, sel) => {
+    // Incluse sans option = offerte (0). Dès qu'une option est ajoutée, le client paie la garantie complète + les options.
     const zero = { cout: 0, margeHt: 0, ht: 0, ttc: 0, com: 0 };
-    return sel.reduce((acc, o) => ({ cout: acc.cout + o.cout, margeHt: acc.margeHt + o.margeHt, ht: acc.ht + o.prixHt, ttc: acc.ttc + o.prixTtc, com: acc.com + o.commission }),
-      l.incluse ? zero : { cout: l.cout, margeHt: l.margeHt, ht: l.prixHt, ttc: l.prixTtc, com: l.commission });
+    const base = l.incluse && sel.length === 0 ? zero : { cout: l.cout, margeHt: l.margeHt, ht: l.prixHt, ttc: l.prixTtc, com: l.commission };
+    return sel.reduce((acc, o) => ({ cout: acc.cout + o.cout, margeHt: acc.margeHt + o.margeHt, ht: acc.ht + o.prixHt, ttc: acc.ttc + o.prixTtc, com: acc.com + o.commission }), base);
   };
 
   const champ = "mt-1 w-full border border-slate-200 rounded-xl p-2.5 bg-white text-base";

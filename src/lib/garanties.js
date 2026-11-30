@@ -1,5 +1,6 @@
 // Calcul des garanties Auto Confiance (Opteven). Clients particuliers : prix client en TTC (tarif HTVA de la fiche Opteven).
 // La garantie Classique 3 mois sans option est incluse dans la commission du mandat : gratuite pour le client, sans commission.
+// Dès qu'une option est ajoutée à la Classique 3 mois, le client paie la garantie complète + les options.
 // Toute garantie supérieure remplace la base (qui n'est alors plus achetée) et est facturée en entier : coût TTC + marge CarActif.
 // Le commercial touche une part (brute) de la marge HT.
 export const arrondi = (n) => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
