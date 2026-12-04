@@ -169,7 +169,12 @@ export default function Garanties() {
                       <p className="text-xs text-slate-500">Plafond {niveau.plafond_eur.toLocaleString("fr-FR")} € par sinistre</p>
                     </div>
                     <div className="text-right shrink-0">
-                      {gratuite ? <p className="font-semibold text-emerald-700">Offerte</p> : (
+                      {gratuite ? (
+                        <>
+                          <p className="font-semibold text-slate-900">Offerte</p>
+                          <p className="text-xs font-medium text-red-600">0 € de commission</p>
+                        </>
+                      ) : (
                         <>
                           <p className="font-semibold text-slate-900">{eur(t.ttc)}</p>
                           <p className="text-xs text-emerald-700">+ {eur(t.com)} pour vous</p>
@@ -195,7 +200,11 @@ export default function Garanties() {
                         </div>
                       )}
                       {gratuite ? (
-                        <p className="text-sm text-emerald-700 font-medium">Incluse dans le mandat : 0 € pour le client, aucune commission.</p>
+                        <div className="rounded-xl bg-white border border-slate-200 p-3 text-sm space-y-1">
+                          <p className="font-medium text-slate-900">Incluse dans le mandat : 0 € pour le client.</p>
+                          <p className="text-red-600 font-medium">Vous ne touchez aucune commission sur cette garantie.</p>
+                          <p className="text-slate-500">Si le client ajoute une option, il paie la garantie complète et vous touchez la commission.</p>
+                        </div>
                       ) : (
                         <dl className="grid grid-cols-2 gap-y-1.5 text-sm">
                           <dt className="text-slate-500">Prix hors taxe</dt><dd className="text-right">{eur(t.ht)}</dd>
