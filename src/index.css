@@ -1563,3 +1563,12 @@ html[data-apparence="graphite"] .app-shell.sombre .avatar-theme { background-ima
 .app-shell.clair .messagerie-boite .overflow-y-auto.bg-slate-50\/60 { background: #eef2f9 !important; }
 .app-shell.clair .messagerie-boite .bg-white.text-slate-900.rounded-bl-md { border: 1px solid rgba(15,23,42,.12); }
 @media (max-width: 767px) { .app-shell.clair .messagerie-boite { box-shadow: none; } }
+
+/* Application installée sur l'écran d'accueil : bande de la barre d'état assortie au thème */
+@media (display-mode: standalone) {
+  html::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: env(safe-area-inset-top); background: #0b1030; z-index: 300; pointer-events: none; }
+  html[data-apparence="minuit"]::before { background: #02030a; }
+  html[data-apparence="ocean"]::before { background: #04202e; }
+  html[data-apparence="aurore"]::before { background: #2a0f5c; }
+  html[data-apparence="graphite"]::before { background: #111214; }
+}

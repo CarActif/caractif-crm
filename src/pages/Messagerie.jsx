@@ -103,6 +103,14 @@ export default function Messagerie() {
 
   useEffect(() => { chargerListe().finally(() => setChargement(false)); }, [chargerListe]);
 
+  // Ouverture directe d'une conversation (clic sur une notification)
+  const convParam = params.get("conv");
+  useEffect(() => {
+    if (!convParam) return;
+    setSelId(convParam);
+    const n = new URLSearchParams(params); n.delete("conv"); setParams(n, { replace: true });
+  }, [convParam]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // Vehicule a partager (depuis la fiche vehicule)
   const mandatParam = params.get("mandat");
   useEffect(() => {

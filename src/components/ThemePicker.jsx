@@ -2,8 +2,9 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Settings, Check, X, Camera, Trash2 } from "lucide-react";
+import { Settings, Check, X, Camera, Trash2, Bell, BellOff } from "lucide-react";
 import { supabase } from "@/supabaseClient";
+import { disponibilite, etat as etatNotif, activer as activerNotif, desactiver as desactiverNotif } from "@/lib/notifications";
 import { THEMES, choisirTheme, useTheme } from "@/lib/theme";
 import { useCurrentAgent } from "@/context/CurrentAgentContext";
 
@@ -14,6 +15,20 @@ export default function ThemePicker({ className = "rail-toggle", label = "Régla
   const [msg, setMsg] = useState(null);
   const [envoi, setEnvoi] = useState(false);
   const fichier = useRef(null);
+  const [notif, setNotif] = useState("inactif");
+  const [notifMsg, setNotifMsg] = useState("");
+  const dispo = disponibilite();
+  useEffect(() => { if (ouvert) etatNotif().then(setNotif); }, [ouvert]);
+  const basculerNotif = async () => {
+    setNotifMsg("");
+    try {
+      if (notif === "actif") { await desactiverNotif(); setNotif("inactif"); setNotifMsg("Notifications désactivées sur cet appareil."); }
+      else { await activerNotif(); setNotif("actif"); setNotifMsg("Notifications activées sur cet appareil."); }
+    } catch (e) {
+      setNotif(await etatNotif());
+      setNotifMsg(e?.message === "refuse" ? "Notifications refusées. Autorise-les dans les réglages de l'appareil." : e?.message === "annule" ? "" : "Impossible d'activer les notifications. Réessaie.");
+    }
+  };
 
   // Réduit l'image (côté le plus long 600 px) pour qu'elle reste légère
   const reduire = (file) => new Promise((ok, ko) => {
@@ -106,6 +121,23 @@ export default function ThemePicker({ className = "rail-toggle", label = "Régla
                     <input ref={fichier} type="file" accept="image/*" className="hidden" onChange={choisirPhoto} />
                   </div>
                 )}
+                <div className="theme-photo">
+                  <span className="theme-photo-img theme-photo-vide">{notif === "actif" ? <Bell className="h-6 w-6" /> : <BellOff className="h-6 w-6" />}</span>
+                  <div className="theme-photo-txt">
+                    <p className="theme-photo-titre">Notifications de messagerie</p>
+                    {dispo === "ok" && (
+                      <>
+                        <p className="text-xs theme-sous">{notif === "actif" ? "Activées sur cet appareil." : "Reçois une alerte à chaque nouveau message, même CRM fermé."}</p>
+                        <div className="flex flex-wrap gap-2 mt-1.5">
+                          <button type="button" onClick={basculerNotif} className="theme-photo-btn">{notif === "actif" ? <><BellOff className="h-3.5 w-3.5" />Désactiver</> : <><Bell className="h-3.5 w-3.5" />Activer</>}</button>
+                        </div>
+                      </>
+                    )}
+                    {dispo === "installer" && <p className="text-xs theme-sous">Sur iPhone : ouvre ce site dans Safari, touche Partager puis « Sur l'écran d'accueil ». Ouvre ensuite CarActif depuis l'icône, et reviens ici pour activer.</p>}
+                    {dispo === "non" && <p className="text-xs theme-sous">Ce navigateur ne gère pas les notifications.</p>}
+                    {notifMsg && <p className="text-xs mt-1.5 theme-sous" role="status">{notifMsg}</p>}
+                  </div>
+                </div>
                 <div className="theme-grille">
                   {THEMES.map((t) => (
                     <button key={t.id} type="button" onClick={() => choisirTheme(t.id, agent?.id)} className={`theme-carte ${id === t.id ? "theme-carte-actif" : ""}`} aria-pressed={id === t.id}>
