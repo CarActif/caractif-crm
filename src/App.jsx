@@ -26,6 +26,7 @@ function AppWrapper() {
 
   return (
     <div className={`flex min-h-[100svh] liquid-glass-canvas ${isLogin ? "" : "app-shell"}`}>
+      {!isLogin && <div className="ambient" aria-hidden><i /><i /><i /></div>}
       {!isLogin && (
         <aside className="hidden md:block">
           <SideRail />

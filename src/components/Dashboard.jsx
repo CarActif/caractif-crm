@@ -4,6 +4,7 @@ import ChefDashboard from "../pages/chef/ChefDashboard";
 import { supabase } from "@/supabaseClient";
 import { useMesVehicules } from "@/hooks/useMesVehicules";
 import { Skeleton, PageSkeleton } from "@/components/ui/Skeleton";
+import CountUp from "@/components/ui/CountUp";
 import { useCurrentAgent } from "@/context/CurrentAgentContext";
 import { useParametres } from "@/hooks/useParametres";
 import { fetchObjectifs, objectifActif } from "@/lib/gerant/objectifs";
@@ -215,7 +216,7 @@ export function DashboardCommercial() {
                 {cible && <Pastille couleur={etat.c}>{etat.t}</Pastille>}
               </div>
               <div className="text-slate-700">
-                <span className="text-3xl font-extrabold text-slate-900">{eur(d.ca)}</span>
+                <span className="text-3xl font-extrabold text-slate-900"><CountUp value={d.ca} format={eur} /></span>
                 {cible ? <span className="text-lg glass-muted"> / {eur(cible)} de chiffre d'affaires HT</span> : <span className="glass-muted"> de chiffre d'affaires HT (aucun objectif défini)</span>}<InfoTva />
               </div>
               {cible && d.ca < cible && debutDeMois && (
@@ -242,11 +243,11 @@ export function DashboardCommercial() {
             <div className="grid grid-cols-2 gap-3">
               <div className="rounded-xl bg-emerald-50 p-3">
                 <div className="text-xs text-emerald-800">Brut</div>
-                <div className="text-2xl font-extrabold text-emerald-800">{eur2(d.paie.total)}</div>
+                <div className="text-2xl font-extrabold text-emerald-800"><CountUp value={d.paie.total} format={eur2} /></div>
               </div>
               <div className="rounded-xl bg-slate-100 p-3">
                 <div className="text-xs text-slate-600">Net estimé</div>
-                <div className="text-2xl font-extrabold text-slate-800">{eur2(net(d.paie.total))}</div>
+                <div className="text-2xl font-extrabold text-slate-800"><CountUp value={net(d.paie.total)} format={eur2} /></div>
               </div>
             </div>
             <p className="text-xs glass-muted">Net = brut moins environ {String(params.taux_charges_commercial).replace(".", ",")} % de charges (estimation).</p>
@@ -269,8 +270,8 @@ export function DashboardCommercial() {
           ].map((x) => (
             <Link key={x.t} to={x.to} className="glass-card p-4 block hover:shadow-lg transition">
               <div className="flex items-center gap-2 text-xs glass-muted"><i className="w-2.5 h-2.5 rounded-full inline-block" style={{ background: x.c }} />{x.t}</div>
-              <div className="text-3xl font-extrabold text-slate-800">{x.n}</div>
-              <div className="text-sm text-slate-700">{eur(x.ca)} de CA HT</div>
+              <div className="text-3xl font-extrabold text-slate-800"><CountUp value={x.n} /></div>
+              <div className="text-sm text-slate-700"><CountUp value={x.ca} format={eur} /> de CA HT</div>
               <div className="text-xs glass-muted">{x.s}</div>
             </Link>
           ))}

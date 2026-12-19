@@ -2,6 +2,8 @@
 
 
 import { useMemo, useState } from "react";
+import { Search, X } from "lucide-react";
+import CountUp from "@/components/ui/CountUp";
 import { supabase } from "../supabaseClient";
 import { useMesVehicules } from "@/hooks/useMesVehicules";
 import { ListSkeleton } from "@/components/ui/Skeleton";
@@ -16,14 +18,26 @@ export default function VehicleList() {
   const [updating, setUpdating] = useState(false);
   const navigate = useNavigate();
 
+  const [recherche, setRecherche] = useState("");
+  const norm = (v) => String(v ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\s.\-]/g, "");
+  const filtres = useMemo(() => {
+    const q = norm(recherche);
+    if (!q) return mandats || [];
+    return (mandats || []).filter((m) =>
+      [m.immatriculation, m.vin, m.marque, m.modele, m.version, m.nom_complet, m.telephone, m.statut, m.annee, m.prix_affiche]
+        .some((v) => norm(v).includes(q))
+    );
+  }, [mandats, recherche]);
+
   const itemsByStatut = STATI.reduce((acc, s) => {
     acc[s] = [];
     return acc;
   }, {});
-  (mandats || []).forEach(m => {
+  filtres.forEach(m => {
     if (STATI.includes(m.statut)) itemsByStatut[m.statut].push(m);
     else itemsByStatut[STATI[0]].push(m);
   });
+  const sommeCom = (rows) => rows.reduce((t, r) => t + (Number(r.commission_ttc) || 0), 0);
 
   const handleStatus = async (id, value) => {
     const old = mandats.find(m => m.id === id);
@@ -59,7 +73,7 @@ export default function VehicleList() {
 
   const [voirArchives, setVoirArchives] = useState(false);
   const PRINCIPAUX = STATI.slice(0, 6);
-  const colonnes = voirArchives ? STATI : PRINCIPAUX;
+  const colonnes = voirArchives || recherche ? STATI : PRINCIPAUX;
   const nbArchives = (itemsByStatut["Archivé"]?.length || 0) + (itemsByStatut["Retiré"]?.length || 0);
   const POINT = {
     "Mandat signé": "bg-slate-400", "Publié": "bg-blue-500", "Sous offre": "bg-amber-500",
@@ -75,12 +89,30 @@ export default function VehicleList() {
       <div className="md:px-6 py-4 space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="glass-heading">Mes mandats</h1>
-            <p className="text-sm glass-muted">{mandats.length} véhicule{mandats.length > 1 ? "s" : ""}<span className="hidden md:inline"> · glisse horizontalement pour voir toutes les étapes</span></p>
+            <h1 className="glass-heading">Pipeline de vente</h1>
+            <p className="text-sm glass-muted"><CountUp value={mandats.length} /> véhicule{mandats.length > 1 ? "s" : ""} suivis</p>
           </div>
-          <button type="button" onClick={() => setVoirArchives(v => !v)} className="glass-btn-secondary text-sm px-3 py-1.5">
-            {voirArchives ? "Masquer" : "Afficher"} archivés / retirés{nbArchives ? ` (${nbArchives})` : ""}
-          </button>
+          <div className="flex items-center gap-2 w-full md:w-auto">
+            <div className="relative flex-1 md:w-80">
+              <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+              <input
+                type="search"
+                value={recherche}
+                onChange={(e) => setRecherche(e.target.value)}
+                placeholder="Plaque, modèle, nom, téléphone…"
+                aria-label="Rechercher dans le pipeline"
+                className="!pl-9 !pr-9 w-full"
+              />
+              {recherche && (
+                <button type="button" onClick={() => setRecherche("")} aria-label="Effacer la recherche" className="absolute right-2 top-1/2 -translate-y-1/2 h-7 w-7 grid place-items-center rounded-full text-slate-400 hover:bg-slate-100">
+                  <X className="h-4 w-4" />
+                </button>
+              )}
+            </div>
+            <button type="button" onClick={() => setVoirArchives(v => !v)} className="glass-btn-secondary text-sm shrink-0">
+              {voirArchives ? "Masquer" : "Afficher"} archivés{nbArchives ? ` (${nbArchives})` : ""}
+            </button>
+          </div>
         </div>
         {loading ? (
           <ListSkeleton rows={5} />
@@ -132,7 +164,10 @@ export default function VehicleList() {
                     <span className={`h-2.5 w-2.5 rounded-full shrink-0 ${POINT[statut]}`} />
                     <span className="truncate">{statut}</span>
                   </h3>
-                  <span className="glass-badge shrink-0">{itemsByStatut[statut]?.length || 0}</span>
+                  <span className="flex items-center gap-2 shrink-0">
+                    {sommeCom(itemsByStatut[statut]) > 0 && <span className="text-[11px] font-medium text-emerald-700 tabular-nums">{Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(sommeCom(itemsByStatut[statut]))}</span>}
+                    <span className="glass-badge">{itemsByStatut[statut]?.length || 0}</span>
+                  </span>
                 </header>
                 <div className="flex flex-col gap-3 flex-1 overflow-y-auto pr-1">
                   {itemsByStatut[statut].length === 0 ? (

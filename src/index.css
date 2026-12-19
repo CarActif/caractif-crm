@@ -938,3 +938,66 @@ main { background: linear-gradient(180deg, #f4f6fb 0%, #f4f6fb 100%); }
   .rail-titre { color: #7a88a3; }
 }
 @media (min-width:768px){ .rail-link-active{z-index:2} }
+
+/* ===== Pipeline : cartes épurées ===== */
+.pipe-card { background: #fff; border: 1px solid #e9edf5; border-radius: 16px; padding: 14px; box-shadow: 0 1px 2px rgba(16,24,40,.04); transition: transform .18s ease, box-shadow .18s ease, border-color .18s; animation: rise .32s cubic-bezier(.2,.7,.2,1) both; }
+.pipe-card:hover { transform: translateY(-2px); border-color: #cfd9f5; box-shadow: 0 14px 30px -14px rgba(59,91,219,.28); }
+.plaque { flex-shrink: 0; font: 600 11px/1 "Inter", sans-serif; letter-spacing: .06em; padding: 6px 8px; border-radius: 6px; background: #fff; color: #0f172a; border: 1.5px solid #1e3a8a; box-shadow: inset 4px 0 0 #1e3a8a; padding-left: 12px; white-space: nowrap; }
+.icon-btn { height: 36px; width: 36px; flex-shrink: 0; display: grid; place-items: center; border-radius: 10px; border: 1px solid #dde2ee; background: #fff; color: #475569; transition: background-color .15s, color .15s, transform .1s; }
+.icon-btn:hover { background: #f1f5fb; color: #1e3a8a; }
+.icon-btn-danger:hover { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+.icon-btn:active { transform: scale(.92); }
+.mandate-column { border-radius: 20px; background: rgba(238,242,250,.7); border: 1px solid #e4e9f3; }
+
+/* ===== Mouvement : tout s'ouvre et se ferme en douceur ===== */
+@keyframes rise { from { opacity: .0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: scale(.96) translateY(6px); } to { opacity: 1; transform: none; } }
+.glass-modal { animation: pop .24s cubic-bezier(.2,.8,.2,1) both !important; }
+.app-main .glass-card, .app-main .glass-kpi { animation: rise .35s cubic-bezier(.2,.7,.2,1) both; }
+.app-main :is(.glass-card, .glass-kpi):nth-child(2) { animation-delay: .04s; }
+.app-main :is(.glass-card, .glass-kpi):nth-child(3) { animation-delay: .08s; }
+.app-main :is(.glass-card, .glass-kpi):nth-child(4) { animation-delay: .12s; }
+.app-main :is(.glass-card, .glass-kpi):nth-child(5) { animation-delay: .16s; }
+.app-main :is(.glass-card, .glass-kpi):nth-child(n+6) { animation-delay: .2s; }
+button:not(:disabled), a.glass-card, summary { transition: transform .12s ease, background-color .15s, box-shadow .2s, border-color .15s; }
+button:not(:disabled):active, summary:active { transform: scale(.97); }
+
+/* Blocs dépliables (details) : ouverture ET fermeture animées */
+details { interpolate-size: allow-keywords; }
+details::details-content { block-size: 0; overflow: hidden; opacity: 0; transition: block-size .32s cubic-bezier(.2,.7,.2,1), opacity .25s ease, content-visibility .32s allow-discrete; }
+details[open]::details-content { block-size: auto; opacity: 1; }
+details > summary { cursor: pointer; }
+details > summary::marker { color: #94a3b8; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* ===== Fond fixe flottant (verre) ===== */
+.ambient { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: #eef2fa; }
+.ambient i { position: absolute; border-radius: 999px; filter: blur(70px); opacity: .55; will-change: transform; }
+.ambient i:nth-child(1) { width: 46vw; height: 46vw; left: -10vw; top: -12vw; background: #bcd0ff; animation: derive1 26s ease-in-out infinite alternate; }
+.ambient i:nth-child(2) { width: 40vw; height: 40vw; right: -8vw; top: 10vh; background: #d9ccff; animation: derive2 32s ease-in-out infinite alternate; }
+.ambient i:nth-child(3) { width: 36vw; height: 36vw; left: 25vw; bottom: -14vw; background: #bfeee6; animation: derive3 29s ease-in-out infinite alternate; }
+@keyframes derive1 { to { transform: translate(8vw, 6vw) scale(1.1); } }
+@keyframes derive2 { to { transform: translate(-7vw, 8vw) scale(1.08); } }
+@keyframes derive3 { to { transform: translate(6vw, -6vw) scale(1.12); } }
+
+/* Le fond flottant reste fixe ; la feuille de page est du verre dépoli par-dessus */
+.app-shell > *:not(.ambient) { position: relative; z-index: 1; }
+.app-main { background: transparent; }
+@media (min-width: 768px) {
+  .app-shell { background: transparent; }
+  .app-main { background: rgba(246, 248, 252, 0.80); backdrop-filter: blur(24px) saturate(1.2); -webkit-backdrop-filter: blur(24px) saturate(1.2); }
+  .rail-link-active, .rail-link-active:hover { background: rgba(246, 248, 252, 0.80); }
+  .rail-link-active::before { background: radial-gradient(circle at 0 0, transparent 20px, rgba(246,248,252,.80) 20.5px); }
+  .rail-link-active::after { background: radial-gradient(circle at 0 100%, transparent 20px, rgba(246,248,252,.80) 20.5px); }
+}
+
+/* Marges homogènes sur toutes les pages (bureau) et pages étroites centrées */
+@media (min-width: 768px) {
+  .app-main .page-enter { padding: 2rem 2.25rem 2.5rem; max-width: 1560px; margin: 0 auto; }
+  .app-main .page-enter .glass-page { padding: 0; min-height: 0; }
+  .page-enter > [class*="max-w-"] { margin-left: auto; margin-right: auto; }
+}
+.ambient i { opacity: .7; }

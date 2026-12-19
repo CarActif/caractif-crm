@@ -1,10 +1,10 @@
 // src/config/navigation.js
 
-import { MessageSquare, Home, List, PlusCircle, Receipt, ShieldCheck, Target, Users, Car, Inbox, Briefcase, FileUser, Settings, ClipboardCheck, BarChart3, Archive, Shield, UserCog, CalendarDays, Calculator, Contact, PhoneCall, LayoutDashboard } from "lucide-react";
+import { MessageSquare, Home, List, Kanban, PlusCircle, Receipt, ShieldCheck, Target, Users, Car, Inbox, Briefcase, FileUser, Settings, ClipboardCheck, BarChart3, Archive, Shield, UserCog, CalendarDays, Calculator, Contact, PhoneCall, LayoutDashboard } from "lucide-react";
 
 export const NAV_ITEMS = [
   { key: "dashboard",   label: "Dashboard",     path: "/dashboard",   icon: Home, exact: true },
-  { key: "mandats",     label: "Mes mandats",   path: "/list",        icon: List },
+  { key: "mandats",     label: "Pipeline de vente", path: "/list", icon: Kanban },
   { key: "messagerie", label: "Messagerie", path: "/messagerie", icon: MessageSquare },
   { key: "addvehicle",  label: "Ajouter véhicule", path: "/add",     icon: PlusCircle },
   { key: "facturation", label: "Mes commissions",   path: "/facturation", icon: Receipt },
