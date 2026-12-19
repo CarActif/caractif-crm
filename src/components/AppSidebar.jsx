@@ -30,7 +30,7 @@ function NavList({ items, badges = {}, compact = false }) {
                 {isActive && (
                   <motion.span
                     layoutId="activeTab"
-                    className={compact ? "absolute inset-0 rounded-3xl bg-gradient-to-r from-blue-50 to-indigo-50" : "absolute inset-0 rounded-lg bg-white/30 backdrop-blur-md border border-white/20 shadow-lg"}
+                    className={compact ? "absolute inset-0 rounded-3xl bg-gradient-to-r from-blue-50 to-indigo-50" : "absolute inset-0 rounded-lg bg-blue-50 ring-1 ring-blue-100"}
                     transition={tabSpring}
                     aria-hidden
                   />
@@ -42,7 +42,7 @@ function NavList({ items, badges = {}, compact = false }) {
                         <item.icon className="h-[18px] w-[18px]" />
                       </span>
                     ) : (
-                      <item.icon className="h-4 w-4 shrink-0" />
+                      <item.icon className="h-[18px] w-[18px] shrink-0" />
                     )
                   ) : null}
                   <span className="truncate">{item.label}</span>
@@ -70,12 +70,12 @@ export default function AppSidebar({ compact = false }) {
       aria-label="Navigation latérale"
       style={compact ? { backdropFilter: "none", WebkitBackdropFilter: "none", background: "transparent" } : undefined}
       className={
-        `w-full md:w-64 glass-sidebar overflow-y-auto ` +
-        (compact ? "!bg-transparent !border-0 !shadow-none !backdrop-blur-none p-0" : "md:h-screen md:sticky md:top-0 p-4")
+        `w-full md:w-60 glass-sidebar overflow-y-auto ` +
+        (compact ? "!bg-transparent !border-0 !shadow-none !backdrop-blur-none p-0" : "md:h-screen md:sticky md:top-0 px-3 py-4")
       }
     >
       {!compact && (
-        <div className="mb-6 px-2">
+        <div className="mb-5 px-2">
           <span className="text-lg font-semibold text-slate-900 tracking-tight">
             CarActif CRM
           </span>
@@ -115,7 +115,7 @@ export default function AppSidebar({ compact = false }) {
       </LayoutGroup>
 
       {!compact && (
-        <div className="mt-6 pt-4 border-t border-white/40">
+        <div className="mt-6 pt-4 border-t border-slate-200">
           <LogoutButton />
         </div>
       )}
