@@ -1342,10 +1342,10 @@ details > summary::marker { color: #94a3b8; }
 
 /* Affichage progressif : la page entre, puis ses blocs apparaissent l'un après l'autre */
 @media (prefers-reduced-motion: no-preference) {
-  .page-enter { animation: page-in .6s cubic-bezier(.2,.7,.2,1) both !important; }
+  .page-enter { animation: page-in .6s cubic-bezier(.2,.7,.2,1) backwards !important; }
   @keyframes page-in { from { opacity: 0; transform: translateY(28px) scale(.97); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
   .page-enter .glass-page-inner > *, .page-enter .glass-page > * > *, .page-enter section, .page-enter .glass-card, .page-enter .glass-kpi {
-    animation: rise-fort .75s cubic-bezier(.2,.7,.2,1) both;
+    animation: rise-fort .75s cubic-bezier(.2,.7,.2,1) backwards;
   }
   @keyframes rise-fort { from { opacity: 0; transform: translateY(34px) scale(.95); } to { opacity: 1; transform: none; } }
   .page-enter .glass-page-inner > *:nth-child(1), .page-enter section:nth-of-type(1) { animation-delay: .15s; }
@@ -1359,8 +1359,8 @@ details > summary::marker { color: #94a3b8; }
   .page-enter .grid > .glass-card:nth-child(4), .page-enter .grid > .glass-kpi:nth-child(4) { animation-delay: .60s; }
   .page-enter .grid > .glass-card:nth-child(n+5) { animation-delay: .75s; }
   /* Fenêtres et menus qui s'ouvrent : fondu + léger zoom */
-  .fixed.inset-0:not(.scene):not(.md\:hidden) { animation: fade-in .22s ease-out both; }
-  .fixed.inset-0:not(.scene):not(.md\:hidden) > * { animation: pop .3s cubic-bezier(.2,.7,.2,1) both; }
+  .fixed.inset-0:not(.scene):not(.md\:hidden) { animation: fade-in .22s ease-out backwards; }
+  .fixed.inset-0:not(.scene):not(.md\:hidden) > * { animation: pop .3s cubic-bezier(.2,.7,.2,1) backwards; }
   @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 }
 
@@ -1494,3 +1494,9 @@ html, body, #root { background-color: var(--page-bg) !important; background-imag
 .drawer-pied { background: transparent; }
 .drawer-pied button { background: var(--pop-card) !important; color: var(--pop-fg) !important; border: 1px solid var(--pop-line); }
 .app-shell.sombre [class~="text-emerald-600"], .app-shell.sombre [class~="text-emerald-500"] { color: #6ee7b7 !important; }
+
+/* Smartphone : les tableaux larges défilent horizontalement au lieu d'être coupés */
+@media (max-width: 767px) {
+  table.glass-table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.glass-table th, table.glass-table td { white-space: nowrap; }
+}
