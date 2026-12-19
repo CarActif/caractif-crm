@@ -1509,3 +1509,22 @@ html, body, #root { background-color: var(--page-bg) !important; background-imag
 .theme-photo-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; min-height: 34px; border-radius: 10px; font-size: 13px; font-weight: 500; background: rgba(128,128,160,.22); color: inherit; border: 1px solid rgba(128,128,160,.35); }
 .theme-photo-btn:disabled { opacity: .5; }
 .theme-photo-ok { color: #34d399; } .theme-photo-ko { color: #f87171; }
+
+/* ===== Barres et pastille d'avatar : suivent le thème choisi ===== */
+html { --bar-bg: rgba(14,18,42,.82); }
+html[data-apparence="minuit"] { --bar-bg: rgba(2,3,10,.88); }
+html[data-apparence="ocean"] { --bar-bg: rgba(4,26,40,.86); }
+html[data-apparence="aurore"] { --bar-bg: rgba(38,10,66,.84); }
+html[data-apparence="graphite"] { --bar-bg: rgba(20,21,24,.88); }
+.app-shell.sombre header.mobile-topbar, .app-shell.sombre .mobile-topbar, .app-shell.sombre .glass-topbar { background: var(--bar-bg) !important; }
+.app-shell.sombre .sticky.bottom-0, .app-shell.sombre [class*="sticky"][class*="bottom"] { background: var(--bar-bg) !important; }
+.app-shell.sombre .avatar-theme { background-image: linear-gradient(135deg, var(--btn-from), var(--btn-to)) !important; box-shadow: none; }
+html[data-apparence="graphite"] .app-shell.sombre .avatar-theme { background-image: linear-gradient(135deg, #6b7280, #374151) !important; }
+
+/* ===== Petits écrans : rien ne dépasse du cadre ===== */
+.app-main, .page-enter { min-width: 0; max-width: 100%; }
+@media (max-width: 767px) {
+  .glass-topbar { margin-left: max(.5rem, env(safe-area-inset-left)) !important; margin-right: max(.5rem, env(safe-area-inset-right)) !important; }
+  .app-main img, .app-main video { max-width: 100%; }
+}
+@media (max-width: 359px) { .glass-topbar { gap: .5rem; padding-left: .5rem; padding-right: .5rem; } }

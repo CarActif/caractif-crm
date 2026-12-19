@@ -25,8 +25,13 @@ function appliquer(id) {
   courant = valide(id) ? id : DEFAUT;
   if (typeof document !== "undefined") {
     document.documentElement.dataset.apparence = courant;
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", FOND[courant]);
+    // On recrée la balise : Safari ne relit pas toujours une balise modifiée
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.remove());
+    const meta = document.createElement("meta");
+    meta.name = "theme-color"; meta.content = FOND[courant];
+    document.head.appendChild(meta);
+    document.documentElement.style.backgroundColor = FOND[courant];
+    if (document.body) document.body.style.backgroundColor = FOND[courant];
   }
   ecouteurs.forEach((f) => f());
 }

@@ -12,11 +12,11 @@ const ROLE = { gerant: "Gérant", chef: "Chef de secteur", admin_rh: "Administra
 function Avatar({ agent, initiales, taille = 36 }) {
   const style = { width: taille, height: taille, fontSize: taille * 0.38 };
   if (agent?.photo_url) {
-    return <img src={agent.photo_url} alt="" className="shrink-0 rounded-full object-cover ring-2 ring-white shadow-md" style={style} />;
+    return <img src={agent.photo_url} alt="" className="shrink-0 rounded-full object-cover ring-2 ring-white/70 shadow-md" style={style} />;
   }
   return (
     <span
-      className="grid place-items-center shrink-0 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-semibold ring-2 ring-white shadow-md shadow-blue-600/25"
+      className="avatar-theme grid place-items-center shrink-0 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-semibold ring-2 ring-white shadow-md shadow-blue-600/25"
       style={style}
       aria-hidden
     >

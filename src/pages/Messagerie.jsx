@@ -267,14 +267,14 @@ export default function Messagerie() {
 
   return (
     <div>
-      <div className="messagerie-boite max-w-6xl mx-auto overflow-hidden grid md:grid-cols-[320px_minmax(0,1fr)] h-[calc(100dvh-6.5rem)] md:h-[calc(100svh-7.5rem)]"
+      <div className="messagerie-boite max-w-6xl mx-auto overflow-hidden grid grid-cols-[minmax(0,1fr)] md:grid-cols-[320px_minmax(0,1fr)] h-[calc(100dvh-6.5rem)] md:h-[calc(100svh-7.5rem)]"
         style={plein ? { position: "fixed", left: 0, right: 0, top: boite.top, height: boite.height, zIndex: 60, maxWidth: "none", borderRadius: 0, border: 0, margin: 0, background: "#0d1230" } : undefined}>
 
         {/* Liste */}
-        <section className={`${selId ? "hidden md:flex" : "flex"} flex-col min-h-0 border-r border-slate-200/70`}>
+        <section className={`${selId ? "hidden md:flex" : "flex"} flex-col min-h-0 min-w-0 border-r border-slate-200/70`}>
           <header className="flex items-center justify-between px-4 py-3 border-b border-slate-200/70">
-            <h1 className="text-lg font-semibold text-slate-900">Messagerie</h1>
-            <button type="button" onClick={() => setNouveau(true)} className="flex items-center gap-1 rounded-lg bg-blue-600 text-white text-sm px-3 py-1.5">
+            <h1 className="text-lg font-semibold text-slate-900 truncate">Messagerie</h1>
+            <button type="button" onClick={() => setNouveau(true)} className="flex shrink-0 items-center gap-1 rounded-lg bg-blue-600 text-white text-sm px-3 py-1.5">
               <Plus size={16} /> Nouveau
             </button>
           </header>

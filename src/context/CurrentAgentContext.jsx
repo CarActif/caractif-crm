@@ -70,14 +70,6 @@ export function CurrentAgentProvider({ children }) {
     };
   }, []);
 
-  // Thème rose : réservé au rôle admin_rh (Marie-Lou).
-  useEffect(() => {
-    const root = document.documentElement;
-    if (state.agent?.role === "admin_rh") root.setAttribute("data-theme", "rose");
-    else root.removeAttribute("data-theme");
-    return () => root.removeAttribute("data-theme");
-  }, [state.agent?.role]);
-
   // Journal de connexion : une session par onglet/navigateur, puis un signal d'activité toutes les 3 min.
   useEffect(() => {
     const agentId = state.agent?.id;
