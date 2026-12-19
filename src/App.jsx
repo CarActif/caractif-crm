@@ -1,54 +1,17 @@
 
-import FacturationPage from "./pages/Facturation";
-import Estimation from "./pages/Estimation";
-import ContactPage from "./pages/Contact";
-import ContactCreatePage from "./pages/ContactCreate";
-import ContactEditPage from "./pages/ContactEdit";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { Suspense, useEffect } from "react";
+import { P, prefetchPagesFrequentes } from "./lib/pages";
+import { PageSkeleton } from "./components/ui/Skeleton";
 
 import Login from "./components/Login";
-import Dashboard from "./components/Dashboard";
-import AddVehicle from "./components/AddVehicle";
-import VehicleList from "./components/VehicleList";
-import EditVehicle from "./components/EditVehicle";
-import VehicleDetail from "./components/VehicleDetail";
 import AppSidebar from "./components/AppSidebar";
 import MobileTopbar from "./components/MobileTopbar";
-import { glassFadeUp } from "./components/ui/GlassMotion";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { CurrentAgentProvider } from "./context/CurrentAgentContext";
-import GerantDashboard from "./pages/gerant/GerantDashboard";
-import GerantFinance from "./pages/gerant/GerantFinance";
-import GerantCommerciaux from "./pages/gerant/GerantCommerciaux";
-import AdminDashboard from "./pages/admin/AdminDashboard";
-import AdminEquipe from "./pages/admin/AdminEquipe";
-import AdminDossiers from "./pages/admin/AdminDossiers";
-import DossierSalarie from "./pages/admin/DossierSalarie";
-import AdminIK from "./pages/admin/AdminIK";
-import AdminAbsences from "./pages/admin/AdminAbsences";
-import AdminModeles from "./pages/admin/AdminModeles";
-import MonDossier from "./pages/MonDossier";
 import { useCurrentAgent } from "@/context/CurrentAgentContext";
-import FicheAgent from "./pages/gerant/FicheAgent";
-import Parametres from "./pages/gerant/Parametres";
-import GerantObjectifs from "./pages/gerant/GerantObjectifs";
-import GerantMandats from "./pages/gerant/GerantMandats";
-import GerantLeads from "./pages/gerant/GerantLeads";
-import GerantPostes from "./pages/gerant/GerantPostes";
-import GerantCandidatures from "./pages/gerant/GerantCandidatures";
-import Leads from "./pages/Leads";
-import ChefEquipe from "./pages/ChefEquipe";
-import MesCommerciaux from "./pages/MesCommerciaux";
-import DefinirMotDePasse from "./components/DefinirMotDePasse";
-import Prospection from "./pages/Prospection";
-import Kpi from "./pages/Kpi";
-import BilanJour from "./pages/BilanJour";
-import KpiBilans from "./pages/KpiBilans";
-import ArchivePage from "./pages/Archive";
-import Garanties from "./pages/Garanties";
-import Agenda from "./pages/Agenda";
-import Messagerie from "./pages/Messagerie";
+
+const { Dashboard, AddVehicle, VehicleList, EditVehicle, VehicleDetail, DefinirMotDePasse, Estimation, Contact: ContactPage, ContactCreate: ContactCreatePage, ContactEdit: ContactEditPage, Facturation: FacturationPage, Leads, Messagerie, Agenda, Kpi, BilanJour, KpiBilans, Archive: ArchivePage, Garanties, Prospection, ChefEquipe, MesCommerciaux, MonDossier, GerantDashboard, GerantFinance, GerantCommerciaux, FicheAgent, Parametres, GerantObjectifs, GerantMandats, GerantLeads, GerantPostes, GerantCandidatures, AdminDashboard, AdminEquipe, AdminDossiers, DossierSalarie, AdminIK, AdminAbsences, AdminModeles } = P;
 
 /** L'Admin et RH arrive directement dans son espace, les autres sur le dashboard habituel. */
 function DashboardParRole() {
@@ -59,6 +22,7 @@ function DashboardParRole() {
 function AppWrapper() {
   const location = useLocation();
   const isLogin = location.pathname === "/" || location.pathname === "/definir-mot-de-passe";
+  useEffect(() => { prefetchPagesFrequentes(); }, []);
 
   return (
     <div className="flex min-h-[100svh] liquid-glass-canvas">
@@ -70,15 +34,11 @@ function AppWrapper() {
       <div className="flex-1 flex flex-col min-w-0">
         {!isLogin && <MobileTopbar />}
         <main className={isLogin ? "flex-1" : "flex-1 overflow-y-auto"}>
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={location.pathname}
-              initial={glassFadeUp.initial}
-              animate={glassFadeUp.animate}
-              exit={glassFadeUp.exit}
-              transition={glassFadeUp.transition}
-              className={isLogin ? "min-h-full" : "min-h-full max-md:px-3.5 max-md:py-3"}
-            >
+          <div
+            key={location.pathname}
+            className={`page-enter ${isLogin ? "min-h-full" : "min-h-full max-md:px-3.5 max-md:py-3"}`}
+          >
+            <Suspense fallback={isLogin ? null : <PageSkeleton />}>
               <Routes location={location}>
                 <Route path="/" element={<Login />} />
                 <Route path="/dashboard" element={<ProtectedRoute><DashboardParRole /></ProtectedRoute>} />
@@ -128,8 +88,8 @@ function AppWrapper() {
                 <Route path="/admin/equipe" element={<ProtectedRoute role="rh"><AdminEquipe /></ProtectedRoute>} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
-            </motion.div>
-          </AnimatePresence>
+            </Suspense>
+          </div>
         </main>
       </div>
     </div>

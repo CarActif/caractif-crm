@@ -6,6 +6,7 @@ import { NAV_ITEMS, GERANT_NAV_ITEMS, CHEF_NAV_ITEMS, ADMIN_RH_NAV_ITEMS } from 
 import LogoutButton from "@/components/LogoutButton";
 import { useCurrentAgent } from "@/context/CurrentAgentContext";
 import useMessagesNonLus from "@/hooks/useMessagesNonLus";
+import { prefetchPath } from "@/lib/pages";
 
 const tabSpring = { type: "spring", stiffness: 300, damping: 30 };
 
@@ -17,6 +18,9 @@ function NavList({ items, badges = {}, compact = false }) {
           <NavLink
             to={item.path}
             end={!!item.exact}
+            onMouseEnter={() => prefetchPath(item.path)}
+            onFocus={() => prefetchPath(item.path)}
+            onTouchStart={() => prefetchPath(item.path)}
             className={({ isActive }) =>
               `glass-nav-link w-full ${isActive ? "glass-nav-link-active" : ""} ${compact ? "!px-2.5 !py-2 !rounded-3xl !text-[15px] !font-medium" : ""}`
             }

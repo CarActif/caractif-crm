@@ -74,7 +74,6 @@
   .glass-surface {
     @apply relative border border-white/40 bg-white/40 backdrop-blur-2xl backdrop-saturate-150 rounded-2xl;
     @apply shadow-[0_20px_50px_rgba(0,0,0,0.1)] transition-all duration-300 ease-out;
-    animation: float 6s ease-in-out infinite;
   }
 
   .glass-surface::before {
@@ -86,13 +85,28 @@
     @apply hover:bg-white/80 hover:border-blue-400/50 active:scale-[0.97];
   }
 
+  /* Apparition courte et jamais vide : la carte reste visible dès le premier instant. */
   @keyframes glass-rise {
     from {
-      opacity: 0;
+      opacity: 0.6;
     }
     to {
       opacity: 1;
     }
+  }
+
+  /* Entrée de page : fondu très court, sans animation de sortie. */
+  @keyframes page-enter {
+    from {
+      opacity: 0.4;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .page-enter {
+    animation: page-enter 0.12s ease-out both;
   }
 
   @keyframes float {
@@ -106,8 +120,7 @@
   }
 
   .glass-animate-in {
-    animation: glass-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both,
-      float 6s ease-in-out 0.45s infinite;
+    animation: glass-rise 0.16s ease-out both;
   }
 
   /* —— Layout —— */
@@ -131,24 +144,6 @@
     @apply glass-animate-in;
   }
 
-  .glass-page-inner > *:nth-child(1) {
-    animation-delay: 0.03s;
-  }
-  .glass-page-inner > *:nth-child(2) {
-    animation-delay: 0.06s;
-  }
-  .glass-page-inner > *:nth-child(3) {
-    animation-delay: 0.09s;
-  }
-  .glass-page-inner > *:nth-child(4) {
-    animation-delay: 0.12s;
-  }
-  .glass-page-inner > *:nth-child(5) {
-    animation-delay: 0.15s;
-  }
-  .glass-page-inner > *:nth-child(n + 6) {
-    animation-delay: 0.18s;
-  }
 
   .glass-heading {
     @apply text-2xl font-semibold tracking-tight text-slate-900;

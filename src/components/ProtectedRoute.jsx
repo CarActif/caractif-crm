@@ -1,5 +1,6 @@
 import { Navigate } from "react-router-dom";
 import { useCurrentAgent } from "@/context/CurrentAgentContext";
+import { PageSkeleton } from "@/components/ui/Skeleton";
 
 /**
  * Rappel : ceci est un confort d'affichage, pas la sécurité réelle.
@@ -12,11 +13,7 @@ export default function ProtectedRoute({ role, children }) {
   const { loading, session, isGerant, isChef, isAdminRh } = useCurrentAgent();
 
   if (loading) {
-    return (
-      <div className="glass-page flex items-center justify-center">
-        <p className="text-sm glass-muted">Chargement…</p>
-      </div>
-    );
+    return <PageSkeleton />;
   }
   if (!session) return <Navigate to="/" replace />;
   if (role === "gerant" && !isGerant) return <Navigate to="/dashboard" replace />;
