@@ -1572,3 +1572,7 @@ html[data-apparence="graphite"] .app-shell.sombre .avatar-theme { background-ima
   html[data-apparence="aurore"]::before { background: #2a0f5c; }
   html[data-apparence="graphite"]::before { background: #111214; }
 }
+
+/* Coches de lecture de la messagerie : une coche = envoyé, deux coches violettes = lu */
+.coche-envoye { display: inline-flex; color: rgba(219,234,254,.8); }
+.coche-lu { display: inline-flex; color: #d49bff; filter: drop-shadow(0 0 2px rgba(124,58,237,.9)) drop-shadow(0 0 4px rgba(168,85,247,.6)); }

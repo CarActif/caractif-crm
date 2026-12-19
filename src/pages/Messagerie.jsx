@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Swal from "sweetalert2";
-import { ArrowLeft, Paperclip, Send, Plus, Users, Hash, Pencil, Trash2, X, FileText, Car } from "lucide-react";
+import { ArrowLeft, Paperclip, Send, Plus, Users, Hash, Pencil, Trash2, X, FileText, Car, Check, CheckCheck } from "lucide-react";
 import { useCurrentAgent } from "@/context/CurrentAgentContext";
 import {
   fetchListe, fetchNonLus, fetchMessages, fetchMembres, marquerLu, envoyer, televerser, lienFichier,
   modifierMessage, supprimerMessage, fetchMandatPourPartage, ecouter, bip, TAILLE_MAX,
+  fetchLectures,
 } from "@/lib/messagerie";
 import NouvelleConversation, { Avatar, ROLE_LIBELLE } from "@/components/messagerie/NouvelleConversation";
 
@@ -79,6 +80,7 @@ export default function Messagerie() {
   const [selId, setSelId] = useState(null);
   const [messages, setMessages] = useState([]);
   const [membres, setMembres] = useState({});
+  const [lectures, setLectures] = useState({});
   const [texte, setTexte] = useState("");
   const [fichier, setFichier] = useState(null);
   const [envoi, setEnvoi] = useState(false);
@@ -120,7 +122,7 @@ export default function Messagerie() {
 
   // Ouverture d'une conversation
   useEffect(() => {
-    if (!selId) { setMessages([]); setMembres({}); return; }
+    if (!selId) { setMessages([]); setMembres({}); setLectures({}); return; }
     let annule = false;
     (async () => {
       try {
@@ -128,6 +130,7 @@ export default function Messagerie() {
         if (annule) return;
         setMessages(m);
         setMembres(Object.fromEntries(mb.map((x) => [x.id, x])));
+        fetchLectures(selId).then((l) => { if (!annule) setLectures(l); }).catch(() => {});
         await marquerLu(selId);
         setNonLus((p) => ({ ...p, [selId]: 0 }));
         window.dispatchEvent(new Event("messagerie:lu"));
@@ -170,6 +173,7 @@ export default function Messagerie() {
       chargerListe();
       const id = selRef.current;
       if (!id) return;
+      fetchLectures(id).then((l) => { if (selRef.current === id) setLectures((prev) => (JSON.stringify(prev) === JSON.stringify(l) ? prev : l)); }).catch(() => {});
       try {
         const m = await fetchMessages(id);
         if (selRef.current !== id) return;
@@ -374,6 +378,14 @@ export default function Messagerie() {
                           <p className={`text-[11px] mt-1 flex items-center gap-2 justify-end ${moi ? "text-blue-100" : "text-slate-400"}`}>
                             {m.modifie_at && !supprime && <span>modifié</span>}
                             <span>{heure(m.created_at)}</span>
+                            {moi && !supprime && (() => {
+                              const autres = Object.keys(membres).filter((id) => id !== agent?.id);
+                              const nbLus = autres.filter((id) => lectures[id] && new Date(lectures[id]) >= new Date(m.created_at)).length;
+                              const tous = autres.length > 0 && nbLus === autres.length;
+                              return tous
+                                ? <span className="coche-lu" title="Lu"><CheckCheck size={17} strokeWidth={2.6} /></span>
+                                : <span className="coche-envoye" title={estGroupe && nbLus > 0 ? `Lu par ${nbLus} sur ${autres.length}` : "Envoyé"}><Check size={15} strokeWidth={2.6} /></span>;
+                            })()}
                             {moi && !supprime && edition?.id !== m.id && (
                               <span className="hidden group-hover:flex gap-1.5">
                                 {m.contenu && <button type="button" onClick={() => setEdition({ id: m.id, texte: m.contenu })} aria-label="Modifier"><Pencil size={12} /></button>}

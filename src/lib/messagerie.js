@@ -36,6 +36,13 @@ export async function fetchMembres(conversationId) {
   return data || [];
 }
 
+/** Pour chaque participant : à quelle heure il a lu la conversation (sert aux coches « lu »). */
+export async function fetchLectures(conversationId) {
+  const { data, error } = await supabase.from("msg_participants").select("agent_id, dernier_lu_at").eq("conversation_id", conversationId);
+  if (error) throw error;
+  return Object.fromEntries((data || []).map((x) => [x.agent_id, x.dernier_lu_at]));
+}
+
 export async function fetchContacts() {
   const { data, error } = await supabase.rpc("msg_contacts");
   if (error) throw error;
