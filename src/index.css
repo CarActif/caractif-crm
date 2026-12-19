@@ -1549,3 +1549,17 @@ html[data-apparence="graphite"] .app-shell.sombre .avatar-theme { background-ima
 .fiche-vide { color: var(--pop-soft); font-weight: 400; }
 .annuaire-carte { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; padding: 10px 12px; }
 .annuaire-ligne { cursor: pointer; }
+
+/* Messagerie en thèmes clairs : cadre, colonnes et séparations bien visibles */
+.app-shell.clair .messagerie-boite { background: #fff; border: 1px solid rgba(15,23,42,.16); box-shadow: 0 10px 30px -12px rgba(15,23,42,.25); border-radius: 20px; }
+.app-shell.clair .messagerie-boite > section:first-child { background: #f8fafd; border-right: 1px solid rgba(15,23,42,.14) !important; }
+.app-shell.clair .messagerie-boite > section:first-child header { background: #fff; border-bottom: 1px solid rgba(15,23,42,.14) !important; }
+.app-shell.clair .messagerie-boite ul > li + li { border-top: 1px solid rgba(15,23,42,.08); }
+.app-shell.clair .messagerie-boite ul button:hover { background: #eaf0fb !important; }
+.app-shell.clair .messagerie-boite ul button.bg-white\/80 { background: #dbe7fb !important; box-shadow: inset 3px 0 0 #2563eb; }
+.app-shell.clair .messagerie-boite input, .app-shell.clair .messagerie-boite textarea { border: 1px solid #94a3b8 !important; background: #fff !important; color: #0f172a !important; }
+.app-shell.clair .messagerie-boite footer { border-top: 1px solid rgba(15,23,42,.14) !important; background: #f8fafd !important; }
+.app-shell.clair .messagerie-boite section header.border-b { border-bottom: 1px solid rgba(15,23,42,.14) !important; }
+.app-shell.clair .messagerie-boite .overflow-y-auto.bg-slate-50\/60 { background: #eef2f9 !important; }
+.app-shell.clair .messagerie-boite .bg-white.text-slate-900.rounded-bl-md { border: 1px solid rgba(15,23,42,.12); }
+@media (max-width: 767px) { .app-shell.clair .messagerie-boite { box-shadow: none; } }
