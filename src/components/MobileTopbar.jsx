@@ -98,7 +98,7 @@ export default function MobileTopbar() {
               role="dialog"
               aria-modal="true"
               aria-label="Navigation"
-              className="absolute left-2.5 top-2.5 bottom-2.5 w-[19.5rem] max-w-[calc(100vw-3.5rem)] flex flex-col bg-white rounded-[28px] shadow-[0_24px_60px_-12px_rgba(15,23,42,0.35)] overflow-hidden"
+              className="absolute left-2.5 top-2.5 bottom-2.5 w-[19.5rem] max-w-[calc(100vw-3.5rem)] flex flex-col bg-[#0e1230]/95 text-white rounded-[28px] border border-white/15 shadow-[0_24px_60px_-12px_rgba(15,23,42,0.35)] overflow-hidden"
               initial={{ x: "-100%" }}
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}

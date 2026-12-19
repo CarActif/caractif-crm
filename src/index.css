@@ -1066,7 +1066,7 @@ details > summary::marker { color: #94a3b8; }
 .app-shell a:not([class*="btn"]):not(.rail-link):not([class*="text-"]) { color: #9db8ff; }
 
 /* Panneaux */
-.app-shell .panel::before { background: rgba(12, 16, 38, 0.46) !important; border-color: rgba(255,255,255,.18) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.22) !important; }
+.app-shell .panel::before { background: rgba(12, 16, 38, 0.30) !important; border-color: rgba(255,255,255,.18) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.22) !important; }
 .app-shell .rail { background: rgba(12, 16, 38, 0.46); border-color: rgba(255,255,255,.18); box-shadow: 0 30px 70px -24px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.22); }
 .app-shell .rail-link { color: #cdd6ea; }
 .app-shell .rail-link:hover { background: rgba(255,255,255,.12); color: #fff; }
@@ -1338,4 +1338,27 @@ details > summary::marker { color: #94a3b8; }
 @media (max-width: 767px) {
   .scene::after { content: ""; position: absolute; inset: 0; background: rgba(10,14,36,.55); pointer-events: none; }
   .app-shell button.bg-slate-900.rounded-full span { background: rgba(255,255,255,.25) !important; color: #fff !important; }
+}
+
+/* Affichage progressif : la page entre, puis ses blocs apparaissent l'un après l'autre */
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter { animation: page-in .38s cubic-bezier(.2,.7,.2,1) both !important; }
+  @keyframes page-in { from { opacity: 0; transform: translateY(12px) scale(.992); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+  .page-enter .glass-page-inner > *, .page-enter .glass-page > * > *, .page-enter section, .page-enter .glass-card, .page-enter .glass-kpi {
+    animation: rise .5s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .page-enter .glass-page-inner > *:nth-child(1), .page-enter section:nth-of-type(1) { animation-delay: .04s; }
+  .page-enter .glass-page-inner > *:nth-child(2), .page-enter section:nth-of-type(2) { animation-delay: .10s; }
+  .page-enter .glass-page-inner > *:nth-child(3), .page-enter section:nth-of-type(3) { animation-delay: .16s; }
+  .page-enter .glass-page-inner > *:nth-child(4), .page-enter section:nth-of-type(4) { animation-delay: .22s; }
+  .page-enter .glass-page-inner > *:nth-child(5), .page-enter section:nth-of-type(5) { animation-delay: .28s; }
+  .page-enter .glass-page-inner > *:nth-child(n+6), .page-enter section:nth-of-type(n+6) { animation-delay: .34s; }
+  .page-enter .grid > .glass-card:nth-child(2), .page-enter .grid > .glass-kpi:nth-child(2) { animation-delay: .12s; }
+  .page-enter .grid > .glass-card:nth-child(3), .page-enter .grid > .glass-kpi:nth-child(3) { animation-delay: .18s; }
+  .page-enter .grid > .glass-card:nth-child(4), .page-enter .grid > .glass-kpi:nth-child(4) { animation-delay: .24s; }
+  .page-enter .grid > .glass-card:nth-child(n+5) { animation-delay: .30s; }
+  /* Fenêtres et menus qui s'ouvrent : fondu + léger zoom */
+  .fixed.inset-0:not(.scene):not(.md\:hidden) { animation: fade-in .22s ease-out both; }
+  .fixed.inset-0:not(.scene):not(.md\:hidden) > * { animation: pop .3s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 }
