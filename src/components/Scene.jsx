@@ -17,17 +17,19 @@ export default function Scene() {
       cible.current.x = (e.clientX / window.innerWidth) * 2 - 1;
       cible.current.y = (e.clientY / window.innerHeight) * 2 - 1;
     };
+    // La boucle ne tourne que pendant le mouvement : au repos, plus aucun calcul.
     const tick = () => {
       actuel.current.x += (cible.current.x - actuel.current.x) * 0.06;
       actuel.current.y += (cible.current.y - actuel.current.y) * 0.06;
       root.style.setProperty("--px", actuel.current.x.toFixed(4));
       root.style.setProperty("--py", actuel.current.y.toFixed(4));
-      raf = requestAnimationFrame(tick);
+      const reste = Math.abs(cible.current.x - actuel.current.x) + Math.abs(cible.current.y - actuel.current.y);
+      raf = reste > 0.002 ? requestAnimationFrame(tick) : 0;
     };
-    window.addEventListener("pointermove", onMove, { passive: true });
-    raf = requestAnimationFrame(tick);
+    const onMove2 = (e) => { onMove(e); if (!raf) raf = requestAnimationFrame(tick); };
+    window.addEventListener("pointermove", onMove2, { passive: true });
     return () => {
-      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointermove", onMove2);
       cancelAnimationFrame(raf);
       root.style.removeProperty("--px");
       root.style.removeProperty("--py");

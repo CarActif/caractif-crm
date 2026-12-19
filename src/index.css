@@ -1564,15 +1564,55 @@ html[data-apparence="graphite"] .app-shell.sombre .avatar-theme { background-ima
 .app-shell.clair .messagerie-boite .bg-white.text-slate-900.rounded-bl-md { border: 1px solid rgba(15,23,42,.12); }
 @media (max-width: 767px) { .app-shell.clair .messagerie-boite { box-shadow: none; } }
 
-/* Application installée sur l'écran d'accueil : bande de la barre d'état assortie au thème */
-@media (display-mode: standalone) {
-  html::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: env(safe-area-inset-top); background: #0b1030; z-index: 300; pointer-events: none; }
-  html[data-apparence="minuit"]::before { background: #02030a; }
-  html[data-apparence="ocean"]::before { background: #04202e; }
-  html[data-apparence="aurore"]::before { background: #2a0f5c; }
-  html[data-apparence="graphite"]::before { background: #111214; }
-}
 
 /* Coches de lecture de la messagerie : une coche = envoyé, deux coches violettes = lu */
 .coche-envoye { display: inline-flex; color: rgba(219,234,254,.8); }
 .coche-lu { display: inline-flex; color: #d49bff; filter: drop-shadow(0 0 2px rgba(124,58,237,.9)) drop-shadow(0 0 4px rgba(168,85,247,.6)); }
+
+/* ===== Smartphone : fluidité et plus aucune bande en haut ni en bas ===== */
+html, body { overscroll-behavior: none; }
+.app-main { overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
+* { -webkit-tap-highlight-color: transparent; }
+
+/* Bande du haut : zone de l'horloge (sombre) + petit espace au-dessus de la barre, jamais de contenu qui dépasse */
+@media (max-width: 767px) {
+  html::before {
+    content: ""; position: fixed; left: 0; right: 0; top: 0; z-index: 300; pointer-events: none;
+    height: env(safe-area-inset-top); background: #0b1030;
+  }
+  html::after {
+    content: ""; position: fixed; left: 0; right: 0; z-index: 39; pointer-events: none;
+    top: env(safe-area-inset-top); height: .5rem; background: var(--page-bg, #0b1030);
+  }
+  html[data-apparence="minuit"]::before { background: #02030a; }
+  html[data-apparence="ocean"]::before { background: #04202e; }
+  html[data-apparence="aurore"]::before { background: #2a0f5c; }
+  html[data-apparence="graphite"]::before { background: #111214; }
+  /* Mode installé : la barre d'état de l'iPhone est translucide, la bande est donc indispensable ; sur Safari, elle ne mange rien */
+  @media not all and (display-mode: standalone) { html::before { display: none; } }
+
+  /* Moins de calculs graphiques : on retire les flous coûteux sur toutes les petites surfaces */
+  .glass-surface, .glass-input, .input, .glass-btn-secondary, .glass-sidebar, .glass-table th,
+  .app-shell.sombre .glass-table th, .app-shell.sombre table th, .app-shell.sombre table thead {
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  }
+  .glass-card, .glass-kpi { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .app-shell.sombre .glass-card, .app-shell.sombre .glass-kpi { background-color: rgba(20,24,52,.62) !important; }
+  .app-shell.clair .glass-card, .app-shell.clair .glass-kpi { background-color: rgba(255,255,255,.88) !important; }
+  .glass-topbar, .app-shell.sombre .glass-topbar, .app-shell.sombre .mobile-topbar { -webkit-backdrop-filter: blur(10px) !important; backdrop-filter: blur(10px) !important; }
+
+  /* Apparition plus courte et sans flou animé (le flou animé fait ramer les téléphones) */
+  @media (prefers-reduced-motion: no-preference) {
+    .page-enter { animation: page-in-mobile .28s ease-out backwards !important; }
+    @keyframes page-in-mobile { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .page-enter .glass-page-inner > *, .page-enter .glass-page > * > *, .page-enter section, .page-enter .glass-card, .page-enter .glass-kpi {
+      animation: rise-mobile .35s ease-out backwards; animation-delay: 0s !important;
+    }
+    @keyframes rise-mobile { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    .page-enter .glass-page-inner > *:nth-child(2), .page-enter section:nth-of-type(2) { animation-delay: .05s !important; }
+    .page-enter .glass-page-inner > *:nth-child(3), .page-enter section:nth-of-type(3) { animation-delay: .1s !important; }
+    .page-enter .glass-page-inner > *:nth-child(n+4), .page-enter section:nth-of-type(n+4) { animation-delay: .14s !important; }
+    .fixed.inset-0:not(.scene):not(.md\:hidden), .fixed.inset-0:not(.scene):not(.md\:hidden) > * { animation-duration: .18s !important; }
+  }
+  .scene { transition: none; }
+}
