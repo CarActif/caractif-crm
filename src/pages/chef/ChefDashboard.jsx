@@ -6,6 +6,7 @@ import { useParametres } from "@/hooks/useParametres";
 import { useTodos } from "@/hooks/useTodos";
 import { fetchObjectifs, objectifActif } from "@/lib/gerant/objectifs";
 import { baseHtDepuisCommissionSaisieTtc } from "@/lib/commission";
+import BlocRelances from "@/components/assistants/BlocRelances";
 import TodoCrmCard from "../dashboard/TodoCrmCard";
 
 const VENDUS = ["Vendu", "Livré / garantie activée"];
@@ -121,6 +122,8 @@ export default function ChefDashboard() {
             </div>
           </div>
         </section>
+
+        <BlocRelances titre="Relances de l'équipe et les miennes" />
 
         <section>
           <div className="flex items-baseline justify-between mb-2">

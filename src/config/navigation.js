@@ -1,6 +1,6 @@
 // src/config/navigation.js
 
-import { MessageSquare, Home, List, Kanban, PlusCircle, Receipt, ShieldCheck, Target, Users, Car, Inbox, Briefcase, FileUser, Settings, ClipboardCheck, BarChart3, Archive, Shield, UserCog, CalendarDays, Calculator, Contact, PhoneCall, LayoutDashboard } from "lucide-react";
+import { MessageSquare, Home, List, Kanban, PlusCircle, Receipt, ShieldCheck, Target, Users, Car, Inbox, Briefcase, FileUser, Settings, ClipboardCheck, BarChart3, Archive, Shield, UserCog, CalendarDays, Calculator, Contact, PhoneCall, LayoutDashboard, Bot } from "lucide-react";
 
 export const NAV_ITEMS = [
   { key: "dashboard",   label: "Dashboard",     path: "/dashboard",   icon: Home, exact: true },
@@ -38,6 +38,7 @@ export const GERANT_NAV_ITEMS = [
   { key: "gerant-objectifs", label: "Objectifs", path: "/gerant/objectifs", icon: Target },
   { key: "gerant-leads", label: "Demandes du site", path: "/gerant/leads", icon: Inbox },
   { key: "gerant-postes", label: "Postes à pourvoir", path: "/gerant/postes", icon: Briefcase },
+  { key: "gerant-assistants", label: "Assistants", path: "/gerant/assistants", icon: Bot },
   { key: "gerant-parametres", label: "Paramètres", path: "/gerant/parametres", icon: Settings },
   { key: "gerant-admin-rh", label: "Espace Admin et RH", path: "/admin", icon: UserCog },
   { key: "gerant-candidatures", label: "Candidatures", path: "/gerant/candidatures", icon: FileUser },

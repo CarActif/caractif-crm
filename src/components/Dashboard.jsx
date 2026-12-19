@@ -13,6 +13,7 @@ import {
   getCommissionCommercialeCumuleeDetail,
   TRANCHES_COMMISSION_COMMERCIALE,
 } from "@/lib/commission";
+import BlocRelances from "@/components/assistants/BlocRelances";
 import TodoCrmCard from "../pages/dashboard/TodoCrmCard";
 import AlertsCard from "../pages/dashboard/AlertsCard";
 import ValidationPendingCard from "../pages/dashboard/ValidationPendingCard";
@@ -302,6 +303,8 @@ export function DashboardCommercial() {
           </div>
         </section>
 
+        <BlocRelances />
+
         {/* 6 MOIS */}
         <section className="glass-card p-5">
           <h2 className="font-semibold text-lg text-slate-800 mb-3">Mon chiffre d'affaires HT, 6 derniers mois</h2>
@@ -335,11 +338,26 @@ export function DashboardCommercial() {
   );
 }
 
+/** Le chef de secteur est aussi un commercial : il voit sa propre activité en plus de son équipe. */
+function ChefDashboardAvecPerso() {
+  const [onglet, setOnglet] = useState("equipe");
+  return (
+    <div>
+      <div className="glass-page pb-0"><div className="glass-page-inner pb-0 flex gap-2">
+        {[["equipe", "Mon équipe"], ["perso", "Mon activité de commercial"]].map(([v, l]) => (
+          <button key={v} onClick={() => setOnglet(v)} className={`px-4 py-1.5 rounded-xl text-sm font-medium ${onglet === v ? "bg-slate-800 text-white" : "bg-white/60 text-slate-700"}`}>{l}</button>
+        ))}
+      </div></div>
+      {onglet === "equipe" ? <ChefDashboard /> : <DashboardCommercial />}
+    </div>
+  );
+}
+
 /** Aiguillage par rôle : le commercial, le chef de secteur et le gérant n'ont pas les mêmes objectifs. */
 export default function Dashboard() {
   const { agent, loading, isGerant, isChef } = useCurrentAgent();
   if (loading || !agent) return <PageSkeleton />;
   if (isGerant) return <Navigate to="/gerant" replace />;
-  if (isChef) return <ChefDashboard />;
+  if (isChef) return <ChefDashboardAvecPerso />;
   return <DashboardCommercial />;
 }

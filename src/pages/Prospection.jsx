@@ -1,5 +1,7 @@
 import { useEffect, useState, useCallback } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
+import PrioritesDuJour from "@/components/assistants/PrioritesDuJour";
+import { cloreResultatsContact } from "@/lib/assistants";
 import { supabase } from "@/supabaseClient";
 import { PROSPECT_STATUTS, RESULTATS_APPEL, enregistrerAppel, marquerRdvRealise, creerRdv } from "@/lib/prospection";
 
@@ -16,6 +18,9 @@ export default function Prospection() {
   const [msg, setMsg] = useState(null);
   const [loading, setLoading] = useState(true);
   const [lienAgenda, setLienAgenda] = useState(null);
+  const [params, setParams] = useSearchParams();
+  const onglet = params.get("onglet") === "liste" ? "liste" : "priorites";
+  const choisir = (o) => setParams(o === "liste" ? { onglet: "liste" } : {}, { replace: true });
 
   const load = useCallback(async () => {
     const { data, error } = await supabase
@@ -32,6 +37,7 @@ export default function Prospection() {
     try {
       await enregistrerAppel(c.id, resultat, { dateRappel: avecRappel ? (rappel[c.id] || demain10h()) : null });
       if (resultat === "rdv_pris") setLienAgenda(await creerRdv(c, rappel[c.id] || demain10h()));
+      cloreResultatsContact(c.id);
       setMsg(`${c.nom_complet} : appel enregistré.`);
       load();
     } catch (e) { setMsg("Échec : " + e.message); }
@@ -47,6 +53,12 @@ export default function Prospection() {
         <h1 className="glass-heading">Prospection</h1>
         <Link to="/contact/create" className="text-blue-600 hover:underline text-sm">+ Nouveau contact</Link>
       </div>
+      <div className="flex gap-2 border-b border-white/40 pb-2">
+        {[["priorites", "Priorités du jour"], ["liste", "Tous mes contacts"]].map(([v, l]) => (
+          <button key={v} onClick={() => choisir(v)} className={`px-4 py-1.5 rounded-xl text-sm font-medium ${onglet === v ? "bg-slate-800 text-white" : "bg-white/60 text-slate-700"}`}>{l}</button>
+        ))}
+      </div>
+      {onglet === "priorites" ? <PrioritesDuJour /> : (<>
       <div className="flex flex-wrap gap-2">
         {PROSPECT_STATUTS.map((s) => (
           <button key={s.value} onClick={() => setFiltre(s.value)}
@@ -86,6 +98,7 @@ export default function Prospection() {
         ))}
         {!loading && liste.length === 0 && <p className="text-sm glass-muted">Aucun contact dans cette catégorie.</p>}
       </div>
+      </>)}
     </div>
   );
 }

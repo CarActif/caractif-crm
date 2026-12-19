@@ -8,6 +8,7 @@ import PotentielMois from "@/components/gerant/PotentielMois";
 import { formatEuro } from "@/utils/formatEuro";
 import { useCurrentAgent } from "@/context/CurrentAgentContext";
 import { useTodos } from "@/hooks/useTodos";
+import BlocRelances from "@/components/assistants/BlocRelances";
 import TodoCrmCard from "@/pages/dashboard/TodoCrmCard";
 
 const STATUTS = [
@@ -185,6 +186,8 @@ export default function GerantDashboard() {
           </ul>
         )}
       </div>
+
+      <BlocRelances titre="Relances de toute l'équipe" to="/prospection?onglet=priorites" />
 
       <TodoCrmCard todos={todos.todos} loading={todos.loading} onAdd={todos.onAdd} onToggle={todos.onToggle} onDelete={todos.onDelete} onEdit={todos.onEdit}
         suggestions={[
