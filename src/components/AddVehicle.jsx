@@ -142,7 +142,7 @@ export default function AddVehicle() {
   };
 
   return (
-    <div className="glass-page max-w-5xl mx-auto">
+    <div className="glass-page max-w-6xl mx-auto">
       <h2 className="glass-heading mb-4">Créer un nouveau mandat</h2>
       <NavSections />
       <form onSubmit={handleSubmit}>
