@@ -1,6 +1,5 @@
 // Messagerie interne : toute la logique d'accès aux données.
 // Les droits (qui voit quoi, qui peut écrire à qui) sont appliqués par la base (RLS + fonctions msg_*).
-import { prevenirDestinataires } from "@/lib/notifications";
 import { supabase } from "@/supabaseClient";
 
 export const BUCKET = "messagerie";
@@ -90,7 +89,6 @@ export async function envoyer({ conversationId, auteurId, contenu, pieceJointe =
   };
   const { data, error } = await supabase.from("msg_messages").insert(ligne).select().single();
   if (error) throw error;
-  prevenirDestinataires(data.id);
   return data;
 }
 

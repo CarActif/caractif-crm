@@ -63,7 +63,9 @@ export async function desactiver() {
   }
 }
 
-/** Prévient les autres participants (le serveur envoie la notification). N'empêche jamais l'envoi du message. */
-export function prevenirDestinataires(messageId) {
-  supabase.functions.invoke("notifier-message", { body: { message_id: messageId } }).catch(() => {});
+/** Envoie une notification de test à cet appareil. Renvoie ce que le serveur répond. */
+export async function envoyerTest() {
+  const { data, error } = await supabase.functions.invoke("notifier-message", { body: { test: true } });
+  if (error) throw error;
+  return data;
 }

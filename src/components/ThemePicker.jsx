@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Settings, Check, X, Camera, Trash2, Bell, BellOff } from "lucide-react";
 import { supabase } from "@/supabaseClient";
-import { disponibilite, etat as etatNotif, activer as activerNotif, desactiver as desactiverNotif } from "@/lib/notifications";
+import { disponibilite, etat as etatNotif, activer as activerNotif, desactiver as desactiverNotif, envoyerTest } from "@/lib/notifications";
 import { THEMES, choisirTheme, useTheme } from "@/lib/theme";
 import { useCurrentAgent } from "@/context/CurrentAgentContext";
 
@@ -19,6 +19,13 @@ export default function ThemePicker({ className = "rail-toggle", label = "Régla
   const [notifMsg, setNotifMsg] = useState("");
   const dispo = disponibilite();
   useEffect(() => { if (ouvert) etatNotif().then(setNotif); }, [ouvert]);
+  const tester = async () => {
+    setNotifMsg("Envoi du test…");
+    try {
+      const r = await envoyerTest();
+      setNotifMsg(r?.envoyes > 0 ? "Test envoyé : une notification doit arriver dans quelques secondes." : r?.appareils === 0 ? "Aucun appareil enregistré. Désactive puis réactive les notifications." : `Le serveur n'a pas pu envoyer : ${(r?.erreurs || []).join(" / ") || "erreur inconnue"}`);
+    } catch { setNotifMsg("Le test a échoué. Réessaie."); }
+  };
   const basculerNotif = async () => {
     setNotifMsg("");
     try {
@@ -130,6 +137,7 @@ export default function ThemePicker({ className = "rail-toggle", label = "Régla
                         <p className="text-xs theme-sous">{notif === "actif" ? "Activées sur cet appareil." : "Reçois une alerte à chaque nouveau message, même CRM fermé."}</p>
                         <div className="flex flex-wrap gap-2 mt-1.5">
                           <button type="button" onClick={basculerNotif} className="theme-photo-btn">{notif === "actif" ? <><BellOff className="h-3.5 w-3.5" />Désactiver</> : <><Bell className="h-3.5 w-3.5" />Activer</>}</button>
+                          {notif === "actif" && <button type="button" onClick={tester} className="theme-photo-btn"><Bell className="h-3.5 w-3.5" />Envoyer un test</button>}
                         </div>
                       </>
                     )}
