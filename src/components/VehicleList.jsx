@@ -1,35 +1,20 @@
 
 
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { supabase } from "../supabaseClient";
-import { fetchMesVehicules } from "../lib/fetchMesVehicules";
+import { useMesVehicules } from "@/hooks/useMesVehicules";
+import { ListSkeleton } from "@/components/ui/Skeleton";
 import VehicleCard from "./VehicleCard";
 import { useNavigate } from "react-router-dom";
 
 const STATI = ["Mandat signé","Publié","Sous offre","Paiement en séquestre","Vendu","Livré / garantie activée","Archivé","Retiré"];
 
 export default function VehicleList() {
-  const [mandats, setMandats] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const { mandats, setMandats, isPending: loading, error: erreurRequete, refetch } = useMesVehicules();
+  const error = erreurRequete ? (erreurRequete.message || "Erreur de chargement") : null;
   const [updating, setUpdating] = useState(false);
   const navigate = useNavigate();
-
-  useEffect(() => {
-    const fetchMandats = async () => {
-      setLoading(true);
-      setError(null);
-      try {
-        const data = await fetchMesVehicules();
-        setMandats(data || []);
-      } catch (e) {
-        setError(e.message || "Erreur de chargement");
-      }
-      setLoading(false);
-    };
-    fetchMandats();
-  }, []);
 
   const itemsByStatut = STATI.reduce((acc, s) => {
     acc[s] = [];
@@ -98,9 +83,12 @@ export default function VehicleList() {
           </button>
         </div>
         {loading ? (
-          <div className="text-gray-400 italic text-center py-8">Chargement…</div>
+          <ListSkeleton rows={5} />
         ) : error ? (
-          <div className="text-red-500 italic text-center py-8">Erreur : {error}</div>
+          <div className="text-center py-8 space-y-3" role="alert">
+            <p className="text-red-600">Impossible de charger les véhicules. {error}</p>
+            <button type="button" onClick={() => refetch()} className="glass-btn-secondary text-sm px-3 py-1.5">Réessayer</button>
+          </div>
         ) : (
           <>
           {/* Téléphone : une étape à la fois, liste verticale */}

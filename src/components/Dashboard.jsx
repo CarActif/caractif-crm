@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import ChefDashboard from "../pages/chef/ChefDashboard";
 import { supabase } from "@/supabaseClient";
-import { fetchMesVehicules } from "@/lib/fetchMesVehicules";
+import { useMesVehicules } from "@/hooks/useMesVehicules";
+import { Skeleton, PageSkeleton } from "@/components/ui/Skeleton";
 import { useCurrentAgent } from "@/context/CurrentAgentContext";
 import { useParametres } from "@/hooks/useParametres";
 import { fetchObjectifs, objectifActif } from "@/lib/gerant/objectifs";
@@ -73,19 +74,19 @@ function Pastille({ couleur, children }) {
 }
 
 export function DashboardCommercial() {
-  const { agent } = useCurrentAgent();
+  const { agent, session } = useCurrentAgent();
   const params = useParametres();
-  const [mandats, setMandats] = useState([]);
+  const { mandats, isPending, isError, refetch } = useMesVehicules();
+  const ok = !isPending;
+  const userId = session?.user?.id ?? null;
   const [objectifCa, setObjectifCa] = useState(null);
   const [bilanFait, setBilanFait] = useState(null);
   const [rdvs, setRdvs] = useState([]);
   const [rappels, setRappels] = useState(0);
-  const [ok, setOk] = useState(false);
 
   // To-do
   const [todos, setTodos] = useState([]);
   const [loadingTodos, setLoadingTodos] = useState(false);
-  const [userId, setUserId] = useState(null);
 
   const maintenant = new Date();
   const debutMois = isoJour(new Date(maintenant.getFullYear(), maintenant.getMonth(), 1));
@@ -93,18 +94,6 @@ export function DashboardCommercial() {
   const joursDuMois = new Date(maintenant.getFullYear(), maintenant.getMonth() + 1, 0).getDate();
   const jourCourant = maintenant.getDate();
   const joursRestants = joursDuMois - jourCourant + 1;
-
-  useEffect(() => {
-    let annule = false;
-    (async () => {
-      const [{ data: { session } }, mand] = await Promise.all([supabase.auth.getSession(), fetchMesVehicules().catch(() => [])]);
-      if (annule) return;
-      setMandats(mand ?? []);
-      setUserId(session?.user?.id ?? null);
-      setOk(true);
-    })();
-    return () => { annule = true; };
-  }, []);
 
   useEffect(() => {
     if (!userId) return;
@@ -333,7 +322,13 @@ export function DashboardCommercial() {
           <TodoCrmCard todos={todos} suggestions={suggestions} loading={loadingTodos} {...todoHandlers} />
           <AlertsCard mandats={mandats} />
         </div>
-        {!ok && <p className="text-sm glass-muted">Chargement…</p>}
+        {!ok && <Skeleton className="h-24 w-full" />}
+        {isError && (
+          <div className="text-sm text-red-600" role="alert">
+            Impossible de charger vos véhicules.{" "}
+            <button type="button" className="underline" onClick={() => refetch()}>Réessayer</button>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -342,7 +337,7 @@ export function DashboardCommercial() {
 /** Aiguillage par rôle : le commercial, le chef de secteur et le gérant n'ont pas les mêmes objectifs. */
 export default function Dashboard() {
   const { agent, loading, isGerant, isChef } = useCurrentAgent();
-  if (loading || !agent) return <div className="glass-card p-6">Chargement…</div>;
+  if (loading || !agent) return <PageSkeleton />;
   if (isGerant) return <Navigate to="/gerant" replace />;
   if (isChef) return <ChefDashboard />;
   return <DashboardCommercial />;
