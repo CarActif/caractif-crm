@@ -102,8 +102,11 @@ export function CurrentAgentProvider({ children }) {
     return () => { stop = true; clearInterval(timer); };
   }, [state.agent?.id]);
 
+  // Permet de mettre à jour la photo affichée partout sans recharger la page.
+  const majPhoto = (url) => setState((s) => (s.agent ? { ...s, agent: { ...s.agent, photo_url: url } } : s));
+
   return (
-    <CurrentAgentContext.Provider value={{ ...state, isGerant: state.agent?.role === "gerant", isChef: state.agent?.role === "chef_secteur", isAdminRh: state.agent?.role === "admin_rh" }}>
+    <CurrentAgentContext.Provider value={{ ...state, majPhoto, isGerant: state.agent?.role === "gerant", isChef: state.agent?.role === "chef_secteur", isAdminRh: state.agent?.role === "admin_rh" }}>
       {children}
     </CurrentAgentContext.Provider>
   );

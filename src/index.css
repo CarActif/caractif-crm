@@ -1500,3 +1500,12 @@ html, body, #root { background-color: var(--page-bg) !important; background-imag
   table.glass-table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   table.glass-table th, table.glass-table td { white-space: nowrap; }
 }
+
+/* Réglages : photo de profil */
+.theme-photo { display: flex; align-items: center; gap: 14px; padding: 12px; margin-bottom: 14px; border-radius: 16px; background: rgba(128,128,160,.14); border: 1px solid rgba(128,128,160,.25); }
+.theme-photo-img { height: 64px; width: 64px; min-width: 64px; border-radius: 999px; object-fit: cover; display: grid; place-items: center; font-weight: 700; font-size: 20px; }
+.theme-photo-vide { background: rgba(128,128,160,.3); color: inherit; text-transform: uppercase; }
+.theme-photo-titre { font-weight: 600; font-size: 14px; }
+.theme-photo-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; min-height: 34px; border-radius: 10px; font-size: 13px; font-weight: 500; background: rgba(128,128,160,.22); color: inherit; border: 1px solid rgba(128,128,160,.35); }
+.theme-photo-btn:disabled { opacity: .5; }
+.theme-photo-ok { color: #34d399; } .theme-photo-ko { color: #f87171; }
