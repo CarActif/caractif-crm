@@ -920,3 +920,21 @@ main { background: linear-gradient(180deg, #f4f6fb 0%, #f4f6fb 100%); }
 @media (min-width: 768px) {
   .glass-page { padding: 2rem 2.25rem 2.5rem; }
 }
+
+/* ===== Menu relié à la page : l'onglet actif se fond dans le contenu ===== */
+@media (min-width: 768px) {
+  .app-shell { background: #e6ecf8; height: 100svh; overflow: hidden; }
+  .app-main { background: #f4f6fb; border-radius: 28px 0 0 28px; height: 100svh; box-shadow: -1px 0 0 rgba(15,23,42,.04); }
+  .rail { background: transparent; border-right: 0; }
+  .rail .rail-logo { box-shadow: 0 6px 16px -4px rgba(79,70,229,.45); }
+  .rail .rail-toggle:hover { background: rgba(255,255,255,.6); }
+  .rail-link { border-radius: 16px 0 0 16px; color: #52607a; }
+  .rail-link-ferme { padding: 0; }
+  .rail-link:hover { background: rgba(255,255,255,.55); color: #0f172a; }
+  .rail-link-active, .rail-link-active:hover { background: #f4f6fb; color: #2447d6; }
+  .rail-link-active::before { content: ""; position: absolute; right: 0; top: -20px; left: auto; bottom: auto; width: 20px; height: 20px; border-radius: 0; background: radial-gradient(circle at 0 0, transparent 20px, #f4f6fb 20.5px); }
+  .rail-link-active::after { content: ""; position: absolute; right: 0; bottom: -20px; width: 20px; height: 20px; background: radial-gradient(circle at 0 100%, transparent 20px, #f4f6fb 20.5px); }
+  .rail-sep { background: rgba(15,23,42,.08); }
+  .rail-titre { color: #7a88a3; }
+}
+@media (min-width:768px){ .rail-link-active{z-index:2} }

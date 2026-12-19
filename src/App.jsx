@@ -25,7 +25,7 @@ function AppWrapper() {
   useEffect(() => { prefetchPagesFrequentes(); }, []);
 
   return (
-    <div className="flex min-h-[100svh] liquid-glass-canvas">
+    <div className={`flex min-h-[100svh] liquid-glass-canvas ${isLogin ? "" : "app-shell"}`}>
       {!isLogin && (
         <aside className="hidden md:block">
           <SideRail />
@@ -33,7 +33,7 @@ function AppWrapper() {
       )}
       <div className="flex-1 flex flex-col min-w-0">
         {!isLogin && <MobileTopbar />}
-        <main className={isLogin ? "flex-1" : "flex-1 overflow-y-auto"}>
+        <main className={isLogin ? "flex-1" : "flex-1 overflow-y-auto app-main"}>
           <div
             key={location.pathname}
             className={`page-enter ${isLogin ? "min-h-full" : "min-h-full max-md:px-3.5 max-md:py-3"}`}

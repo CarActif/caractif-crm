@@ -100,7 +100,7 @@ export default function SideRail() {
         )}
       </div>
 
-      <div className="flex-1 overflow-y-auto overflow-x-hidden px-3 pb-3 no-scrollbar">
+      <div className="flex-1 overflow-y-auto overflow-x-hidden pl-3 pr-0 py-3 no-scrollbar">
         <div className="space-y-0.5">
           {principal.map((it) => <Lien key={it.key} item={it} ouvert={ouvert} badge={badges[it.key]} />)}
         </div>
@@ -109,7 +109,7 @@ export default function SideRail() {
         {isGerant && <Groupe titre="Espace gérant" items={GERANT_NAV_ITEMS} ouvert={ouvert} />}
       </div>
 
-      <div className={`shrink-0 border-t border-slate-100 p-3 flex items-center ${ouvert ? "gap-3" : "flex-col gap-2"}`}>
+      <div className={`shrink-0 border-t border-slate-300/40 p-3 flex items-center ${ouvert ? "gap-3" : "flex-col gap-2"}`}>
         {agent?.photo_url ? (
           <img src={agent.photo_url} alt="" className="h-10 w-10 rounded-full object-cover shrink-0" />
         ) : (
