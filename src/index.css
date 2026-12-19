@@ -1682,3 +1682,13 @@ html[data-apparence="graphite"] .app-shell.sombre [class~="bg-indigo-50"],
 html[data-apparence="graphite"] .app-shell.sombre [class~="bg-indigo-100"] { background-color: rgba(255,255,255,.08) !important; }
 html[data-apparence="graphite"] .app-shell.sombre :is([class~="text-sky-400"],[class~="text-sky-500"],[class~="text-sky-600"],[class~="text-sky-700"],[class~="text-sky-800"],[class~="text-sky-900"],[class~="text-indigo-400"],[class~="text-indigo-500"],[class~="text-indigo-600"],[class~="text-indigo-700"],[class~="text-indigo-800"],[class~="text-indigo-900"]) { color: #e5e7eb !important; }
 html[data-apparence="graphite"] .theme-coche { background: #6b7280; }
+html[data-apparence="graphite"] .app-shell.sombre .glass-table th,
+html[data-apparence="graphite"] .app-shell.sombre table thead,
+html[data-apparence="graphite"] .app-shell.sombre table thead th,
+html[data-apparence="graphite"] .app-shell.sombre table th { background: rgba(255,255,255,.08) !important; color: #e5e7eb !important; }
+html[data-apparence="graphite"] .rail-logo,
+html[data-apparence="graphite"] .app-shell .bg-gradient-to-br[class*="from-blue"],
+html[data-apparence="graphite"] .app-shell [class*="bg-gradient"][class*="to-indigo"] { background: linear-gradient(135deg, #6b7280, #374151) !important; box-shadow: none !important; }
+html[data-apparence="graphite"] main input[type="checkbox"], html[data-apparence="graphite"] main input[type="radio"] { accent-color: #9ca3af !important; }
+html[data-apparence="graphite"] .app-shell.sombre :is(.glass-surface,.glass-sidebar,.rail,.glass-page) { --tw-ring-color: rgba(255,255,255,.2); }
+html[data-apparence="graphite"] .app-shell.sombre :is(.glass-btn-primary,.btn-primary,[class~="bg-blue-600"],[class~="bg-blue-700"],[class~="bg-blue-500"]) { box-shadow: 0 4px 14px rgba(0,0,0,.35) !important; }
