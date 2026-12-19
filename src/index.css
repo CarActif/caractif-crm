@@ -1363,3 +1363,58 @@ details > summary::marker { color: #94a3b8; }
   .fixed.inset-0:not(.scene):not(.md\:hidden) > * { animation: pop .3s cubic-bezier(.2,.7,.2,1) both; }
   @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 }
+
+/* ===== Correctifs de lisibilité (audit de contraste sur toutes les pages) ===== */
+.app-shell .panel::before { background: rgba(10, 14, 36, 0.44) !important; }
+.app-shell .glass-muted, .app-shell .text-muted, .app-shell [class~="text-slate-500"], .app-shell [class~="text-gray-500"], .app-shell [class~="text-slate-400"], .app-shell [class~="text-gray-400"] { color: #d3dbf0 !important; }
+.app-shell .glass-label, .app-shell .label, .app-shell [class~="text-slate-600"], .app-shell [class~="text-gray-600"] { color: #e6ebf8 !important; }
+.app-shell [class~="text-slate-700"], .app-shell [class~="text-slate-800"], .app-shell [class~="text-slate-900"], .app-shell [class~="text-gray-700"], .app-shell [class~="text-gray-800"] { color: #f5f7ff !important; }
+/* Tableaux : en-tête sombre, texte clair */
+.app-shell .glass-table th, .app-shell table thead, .app-shell table thead th, .app-shell table th { background: rgba(255,255,255,.10) !important; color: #e6ebf8 !important; border-bottom: 1px solid rgba(255,255,255,.2) !important; backdrop-filter: none !important; }
+.app-shell .glass-table td, .app-shell table td { color: #f1f4ff !important; border-bottom-color: rgba(255,255,255,.1) !important; }
+.app-shell .glass-table-row:hover, .app-shell table tbody tr:hover { background: rgba(255,255,255,.07) !important; }
+/* Montants de commission : vert clair */
+.app-shell .text-commission, .app-shell .text-commission-glow, .app-shell [class~="text-emerald-700"], .app-shell [class~="text-green-600"], .app-shell [class~="text-green-700"] { color: #6ee7b7 !important; }
+.app-shell [class~="text-red-700"], .app-shell [class~="text-red-600"], .app-shell [class~="text-red-500"] { color: #ffb4b4 !important; }
+.app-shell [class~="text-amber-700"], .app-shell [class~="text-orange-700"], .app-shell [class~="text-yellow-700"] { color: #fcd34d !important; }
+.app-shell [class~="text-blue-600"], .app-shell [class~="text-blue-700"], .app-shell [class~="text-indigo-700"] { color: #b7ccff !important; }
+/* Boutons : tous sombres et lisibles (secondaire, pastilles, + et -) */
+.app-shell .glass-btn-secondary,
+.app-shell main button:is([class^="bg-white"], [class*=" bg-white"], [class^="bg-slate-50"], [class*=" bg-slate-50"], [class^="bg-slate-100"], [class*=" bg-slate-100"]),
+.app-shell main a:is([class^="bg-white"], [class*=" bg-white"])[class*="rounded"] {
+  background-color: rgba(255,255,255,.12) !important; color: #f5f7ff !important; border: 1px solid rgba(255,255,255,.28) !important; box-shadow: none !important;
+}
+.app-shell .glass-btn-secondary:hover:not(:disabled), .app-shell main button:is([class*="bg-white"], [class*="bg-slate-100"], [class*="bg-slate-50"]):hover:not(:disabled) { background-color: rgba(255,255,255,.22) !important; }
+.app-shell .glass-btn-danger, .app-shell main button[class*="text-red-"][class*="border"] { background-color: rgba(239,68,68,.2) !important; border: 1px solid rgba(255,140,140,.55) !important; color: #ffd0d0 !important; }
+.app-shell .glass-btn-primary, .app-shell .btn.btn-primary { background: linear-gradient(135deg, #3a5bd9, #5b3fd1) !important; color: #fff !important; text-shadow: 0 1px 1px rgba(0,0,0,.25); }
+.app-shell main button.bg-slate-900:not(.rounded-full) { background: #3a5bd9 !important; color: #fff !important; }
+/* Pastilles et puces */
+.app-shell .glass-commission-chip { background: rgba(16,185,129,.28) !important; color: #c7f9e2 !important; border-color: rgba(110,231,183,.5) !important; }
+.app-shell [class*="bg-slate-100"]:not(button), .app-shell [class*="bg-gray-100"]:not(button) { background-color: rgba(255,255,255,.14) !important; color: #e6ebf8 !important; }
+/* Zones colorées pâles (jaune, bleu, vert) : fond sombre teinté, texte clair */
+.app-shell [class~="bg-yellow-50"], .app-shell [class~="bg-amber-50"], .app-shell [class~="bg-yellow-100"], .app-shell [class~="bg-amber-100"] { background-color: rgba(245,180,40,.2) !important; color: #fde9a8 !important; }
+.app-shell [class~="bg-blue-50"], .app-shell [class~="bg-blue-100"], .app-shell [class~="bg-sky-50"], .app-shell [class~="bg-sky-100"], .app-shell [class~="bg-indigo-50"] { background-color: rgba(90,130,255,.22) !important; color: #dbe6ff !important; }
+.app-shell [class~="bg-green-50"], .app-shell [class~="bg-green-100"], .app-shell [class~="bg-emerald-50"], .app-shell [class~="bg-emerald-100"] { background-color: rgba(16,185,129,.22) !important; color: #c7f9e2 !important; }
+.app-shell [class~="bg-red-50"], .app-shell [class~="bg-red-100"], .app-shell [class~="bg-rose-50"], .app-shell [class~="bg-rose-100"] { background-color: rgba(239,68,68,.22) !important; color: #ffd0d0 !important; }
+.app-shell [class~="bg-orange-50"], .app-shell [class~="bg-orange-100"] { background-color: rgba(251,146,60,.22) !important; color: #ffe0c2 !important; }
+/* Champs : texte et fond sans ambiguïté */
+.app-shell input, .app-shell select, .app-shell textarea { color: #fff !important; }
+.app-shell input::placeholder, .app-shell textarea::placeholder { color: #aab6d6 !important; opacity: 1; }
+.app-shell option { color: #0f172a; background: #fff; }
+
+/* Carte pipeline compacte : 3 lignes, actions au survol (toujours visibles sur écran tactile) */
+.pipe-card-compact { padding: 10px 12px !important; border-radius: 14px; }
+.pipe-actions { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s ease, margin .25s ease; margin-top: 0; }
+.pipe-actions-inner { overflow: hidden; min-height: 0; }
+.pipe-card-compact:hover .pipe-actions, .pipe-card-compact:focus-within .pipe-actions { grid-template-rows: 1fr; margin-top: 10px; }
+@media (hover: none), (max-width: 767px) { .pipe-actions { grid-template-rows: 1fr; margin-top: 10px; } }
+.app-shell .glass-table th, .app-shell table thead, .app-shell table thead th, .app-shell table th { background: rgba(10,14,36,.5) !important; }
+.app-shell .glass-btn-primary, .app-shell .btn.btn-primary { background: linear-gradient(135deg, #2f4fc4, #4a2fb8) !important; }
+.app-shell .glass-commission-chip { background: rgba(6,78,59,.7) !important; }
+.app-shell [class~="text-slate-600"][class~="bg-slate-100"], .app-shell [class~="text-slate-600"] { color: #f0f3fc !important; }
+.app-shell .pipe-card-compact .text-emerald-700 { color: #6ee7b7 !important; }
+.app-shell input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), .app-shell select, .app-shell textarea { background-color: rgba(255,255,255,.10) !important; border: 1px solid rgba(255,255,255,.24) !important; color: #fff !important; }
+.app-shell input:focus, .app-shell select:focus, .app-shell textarea:focus { border-color: #8fb0ff !important; box-shadow: 0 0 0 3px rgba(111,150,255,.3) !important; outline: none; }
+.app-shell [class*="bg-muted"], .app-shell [class~="bg-card"], .app-shell [class~="bg-background"] { background-color: rgba(255,255,255,.08) !important; }
+.app-shell [class*="text-foreground"], .app-shell [class*="text-muted-foreground"] { color: #e6ebf8 !important; }
+.app-shell tr[class*="bg-yellow-50"] { background: rgba(245,180,40,.16) !important; }
