@@ -14,7 +14,7 @@ export default function BlocRelances({ titre = "À relancer aujourd'hui", to = "
     <div className="glass-card p-4 space-y-2">
       <h3 className="font-semibold text-slate-800">{titre}</h3>
       {r === null ? <p className="text-sm glass-muted">…</p> : r.total === 0 ? (
-        <p className="text-sm glass-muted">Aucune priorité calculée pour le moment.</p>
+        <p className="text-sm glass-muted">Aucune priorité calculée pour le moment. Ouvre « Prospection et relances » puis clique sur « Actualiser mes priorités ».</p>
       ) : (
         <div className="text-sm text-slate-700 space-y-1">
           <div><strong className="text-2xl text-slate-900">{r.total}</strong> contact{r.total > 1 ? "s" : ""} à relancer</div>

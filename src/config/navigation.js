@@ -12,7 +12,7 @@ export const NAV_ITEMS = [
   { key: "agenda", label: "Agenda", path: "/agenda", icon: CalendarDays },
   { key: "bilan", label: "Bilan du jour", path: "/bilan", icon: ClipboardCheck },
   { key: "kpi", label: "Mes KPI", path: "/kpi", icon: Target },
-  { key: "prospection", label: "Prospection", path: "/prospection", icon: PhoneCall },
+  { key: "prospection", label: "Prospection et relances", path: "/prospection", icon: PhoneCall },
   { key: "contacts", label: "Contacts", path: "/contact", icon: Contact },
   { key: "garanties", label: "Garanties", path: "/garanties", icon: Shield },
   { key: "leads", label: "Demandes du site", path: "/leads", icon: Inbox },
