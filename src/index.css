@@ -1050,3 +1050,292 @@ details > summary::marker { color: #94a3b8; }
 }
 @media (min-width:768px){ .rail .rail-toggle { color: #3a4560; } .rail .rail-toggle:hover { background: rgba(255,255,255,.6); } }
 .scene-svg, .scene-photo { max-width: none; }
+
+/* ===================== Thème « verre sombre » (visionOS) ===================== */
+.app-shell {
+  --c-page: transparent; --c-card: rgba(255,255,255,.10); --c-card-inner: rgba(255,255,255,.07);
+  --c-tray: rgba(255,255,255,.06); --c-line: rgba(255,255,255,.16); --c-line-soft: rgba(255,255,255,.10);
+  --c-field-border: rgba(255,255,255,.24); --c-action-border: rgba(255,255,255,.28);
+  --ui-text: #f6f8fd; --ui-text-secondary: #dde4f2; --ui-heading: #ffffff;
+  color: #f6f8fd;
+}
+.app-shell .glass-heading, .app-shell h1, .app-shell h2, .app-shell h3 { color: #ffffff; }
+.app-shell .glass-muted, .app-shell .text-muted { color: #b3bdd2; }
+.app-shell .glass-label, .app-shell .label { color: #dde4f2; }
+.app-shell ::placeholder { color: #8f9bb4; }
+.app-shell a:not([class*="btn"]):not(.rail-link):not([class*="text-"]) { color: #9db8ff; }
+
+/* Panneaux */
+.app-shell .panel::before { background: rgba(12, 16, 38, 0.46) !important; border-color: rgba(255,255,255,.18) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.22) !important; }
+.app-shell .rail { background: rgba(12, 16, 38, 0.46); border-color: rgba(255,255,255,.18); box-shadow: 0 30px 70px -24px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.22); }
+.app-shell .rail-link { color: #cdd6ea; }
+.app-shell .rail-link:hover { background: rgba(255,255,255,.12); color: #fff; }
+.app-shell .rail-link-active, .app-shell .rail-link-active:hover { background: rgba(255,255,255,.2); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 8px 20px -10px rgba(0,0,0,.6); }
+.app-shell .rail-toggle, .app-shell .rail .rail-toggle { color: #cdd6ea; }
+.app-shell .rail .rail-toggle:hover { background: rgba(255,255,255,.14); color: #fff; }
+.app-shell .rail-titre { color: #8f9bb4; }
+.app-shell .rail .border-t { border-color: rgba(255,255,255,.14) !important; }
+.app-shell .rail span.font-semibold, .app-shell .rail .text-slate-900, .app-shell .rail .text-slate-800 { color: #fff; }
+.app-shell .rail-point { border-color: #1a2040; }
+
+/* Cartes et surfaces */
+.app-shell .glass-surface, .app-shell .glass-card, .app-shell .glass-kpi, .app-shell .glass-modal, .app-shell .glass-mandat-row {
+  background: rgba(255,255,255,.10) !important; border: 1px solid rgba(255,255,255,.16) !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 18px 40px -22px rgba(0,0,0,.55) !important;
+  backdrop-filter: none;
+}
+.app-shell .glass-modal { background: rgba(18, 22, 48, .86) !important; backdrop-filter: blur(24px) !important; }
+.app-shell [class~="glass-card"] [class~="glass-card"], .app-shell [class~="glass-card"] [class~="glass-surface"] { background: rgba(255,255,255,.07) !important; box-shadow: none !important; }
+.app-shell a.glass-card:hover, .app-shell .glass-card-interactive:hover { background: rgba(255,255,255,.16) !important; border-color: rgba(255,255,255,.3) !important; box-shadow: 0 22px 44px -18px rgba(0,0,0,.6) !important; }
+.app-shell .pipe-card, .app-shell .mandate-card { background: rgba(255,255,255,.11); border-color: rgba(255,255,255,.18); box-shadow: 0 14px 30px -18px rgba(0,0,0,.6); }
+.app-shell .pipe-card:hover { border-color: rgba(157,184,255,.6); background: rgba(255,255,255,.16); box-shadow: 0 18px 36px -16px rgba(60,100,255,.45); }
+.app-shell .mandate-column { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.12); }
+.app-shell .mandate-column > header { border-bottom-color: rgba(255,255,255,.14); }
+.app-shell .plaque { background: #f8fafc; color: #0f172a; }
+.app-shell .glass-badge { background: rgba(157,184,255,.2); color: #cfe0ff; border-color: rgba(157,184,255,.35); }
+.app-shell .glass-commission-chip { background: rgba(16,185,129,.2); color: #8ff0c5; border-color: rgba(16,185,129,.35); }
+.app-shell .glass-alert { background: rgba(245,158,11,.18); color: #fcd34d; border-color: rgba(245,158,11,.4); }
+
+/* Champs */
+.app-shell .glass-input, .app-shell .input, .app-shell textarea.input,
+.app-shell main :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):not([type="color"]),
+.app-shell :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):not([type="color"]) {
+  background-color: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.22); color: #f6f8fd; color-scheme: dark;
+}
+.app-shell .glass-input:hover, .app-shell :is(input, select, textarea):not(:focus):hover { background-color: rgba(255,255,255,.13); border-color: rgba(255,255,255,.38); }
+.app-shell .glass-input:focus, .app-shell :is(input, select, textarea):focus { background-color: rgba(255,255,255,.14); border-color: #9db8ff; box-shadow: 0 0 0 4px rgba(157,184,255,.2); }
+.app-shell select option { background: #1b2146; color: #f6f8fd; }
+.app-shell .glass-input-readonly, .app-shell main :is(input, select, textarea)[readonly], .app-shell main :is(input, select, textarea):disabled { background-color: rgba(255,255,255,.05) !important; color: #97a3bc; border-color: rgba(255,255,255,.1); }
+
+/* Boutons */
+.app-shell .glass-btn-secondary, .app-shell .icon-btn { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); color: #f6f8fd; box-shadow: none; }
+.app-shell .glass-btn-secondary:hover, .app-shell .icon-btn:hover { background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.4); color: #fff; }
+.app-shell .icon-btn-danger:hover { background: rgba(239,68,68,.25); border-color: rgba(239,68,68,.5); color: #ffb4b4; }
+.app-shell .glass-btn-primary { background: linear-gradient(135deg, #4f7bff, #7a5cff); box-shadow: 0 10px 24px -10px rgba(90,120,255,.8); color: #fff; }
+
+/* Tableaux, listes, séparateurs */
+.app-shell table th { color: #97a3bc; }
+.app-shell table tr { border-color: rgba(255,255,255,.1) !important; }
+.app-shell .glass-table-row:hover, .app-shell tbody tr:hover { background: rgba(255,255,255,.06); }
+.app-shell hr { border-color: rgba(255,255,255,.14); }
+.app-shell details > summary::marker { color: #b3bdd2; }
+
+/* Barre du haut (téléphone) */
+.app-shell .max-md\:glass, .app-shell header.sticky { background: rgba(12,16,38,.55); }
+.app-shell [class~="text-slate-900"]{color:#f6f8fd}
+.app-shell [class~="text-slate-800"]{color:#f6f8fd}
+.app-shell [class~="text-gray-900"]{color:#f6f8fd}
+.app-shell [class~="text-gray-800"]{color:#f6f8fd}
+.app-shell [class~="text-zinc-900"]{color:#f6f8fd}
+.app-shell [class~="text-slate-700"]{color:#dde4f2}
+.app-shell [class~="text-slate-600"]{color:#dde4f2}
+.app-shell [class~="text-gray-700"]{color:#dde4f2}
+.app-shell [class~="text-gray-600"]{color:#dde4f2}
+.app-shell [class~="text-slate-500"]{color:#b3bdd2}
+.app-shell [class~="text-gray-500"]{color:#b3bdd2}
+.app-shell [class~="text-slate-400"]{color:#97a3bc}
+.app-shell [class~="text-gray-400"]{color:#97a3bc}
+.app-shell [class~="text-slate-300"]{color:#97a3bc}
+.app-shell [class~="bg-white"]{background-color:rgba(255,255,255,.08)!important}
+.app-shell [class~="bg-white/95"]{background-color:rgba(255,255,255,.08)!important}
+.app-shell [class~="bg-white/90"]{background-color:rgba(255,255,255,.08)!important}
+.app-shell [class~="bg-white/80"]{background-color:rgba(255,255,255,.08)!important}
+.app-shell [class~="bg-white/70"]{background-color:rgba(255,255,255,.08)!important}
+.app-shell [class~="bg-white/60"]{background-color:rgba(255,255,255,.08)!important}
+.app-shell [class~="bg-white/50"]{background-color:rgba(255,255,255,.08)!important}
+.app-shell [class~="bg-white/40"]{background-color:rgba(255,255,255,.08)!important}
+.app-shell [class~="bg-white/30"]{background-color:rgba(255,255,255,.08)!important}
+.app-shell [class~="bg-slate-50"]{background-color:rgba(255,255,255,.08)!important}
+.app-shell [class~="bg-slate-50/60"]{background-color:rgba(255,255,255,.08)!important}
+.app-shell [class~="bg-gray-50"]{background-color:rgba(255,255,255,.08)!important}
+.app-shell [class~="bg-slate-100"]{background-color:rgba(255,255,255,.11)!important}
+.app-shell [class~="bg-slate-100/80"]{background-color:rgba(255,255,255,.11)!important}
+.app-shell [class~="bg-gray-100"]{background-color:rgba(255,255,255,.11)!important}
+.app-shell [class~="bg-slate-200"]{background-color:rgba(255,255,255,.18)!important}
+.app-shell [class~="bg-gray-200"]{background-color:rgba(255,255,255,.18)!important}
+.app-shell [class~="bg-slate-300"]{background-color:rgba(255,255,255,.28)!important}
+.app-shell [class~="hover:bg-slate-50"]:hover{background-color:rgba(255,255,255,.16)!important}
+.app-shell [class~="hover:bg-slate-100"]:hover{background-color:rgba(255,255,255,.16)!important}
+.app-shell [class~="hover:bg-white"]:hover{background-color:rgba(255,255,255,.16)!important}
+.app-shell [class~="border-slate-100"]{border-color:rgba(255,255,255,.16)!important}
+.app-shell [class~="border-slate-200"]{border-color:rgba(255,255,255,.16)!important}
+.app-shell [class~="border-slate-300"]{border-color:rgba(255,255,255,.16)!important}
+.app-shell [class~="border-gray-200"]{border-color:rgba(255,255,255,.16)!important}
+.app-shell [class~="border-gray-300"]{border-color:rgba(255,255,255,.16)!important}
+.app-shell [class~="border-white/30"]{border-color:rgba(255,255,255,.16)!important}
+.app-shell [class~="border-white/40"]{border-color:rgba(255,255,255,.16)!important}
+.app-shell [class~="border-white/50"]{border-color:rgba(255,255,255,.16)!important}
+.app-shell [class~="border-white/60"]{border-color:rgba(255,255,255,.16)!important}
+.app-shell [class~="border-white/70"]{border-color:rgba(255,255,255,.16)!important}
+.app-shell [class~="border-slate-200/70"]{border-color:rgba(255,255,255,.16)!important}
+.app-shell [class~="border-gray-700"]{border-color:rgba(255,255,255,.16)!important}
+.app-shell [class~="divide-slate-100"]>:not([hidden])~:not([hidden]){border-color:rgba(255,255,255,.14)!important}
+.app-shell [class~="divide-slate-200"]>:not([hidden])~:not([hidden]){border-color:rgba(255,255,255,.14)!important}
+.app-shell [class~="ring-slate-200"]{--tw-ring-color:rgba(255,255,255,.25)!important}
+.app-shell [class~="ring-slate-300"]{--tw-ring-color:rgba(255,255,255,.25)!important}
+.app-shell [class~="ring-white"]{--tw-ring-color:rgba(255,255,255,.25)!important}
+.app-shell [class~="bg-blue-50"]{background-color:rgba(96,140,255,.18)!important}
+.app-shell [class~="bg-blue-100"]{background-color:rgba(96,140,255,.18)!important}
+.app-shell [class~="text-blue-600"]{color:#9db8ff!important}
+.app-shell [class~="text-blue-700"]{color:#9db8ff!important}
+.app-shell [class~="text-blue-800"]{color:#9db8ff!important}
+.app-shell [class~="text-blue-900"]{color:#9db8ff!important}
+.app-shell [class~="border-blue-200"]{border-color:rgba(96,140,255,.45)!important}
+.app-shell [class~="border-blue-300"]{border-color:rgba(96,140,255,.45)!important}
+.app-shell [class~="text-blue-500"]{color:#9db8ff}
+.app-shell [class~="text-blue-400"]{color:#9db8ff}
+.app-shell [class~="bg-sky-50"]{background-color:rgba(56,189,248,.18)!important}
+.app-shell [class~="bg-sky-100"]{background-color:rgba(56,189,248,.18)!important}
+.app-shell [class~="text-sky-600"]{color:#7dd3fc!important}
+.app-shell [class~="text-sky-700"]{color:#7dd3fc!important}
+.app-shell [class~="text-sky-800"]{color:#7dd3fc!important}
+.app-shell [class~="text-sky-900"]{color:#7dd3fc!important}
+.app-shell [class~="border-sky-200"]{border-color:rgba(56,189,248,.45)!important}
+.app-shell [class~="border-sky-300"]{border-color:rgba(56,189,248,.45)!important}
+.app-shell [class~="text-sky-500"]{color:#7dd3fc}
+.app-shell [class~="text-sky-400"]{color:#7dd3fc}
+.app-shell [class~="bg-indigo-50"]{background-color:rgba(129,140,248,.18)!important}
+.app-shell [class~="bg-indigo-100"]{background-color:rgba(129,140,248,.18)!important}
+.app-shell [class~="text-indigo-600"]{color:#b4b9ff!important}
+.app-shell [class~="text-indigo-700"]{color:#b4b9ff!important}
+.app-shell [class~="text-indigo-800"]{color:#b4b9ff!important}
+.app-shell [class~="text-indigo-900"]{color:#b4b9ff!important}
+.app-shell [class~="border-indigo-200"]{border-color:rgba(129,140,248,.45)!important}
+.app-shell [class~="border-indigo-300"]{border-color:rgba(129,140,248,.45)!important}
+.app-shell [class~="text-indigo-500"]{color:#b4b9ff}
+.app-shell [class~="text-indigo-400"]{color:#b4b9ff}
+.app-shell [class~="bg-violet-50"]{background-color:rgba(167,139,250,.18)!important}
+.app-shell [class~="bg-violet-100"]{background-color:rgba(167,139,250,.18)!important}
+.app-shell [class~="text-violet-600"]{color:#c9b8ff!important}
+.app-shell [class~="text-violet-700"]{color:#c9b8ff!important}
+.app-shell [class~="text-violet-800"]{color:#c9b8ff!important}
+.app-shell [class~="text-violet-900"]{color:#c9b8ff!important}
+.app-shell [class~="border-violet-200"]{border-color:rgba(167,139,250,.45)!important}
+.app-shell [class~="border-violet-300"]{border-color:rgba(167,139,250,.45)!important}
+.app-shell [class~="text-violet-500"]{color:#c9b8ff}
+.app-shell [class~="text-violet-400"]{color:#c9b8ff}
+.app-shell [class~="bg-purple-50"]{background-color:rgba(192,132,252,.18)!important}
+.app-shell [class~="bg-purple-100"]{background-color:rgba(192,132,252,.18)!important}
+.app-shell [class~="text-purple-600"]{color:#dcb8ff!important}
+.app-shell [class~="text-purple-700"]{color:#dcb8ff!important}
+.app-shell [class~="text-purple-800"]{color:#dcb8ff!important}
+.app-shell [class~="text-purple-900"]{color:#dcb8ff!important}
+.app-shell [class~="border-purple-200"]{border-color:rgba(192,132,252,.45)!important}
+.app-shell [class~="border-purple-300"]{border-color:rgba(192,132,252,.45)!important}
+.app-shell [class~="text-purple-500"]{color:#dcb8ff}
+.app-shell [class~="text-purple-400"]{color:#dcb8ff}
+.app-shell [class~="bg-emerald-50"]{background-color:rgba(16,185,129,.18)!important}
+.app-shell [class~="bg-emerald-100"]{background-color:rgba(16,185,129,.18)!important}
+.app-shell [class~="text-emerald-600"]{color:#6ee7b7!important}
+.app-shell [class~="text-emerald-700"]{color:#6ee7b7!important}
+.app-shell [class~="text-emerald-800"]{color:#6ee7b7!important}
+.app-shell [class~="text-emerald-900"]{color:#6ee7b7!important}
+.app-shell [class~="border-emerald-200"]{border-color:rgba(16,185,129,.45)!important}
+.app-shell [class~="border-emerald-300"]{border-color:rgba(16,185,129,.45)!important}
+.app-shell [class~="text-emerald-500"]{color:#6ee7b7}
+.app-shell [class~="text-emerald-400"]{color:#6ee7b7}
+.app-shell [class~="bg-green-50"]{background-color:rgba(34,197,94,.18)!important}
+.app-shell [class~="bg-green-100"]{background-color:rgba(34,197,94,.18)!important}
+.app-shell [class~="text-green-600"]{color:#86efac!important}
+.app-shell [class~="text-green-700"]{color:#86efac!important}
+.app-shell [class~="text-green-800"]{color:#86efac!important}
+.app-shell [class~="text-green-900"]{color:#86efac!important}
+.app-shell [class~="border-green-200"]{border-color:rgba(34,197,94,.45)!important}
+.app-shell [class~="border-green-300"]{border-color:rgba(34,197,94,.45)!important}
+.app-shell [class~="text-green-500"]{color:#86efac}
+.app-shell [class~="text-green-400"]{color:#86efac}
+.app-shell [class~="bg-teal-50"]{background-color:rgba(20,184,166,.18)!important}
+.app-shell [class~="bg-teal-100"]{background-color:rgba(20,184,166,.18)!important}
+.app-shell [class~="text-teal-600"]{color:#5eead4!important}
+.app-shell [class~="text-teal-700"]{color:#5eead4!important}
+.app-shell [class~="text-teal-800"]{color:#5eead4!important}
+.app-shell [class~="text-teal-900"]{color:#5eead4!important}
+.app-shell [class~="border-teal-200"]{border-color:rgba(20,184,166,.45)!important}
+.app-shell [class~="border-teal-300"]{border-color:rgba(20,184,166,.45)!important}
+.app-shell [class~="text-teal-500"]{color:#5eead4}
+.app-shell [class~="text-teal-400"]{color:#5eead4}
+.app-shell [class~="bg-amber-50"]{background-color:rgba(245,158,11,.18)!important}
+.app-shell [class~="bg-amber-100"]{background-color:rgba(245,158,11,.18)!important}
+.app-shell [class~="text-amber-600"]{color:#fcd34d!important}
+.app-shell [class~="text-amber-700"]{color:#fcd34d!important}
+.app-shell [class~="text-amber-800"]{color:#fcd34d!important}
+.app-shell [class~="text-amber-900"]{color:#fcd34d!important}
+.app-shell [class~="border-amber-200"]{border-color:rgba(245,158,11,.45)!important}
+.app-shell [class~="border-amber-300"]{border-color:rgba(245,158,11,.45)!important}
+.app-shell [class~="text-amber-500"]{color:#fcd34d}
+.app-shell [class~="text-amber-400"]{color:#fcd34d}
+.app-shell [class~="bg-yellow-50"]{background-color:rgba(234,179,8,.18)!important}
+.app-shell [class~="bg-yellow-100"]{background-color:rgba(234,179,8,.18)!important}
+.app-shell [class~="text-yellow-600"]{color:#fde047!important}
+.app-shell [class~="text-yellow-700"]{color:#fde047!important}
+.app-shell [class~="text-yellow-800"]{color:#fde047!important}
+.app-shell [class~="text-yellow-900"]{color:#fde047!important}
+.app-shell [class~="border-yellow-200"]{border-color:rgba(234,179,8,.45)!important}
+.app-shell [class~="border-yellow-300"]{border-color:rgba(234,179,8,.45)!important}
+.app-shell [class~="text-yellow-500"]{color:#fde047}
+.app-shell [class~="text-yellow-400"]{color:#fde047}
+.app-shell [class~="bg-orange-50"]{background-color:rgba(249,115,22,.18)!important}
+.app-shell [class~="bg-orange-100"]{background-color:rgba(249,115,22,.18)!important}
+.app-shell [class~="text-orange-600"]{color:#fdba74!important}
+.app-shell [class~="text-orange-700"]{color:#fdba74!important}
+.app-shell [class~="text-orange-800"]{color:#fdba74!important}
+.app-shell [class~="text-orange-900"]{color:#fdba74!important}
+.app-shell [class~="border-orange-200"]{border-color:rgba(249,115,22,.45)!important}
+.app-shell [class~="border-orange-300"]{border-color:rgba(249,115,22,.45)!important}
+.app-shell [class~="text-orange-500"]{color:#fdba74}
+.app-shell [class~="text-orange-400"]{color:#fdba74}
+.app-shell [class~="bg-red-50"]{background-color:rgba(239,68,68,.18)!important}
+.app-shell [class~="bg-red-100"]{background-color:rgba(239,68,68,.18)!important}
+.app-shell [class~="text-red-600"]{color:#ffa3a3!important}
+.app-shell [class~="text-red-700"]{color:#ffa3a3!important}
+.app-shell [class~="text-red-800"]{color:#ffa3a3!important}
+.app-shell [class~="text-red-900"]{color:#ffa3a3!important}
+.app-shell [class~="border-red-200"]{border-color:rgba(239,68,68,.45)!important}
+.app-shell [class~="border-red-300"]{border-color:rgba(239,68,68,.45)!important}
+.app-shell [class~="text-red-500"]{color:#ffa3a3}
+.app-shell [class~="text-red-400"]{color:#ffa3a3}
+.app-shell [class~="bg-rose-50"]{background-color:rgba(244,63,94,.18)!important}
+.app-shell [class~="bg-rose-100"]{background-color:rgba(244,63,94,.18)!important}
+.app-shell [class~="text-rose-600"]{color:#fda4af!important}
+.app-shell [class~="text-rose-700"]{color:#fda4af!important}
+.app-shell [class~="text-rose-800"]{color:#fda4af!important}
+.app-shell [class~="text-rose-900"]{color:#fda4af!important}
+.app-shell [class~="border-rose-200"]{border-color:rgba(244,63,94,.45)!important}
+.app-shell [class~="border-rose-300"]{border-color:rgba(244,63,94,.45)!important}
+.app-shell [class~="text-rose-500"]{color:#fda4af}
+.app-shell [class~="text-rose-400"]{color:#fda4af}
+.app-shell [class~="bg-pink-50"]{background-color:rgba(236,72,153,.18)!important}
+.app-shell [class~="bg-pink-100"]{background-color:rgba(236,72,153,.18)!important}
+.app-shell [class~="text-pink-600"]{color:#f9a8d4!important}
+.app-shell [class~="text-pink-700"]{color:#f9a8d4!important}
+.app-shell [class~="text-pink-800"]{color:#f9a8d4!important}
+.app-shell [class~="text-pink-900"]{color:#f9a8d4!important}
+.app-shell [class~="border-pink-200"]{border-color:rgba(236,72,153,.45)!important}
+.app-shell [class~="border-pink-300"]{border-color:rgba(236,72,153,.45)!important}
+.app-shell [class~="text-pink-500"]{color:#f9a8d4}
+.app-shell [class~="text-pink-400"]{color:#f9a8d4}.messagerie-boite { border-radius: 20px; }
+@media (min-width: 768px) { .app-shell .messagerie-boite { border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05); } }
+
+/* Pipeline : colonnes et cartes bien sombres (verre) */
+.app-shell .mandate-column { background: rgba(255,255,255,.06) !important; background-image: none !important; border: 1px solid rgba(255,255,255,.13) !important; box-shadow: none !important; backdrop-filter: none !important; }
+.app-shell .mandate-column > header { background: transparent !important; }
+.app-shell .pipe-card, .app-shell .mandate-card { background: rgba(255,255,255,.10) !important; background-image: none !important; border: 1px solid rgba(255,255,255,.16) !important; }
+.app-shell .pipe-card :is(.text-slate-900,.text-slate-800,.text-slate-700,.text-slate-600,.text-slate-500) { color: #e8eeff !important; }
+.app-shell .pipe-card :is(.text-slate-400,.text-slate-300) { color: #a9b6d9 !important; }
+.app-shell .pipe-card select { background: rgba(255,255,255,.1) !important; color: #fff !important; }
+.app-shell .pipe-card::before, .app-shell .mandate-card::before { display: none; }
+/* Barre d'enregistrement collante : fond sombre lisible */
+.app-shell .sticky.bottom-0, .app-shell [class*="sticky"][class*="bottom"] { background: rgba(14,18,42,.92) !important; backdrop-filter: blur(16px); border-radius: 18px; }
+
+/* Mobile : barre du haut et puces en verre sombre */
+.app-shell header.mobile-topbar, .app-shell .mobile-topbar { background: rgba(14,18,42,.82) !important; color: #fff !important; backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.14) !important; }
+.app-shell [class*="bg-[#eff4fa]"] { background: rgba(14,18,42,.85) !important; }
+.app-shell button.bg-white.rounded-full { background: rgba(255,255,255,.1) !important; color: #e8eeff !important; border-color: rgba(255,255,255,.2) !important; }
+.app-shell button.bg-slate-900.rounded-full { background: #3b5bdb !important; border-color: #3b5bdb !important; }
+.app-shell .glass-topbar { background: rgba(14,18,42,.82) !important; border: 1px solid rgba(255,255,255,.14) !important; backdrop-filter: blur(18px); }
+.app-shell .glass-topbar :is(.text-slate-800,.text-slate-900) { color: #fff !important; }
+.app-shell .glass-topbar .text-slate-500 { color: #a9b6d9 !important; }
+@media (max-width: 767px) {
+  .scene::after { content: ""; position: absolute; inset: 0; background: rgba(10,14,36,.55); pointer-events: none; }
+  .app-shell button.bg-slate-900.rounded-full span { background: rgba(255,255,255,.25) !important; color: #fff !important; }
+}
