@@ -1003,7 +1003,7 @@ details > summary::marker { color: #94a3b8; }
 .ambient i { opacity: .7; }
 
 /* ===================== visionOS : panneaux de verre flottants sur un paysage ===================== */
-.scene { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: #4a4a7a; }
+.scene { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: var(--page-bg, #0b1030); }
 .scene-svg, .scene-photo { position: absolute; inset: -7%; width: 114%; height: 114%; object-fit: cover; }
 .scene-svg .couche { transition: none; will-change: transform; }
 .scene-svg .c0 { transform: translate(calc(var(--px, 0) * -6px), calc(var(--py, 0) * -4px)); }
@@ -1436,9 +1436,9 @@ html[data-apparence="graphite"] { --scene-filter: grayscale(1) brightness(.9); -
 html[data-apparence="graphite"] .app-shell.sombre a:not([class*="btn"]):not(.rail-link):not([class*="text-"]), html[data-apparence="graphite"] .app-shell.sombre [class~="text-blue-600"] { color: #d1d5db !important; }
 html[data-apparence="graphite"] .app-shell.sombre .rail-link-active { background: rgba(255,255,255,.18); }
 
-html[data-apparence="clair"] { --scene-filter: brightness(3.4) saturate(.5) contrast(.5); --scene-voile: rgba(240,245,255,.5); --voile-mobile: rgba(246,248,253,.8); --panel-tint: rgba(255,255,255,.66); --rail-tint: rgba(255,255,255,.74);
+html[data-apparence="clair"] { --scene-filter: brightness(3.4) saturate(.5) contrast(.5); --scene-voile: rgba(240,245,255,.5); --voile-mobile: rgba(238,242,251,.94); --panel-tint: rgba(255,255,255,.66); --rail-tint: rgba(255,255,255,.74);
   --pop-bg: rgba(255,255,255,.97); --pop-fg: #0f172a; --pop-soft: #475569; --pop-line: rgba(15,23,42,.14); --pop-card: rgba(15,23,42,.04); --ui-fg: #1e293b; }
-html[data-apparence="sable"] { --scene-filter: sepia(.85) brightness(3.2) saturate(.8) contrast(.5); --scene-voile: rgba(250,236,210,.45); --voile-mobile: rgba(251,243,228,.8); --panel-tint: rgba(255,250,240,.7); --rail-tint: rgba(255,248,236,.78);
+html[data-apparence="sable"] { --scene-filter: sepia(.85) brightness(3.2) saturate(.8) contrast(.5); --scene-voile: rgba(250,236,210,.45); --voile-mobile: rgba(246,236,217,.94); --panel-tint: rgba(255,250,240,.7); --rail-tint: rgba(255,248,236,.78);
   --pop-bg: rgba(255,251,242,.97); --pop-fg: #3b2a14; --pop-soft: #6b5538; --pop-line: rgba(59,42,20,.16); --pop-card: rgba(59,42,20,.05); --ui-fg: #3b2a14; }
 .app-shell.clair .panel::before, .app-shell.clair .rail { background: var(--panel-tint) !important; }
 .app-shell.clair .rail { background: var(--rail-tint) !important; }
@@ -1469,3 +1469,28 @@ html[data-apparence="clair"] .app-shell.clair .glass-btn-primary, html[data-appa
 .app-shell.clair [class~="text-slate-400"], .app-shell.clair [class~="text-gray-400"] { color: #64748b; }
 .app-shell.clair [class~="text-slate-500"], .app-shell.clair [class~="text-gray-500"] { color: #475569; }
 .app-shell.clair [class~="text-red-500"] { color: #dc2626; }
+
+/* ===== Smartphone : plus aucun bord blanc (haut, bas, barre Safari) ===== */
+html { --page-bg: #0b1030; }
+html[data-apparence="minuit"] { --page-bg: #02030a; }
+html[data-apparence="clair"] { --page-bg: #eef2fb; }
+html[data-apparence="sable"] { --page-bg: #f6ecd9; }
+html[data-apparence="ocean"] { --page-bg: #04202e; }
+html[data-apparence="aurore"] { --page-bg: #2a0f5c; }
+html[data-apparence="graphite"] { --page-bg: #111214; }
+html, body, #root { background-color: var(--page-bg) !important; background-image: none !important; }
+.scene { height: 100lvh; min-height: 100%; }
+@supports not (height: 100lvh) { .scene { height: 100%; } }
+.app-shell .panel, .app-shell main { background-color: transparent; }
+
+/* Menu mobile : suit le thème choisi */
+.drawer-boite { background: var(--pop-bg); color: var(--pop-fg); border: 1px solid var(--pop-line); box-shadow: 0 24px 60px -12px rgba(0,0,0,.55); }
+.drawer-boite .glass-nav-link, .drawer-boite .text-slate-900, .drawer-boite .text-slate-600 { color: var(--pop-fg) !important; }
+.drawer-boite .text-slate-500, .drawer-boite .text-slate-400 { color: var(--pop-soft) !important; }
+.drawer-boite .glass-nav-link-active { color: var(--pop-fg) !important; }
+.drawer-boite .glass-nav-link-active > .absolute, .drawer-boite span.absolute.inset-0 { background: rgba(111,150,255,.28) !important; }
+.drawer-boite [class*="bg-slate-100"] { background: var(--pop-card) !important; color: var(--pop-fg) !important; border: 1px solid var(--pop-line); }
+.drawer-boite .border-t { border-color: var(--pop-line) !important; }
+.drawer-pied { background: transparent; }
+.drawer-pied button { background: var(--pop-card) !important; color: var(--pop-fg) !important; border: 1px solid var(--pop-line); }
+.app-shell.sombre [class~="text-emerald-600"], .app-shell.sombre [class~="text-emerald-500"] { color: #6ee7b7 !important; }

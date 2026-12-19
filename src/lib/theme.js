@@ -12,6 +12,7 @@ export const THEMES = [
 ];
 
 const DEFAUT = "nuit";
+const FOND = { nuit: "#0b1030", minuit: "#02030a", clair: "#eef2fb", sable: "#f6ecd9", ocean: "#04202e", aurore: "#2a0f5c", graphite: "#111214" };
 const CLE_DERNIER = "caractif.theme";
 let courant = DEFAUT;
 const ecouteurs = new Set();
@@ -22,7 +23,11 @@ const valide = (id) => THEMES.some((t) => t.id === id);
 
 function appliquer(id) {
   courant = valide(id) ? id : DEFAUT;
-  if (typeof document !== "undefined") document.documentElement.dataset.apparence = courant;
+  if (typeof document !== "undefined") {
+    document.documentElement.dataset.apparence = courant;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", FOND[courant]);
+  }
   ecouteurs.forEach((f) => f());
 }
 
