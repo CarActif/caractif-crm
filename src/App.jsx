@@ -6,6 +6,7 @@ import { PageSkeleton } from "./components/ui/Skeleton";
 
 import Login from "./components/Login";
 import SideRail from "./components/SideRail";
+import Scene from "./components/Scene";
 import MobileTopbar from "./components/MobileTopbar";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { CurrentAgentProvider } from "./context/CurrentAgentContext";
@@ -26,13 +27,13 @@ function AppWrapper() {
 
   return (
     <div className={`flex min-h-[100svh] liquid-glass-canvas ${isLogin ? "" : "app-shell"}`}>
-      {!isLogin && <div className="ambient" aria-hidden><i /><i /><i /></div>}
+      {!isLogin && <Scene />}
       {!isLogin && (
         <aside className="hidden md:block">
           <SideRail />
         </aside>
       )}
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className={`flex-1 flex flex-col min-w-0 ${isLogin ? "" : "panel"}`}>
         {!isLogin && <MobileTopbar />}
         <main className={isLogin ? "flex-1" : "flex-1 overflow-y-auto app-main"}>
           <div
