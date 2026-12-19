@@ -10,6 +10,7 @@ import Scene from "./components/Scene";
 import MobileTopbar from "./components/MobileTopbar";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { CurrentAgentProvider } from "./context/CurrentAgentContext";
+import { useTheme, chargerThemeCompte } from "@/lib/theme";
 import { useCurrentAgent } from "@/context/CurrentAgentContext";
 
 const { Dashboard, AddVehicle, VehicleList, EditVehicle, VehicleDetail, DefinirMotDePasse, Estimation, Contact: ContactPage, ContactCreate: ContactCreatePage, ContactEdit: ContactEditPage, Facturation: FacturationPage, Leads, Messagerie, Agenda, Kpi, BilanJour, KpiBilans, Archive: ArchivePage, Garanties, Prospection, ChefEquipe, MesCommerciaux, MonDossier, GerantDashboard, GerantFinance, GerantCommerciaux, FicheAgent, Parametres, Assistants, GerantObjectifs, GerantMandats, GerantLeads, GerantPostes, GerantCandidatures, AdminDashboard, AdminEquipe, AdminDossiers, DossierSalarie, AdminIK, AdminAbsences, AdminModeles } = P;
@@ -22,11 +23,14 @@ function DashboardParRole() {
 
 function AppWrapper() {
   const location = useLocation();
+  const { agent } = useCurrentAgent();
+  const { theme } = useTheme();
+  useEffect(() => { chargerThemeCompte(agent?.id); }, [agent?.id]);
   const isLogin = location.pathname === "/" || location.pathname === "/definir-mot-de-passe";
   useEffect(() => { prefetchPagesFrequentes(); }, []);
 
   return (
-    <div className={`flex min-h-[100svh] liquid-glass-canvas ${isLogin ? "" : "app-shell"}`}>
+    <div className={`flex min-h-[100svh] liquid-glass-canvas ${isLogin ? "" : `app-shell ${theme.sombre ? "sombre" : "clair"}`}`}>
       {!isLogin && <Scene />}
       {!isLogin && (
         <aside className="hidden md:block">

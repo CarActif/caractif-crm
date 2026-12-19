@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import AppSidebar from "@/components/AppSidebar";
+import ThemePicker from "@/components/ThemePicker";
 import { useCurrentAgent } from "@/context/CurrentAgentContext";
 import { supabase } from "@/supabaseClient";
 import { useNavigate } from "react-router-dom";
@@ -81,6 +82,7 @@ export default function MobileTopbar() {
           <p className="text-sm font-semibold text-slate-900 tracking-tight truncate">{nom || "CarActif CRM"}</p>
           {agent && <p className="text-[11px] text-slate-500 truncate">{role}</p>}
         </div>
+        <div className="ml-auto"><ThemePicker className="h-10 w-10 grid place-items-center rounded-full theme-gear" /></div>
       </div>
 
       <AnimatePresence>

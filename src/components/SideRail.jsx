@@ -8,6 +8,7 @@ import { useCurrentAgent } from "@/context/CurrentAgentContext";
 import useMessagesNonLus from "@/hooks/useMessagesNonLus";
 import { prefetchPath } from "@/lib/pages";
 import { supabase } from "@/supabaseClient";
+import ThemePicker from "@/components/ThemePicker";
 
 const LARGEUR_FERME = 76;
 const LARGEUR_OUVERT = 252;
@@ -116,6 +117,7 @@ export default function SideRail() {
           <span className="h-10 w-10 shrink-0 rounded-full grid place-items-center bg-gradient-to-br from-blue-500 to-indigo-600 text-white text-sm font-semibold">{initiales || "·"}</span>
         )}
         {ouvert && <span className="min-w-0 flex-1 truncate text-sm font-medium text-slate-800">{nom || "Mon compte"}</span>}
+        <ThemePicker />
         <button type="button" onClick={deconnexion} className="rail-toggle" aria-label="Déconnexion" title="Déconnexion">
           <LogOut className="h-4 w-4" />
         </button>
