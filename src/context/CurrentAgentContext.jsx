@@ -27,9 +27,12 @@ export function CurrentAgentProvider({ children }) {
 
   useEffect(() => {
     let cancelled = false;
+    let seq = 0; // seul le chargement le plus récent met l'état à jour
 
     const load = async () => {
+      const mine = ++seq;
       const { data: { session } } = await supabase.auth.getSession();
+      if (mine !== seq) return;
       if (!session?.user) {
         if (!cancelled) setState({ loading: false, session: null, agent: null, error: null });
         return;
@@ -41,7 +44,7 @@ export function CurrentAgentProvider({ children }) {
         .eq("user_id", session.user.id)
         .maybeSingle();
 
-      if (!cancelled) {
+      if (!cancelled && mine === seq) {
         setState({ loading: false, session, agent: agent ?? null, error: error ?? null });
       }
     };
@@ -51,7 +54,14 @@ export function CurrentAgentProvider({ children }) {
     const { data: sub } = supabase.auth.onAuthStateChange((event) => {
       // SIGNED_IN / SIGNED_OUT seulement — TOKEN_REFRESHED ne change ni la
       // session utilisateur ni le rôle, inutile de re-fetcher à chaque fois.
-      if (event === "SIGNED_IN" || event === "SIGNED_OUT") load();
+      if (event === "SIGNED_IN") {
+        // Marque tout de suite « chargement en cours » : sinon la page protégée voit
+        // une session vide pendant un instant et renvoie vers la connexion.
+        setState((s) => (s.session ? s : { ...s, loading: true }));
+        load();
+      } else if (event === "SIGNED_OUT") {
+        load();
+      }
     });
 
     return () => {
