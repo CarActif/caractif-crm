@@ -23,6 +23,7 @@ export const NAV_ITEMS = [
 export const CHEF_NAV_ITEMS = [
   { key: "chef-equipe", label: "Vue d'ensemble", path: "/equipe", icon: LayoutDashboard, exact: true },
   { key: "chef-commerciaux", label: "Mes commerciaux", path: "/equipe/commerciaux", icon: Users },
+  { key: "chef-annuaire", label: "Annuaire de l'équipe", path: "/equipe/annuaire", icon: Contact },
   { key: "chef-bilans", label: "Bilans et KPI", path: "/equipe/bilans", icon: BarChart3 },
   { key: "chef-archive", label: "Archive", path: "/equipe/archive", icon: Archive },
 ];
@@ -40,6 +41,7 @@ export const GERANT_NAV_ITEMS = [
   { key: "gerant-postes", label: "Postes à pourvoir", path: "/gerant/postes", icon: Briefcase },
   { key: "gerant-assistants", label: "Assistants", path: "/gerant/assistants", icon: Bot },
   { key: "gerant-parametres", label: "Paramètres", path: "/gerant/parametres", icon: Settings },
+  { key: "gerant-annuaire", label: "Annuaire de l'équipe", path: "/admin/equipe", icon: Contact },
   { key: "gerant-admin-rh", label: "Espace Admin et RH", path: "/admin", icon: UserCog },
   { key: "gerant-candidatures", label: "Candidatures", path: "/gerant/candidatures", icon: FileUser },
 ];

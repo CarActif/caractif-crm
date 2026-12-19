@@ -69,6 +69,7 @@ function AppWrapper() {
                 <Route path="/garanties" element={<ProtectedRoute><Garanties /></ProtectedRoute>} />
                 <Route path="/prospection" element={<ProtectedRoute><Prospection /></ProtectedRoute>} />
                 <Route path="/equipe" element={<ProtectedRoute role="chef"><ChefEquipe /></ProtectedRoute>} />
+                <Route path="/equipe/annuaire" element={<ProtectedRoute role="chef"><AdminEquipe /></ProtectedRoute>} />
                 <Route path="/equipe/commerciaux" element={<ProtectedRoute role="chef"><MesCommerciaux /></ProtectedRoute>} />
                 <Route path="/definir-mot-de-passe" element={<DefinirMotDePasse />} />
                 <Route path="/equipe/:id" element={<ProtectedRoute role="chef"><FicheAgent /></ProtectedRoute>} />
