@@ -221,11 +221,13 @@ export default function Messagerie() {
     const prev = { h: document.documentElement.style.overflow, b: document.body.style.overflow };
     document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
+    document.documentElement.classList.add("msg-plein");
     if (vv) { vv.addEventListener("resize", maj); vv.addEventListener("scroll", maj); }
     window.addEventListener("scroll", maj);
     return () => {
       if (vv) { vv.removeEventListener("resize", maj); vv.removeEventListener("scroll", maj); }
       window.removeEventListener("scroll", maj);
+      document.documentElement.classList.remove("msg-plein");
       document.documentElement.style.overflow = prev.h;
       document.body.style.overflow = prev.b;
     };
@@ -280,7 +282,7 @@ export default function Messagerie() {
   return (
     <div>
       <div className="messagerie-boite max-w-6xl mx-auto overflow-hidden grid grid-cols-[minmax(0,1fr)] md:grid-cols-[320px_minmax(0,1fr)] h-[calc(100dvh-6.5rem)] md:h-[calc(100svh-7.5rem)]"
-        style={plein ? { position: "fixed", left: 0, right: 0, top: boite.top, height: boite.height, zIndex: 60, maxWidth: "none", borderRadius: 0, border: 0, margin: 0, background: "#0d1230" } : undefined}>
+        style={plein ? { position: "fixed", left: 0, right: 0, top: boite.top, height: boite.height, zIndex: 60, maxWidth: "none", borderRadius: 0, border: 0, margin: 0, background: "var(--page-bg, #0d1230)" } : undefined}>
 
         {/* Liste */}
         <section className={`${selId ? "hidden md:flex" : "flex"} flex-col min-h-0 min-w-0 border-r border-slate-200/70`}>

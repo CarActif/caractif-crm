@@ -1574,22 +1574,26 @@ html, body { overscroll-behavior: none; }
 .app-main { overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
 * { -webkit-tap-highlight-color: transparent; }
 
-/* Bande du haut : zone de l'horloge (sombre) + petit espace au-dessus de la barre, jamais de contenu qui dépasse */
+/* Haut de l'écran : un seul bandeau continu (horloge + barre), le contenu passe dessous en se fondant, rien ne dépasse sur les côtés */
 @media (max-width: 767px) {
+  html { --hdr: var(--page-bg, #0b1030); }
+  /* Le bandeau est accroché à la barre elle-même : il suit toujours sa position et se trouve au-dessus du contenu */
+  .glass-topbar::before {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    left: -1rem; right: -1rem; top: calc(-1 * (env(safe-area-inset-top) + .5rem));
+    height: calc(env(safe-area-inset-top) + 4.25rem);
+    background: linear-gradient(to bottom, var(--hdr) 0, var(--hdr) calc(100% - 1.1rem), transparent 100%);
+  }
+  /* Zone de l'horloge de l'iPhone (application installée) : toujours sombre pour que l'heure reste lisible */
   html::before {
     content: ""; position: fixed; left: 0; right: 0; top: 0; z-index: 300; pointer-events: none;
-    height: env(safe-area-inset-top); background: #0b1030;
+    height: env(safe-area-inset-top); background: var(--hdr);
   }
-  html::after {
-    content: ""; position: fixed; left: 0; right: 0; z-index: 39; pointer-events: none;
-    top: env(safe-area-inset-top); height: .5rem; background: var(--page-bg, #0b1030);
-  }
-  html[data-apparence="minuit"]::before { background: #02030a; }
-  html[data-apparence="ocean"]::before { background: #04202e; }
-  html[data-apparence="aurore"]::before { background: #2a0f5c; }
-  html[data-apparence="graphite"]::before { background: #111214; }
-  /* Mode installé : la barre d'état de l'iPhone est translucide, la bande est donc indispensable ; sur Safari, elle ne mange rien */
+  html[data-apparence="clair"], html[data-apparence="sable"] { --hdr-status: #0b1030; }
+  html[data-apparence="clair"]::before, html[data-apparence="sable"]::before { background: #0b1030; }
   @media not all and (display-mode: standalone) { html::before { display: none; } }
+  /* Messagerie en plein écran : sa propre barre prend le relais */
+  html.msg-plein::before, html.msg-plein .glass-topbar { display: none !important; }
 
   /* Moins de calculs graphiques : on retire les flous coûteux sur toutes les petites surfaces */
   .glass-surface, .glass-input, .input, .glass-btn-secondary, .glass-sidebar, .glass-table th,
@@ -1615,4 +1619,12 @@ html, body { overscroll-behavior: none; }
     .fixed.inset-0:not(.scene):not(.md\:hidden), .fixed.inset-0:not(.scene):not(.md\:hidden) > * { animation-duration: .18s !important; }
   }
   .scene { transition: none; }
+}
+
+/* Encadrés bleu clair (ex. « Suggéré par le CRM ») lisibles en thèmes sombres */
+.app-shell.sombre [class*="bg-blue-50"] { background-color: rgba(96,140,255,.16) !important; border-color: rgba(120,160,255,.35) !important; }
+.app-shell.sombre [class*="bg-blue-50"] :is(.text-blue-700, .text-blue-600, .text-blue-800) { color: #a9c1ff !important; }
+.app-shell.sombre [class*="bg-blue-50"] :is(.text-slate-800, .text-slate-700, .text-slate-900, a, span) { color: #eef2ff !important; }
+@media (max-width: 767px) {
+  .app-shell.sombre .glass-topbar { background: color-mix(in srgb, var(--hdr) 82%, white 18%) !important; border-color: rgba(255,255,255,.2) !important; }
 }
