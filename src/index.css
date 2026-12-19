@@ -1342,21 +1342,22 @@ details > summary::marker { color: #94a3b8; }
 
 /* Affichage progressif : la page entre, puis ses blocs apparaissent l'un après l'autre */
 @media (prefers-reduced-motion: no-preference) {
-  .page-enter { animation: page-in .38s cubic-bezier(.2,.7,.2,1) both !important; }
-  @keyframes page-in { from { opacity: 0; transform: translateY(12px) scale(.992); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+  .page-enter { animation: page-in .6s cubic-bezier(.2,.7,.2,1) both !important; }
+  @keyframes page-in { from { opacity: 0; transform: translateY(28px) scale(.97); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
   .page-enter .glass-page-inner > *, .page-enter .glass-page > * > *, .page-enter section, .page-enter .glass-card, .page-enter .glass-kpi {
-    animation: rise .5s cubic-bezier(.2,.7,.2,1) both;
+    animation: rise-fort .75s cubic-bezier(.2,.7,.2,1) both;
   }
-  .page-enter .glass-page-inner > *:nth-child(1), .page-enter section:nth-of-type(1) { animation-delay: .04s; }
-  .page-enter .glass-page-inner > *:nth-child(2), .page-enter section:nth-of-type(2) { animation-delay: .10s; }
-  .page-enter .glass-page-inner > *:nth-child(3), .page-enter section:nth-of-type(3) { animation-delay: .16s; }
-  .page-enter .glass-page-inner > *:nth-child(4), .page-enter section:nth-of-type(4) { animation-delay: .22s; }
-  .page-enter .glass-page-inner > *:nth-child(5), .page-enter section:nth-of-type(5) { animation-delay: .28s; }
-  .page-enter .glass-page-inner > *:nth-child(n+6), .page-enter section:nth-of-type(n+6) { animation-delay: .34s; }
-  .page-enter .grid > .glass-card:nth-child(2), .page-enter .grid > .glass-kpi:nth-child(2) { animation-delay: .12s; }
-  .page-enter .grid > .glass-card:nth-child(3), .page-enter .grid > .glass-kpi:nth-child(3) { animation-delay: .18s; }
-  .page-enter .grid > .glass-card:nth-child(4), .page-enter .grid > .glass-kpi:nth-child(4) { animation-delay: .24s; }
-  .page-enter .grid > .glass-card:nth-child(n+5) { animation-delay: .30s; }
+  @keyframes rise-fort { from { opacity: 0; transform: translateY(34px) scale(.95); } to { opacity: 1; transform: none; } }
+  .page-enter .glass-page-inner > *:nth-child(1), .page-enter section:nth-of-type(1) { animation-delay: .15s; }
+  .page-enter .glass-page-inner > *:nth-child(2), .page-enter section:nth-of-type(2) { animation-delay: .30s; }
+  .page-enter .glass-page-inner > *:nth-child(3), .page-enter section:nth-of-type(3) { animation-delay: .45s; }
+  .page-enter .glass-page-inner > *:nth-child(4), .page-enter section:nth-of-type(4) { animation-delay: .60s; }
+  .page-enter .glass-page-inner > *:nth-child(5), .page-enter section:nth-of-type(5) { animation-delay: .75s; }
+  .page-enter .glass-page-inner > *:nth-child(n+6), .page-enter section:nth-of-type(n+6) { animation-delay: .90s; }
+  .page-enter .grid > .glass-card:nth-child(2), .page-enter .grid > .glass-kpi:nth-child(2) { animation-delay: .30s; }
+  .page-enter .grid > .glass-card:nth-child(3), .page-enter .grid > .glass-kpi:nth-child(3) { animation-delay: .45s; }
+  .page-enter .grid > .glass-card:nth-child(4), .page-enter .grid > .glass-kpi:nth-child(4) { animation-delay: .60s; }
+  .page-enter .grid > .glass-card:nth-child(n+5) { animation-delay: .75s; }
   /* Fenêtres et menus qui s'ouvrent : fondu + léger zoom */
   .fixed.inset-0:not(.scene):not(.md\:hidden) { animation: fade-in .22s ease-out both; }
   .fixed.inset-0:not(.scene):not(.md\:hidden) > * { animation: pop .3s cubic-bezier(.2,.7,.2,1) both; }
