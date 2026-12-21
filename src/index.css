@@ -1692,3 +1692,14 @@ html[data-apparence="graphite"] .app-shell [class*="bg-gradient"][class*="to-ind
 html[data-apparence="graphite"] main input[type="checkbox"], html[data-apparence="graphite"] main input[type="radio"] { accent-color: #9ca3af !important; }
 html[data-apparence="graphite"] .app-shell.sombre :is(.glass-surface,.glass-sidebar,.rail,.glass-page) { --tw-ring-color: rgba(255,255,255,.2); }
 html[data-apparence="graphite"] .app-shell.sombre :is(.glass-btn-primary,.btn-primary,[class~="bg-blue-600"],[class~="bg-blue-700"],[class~="bg-blue-500"]) { box-shadow: 0 4px 14px rgba(0,0,0,.35) !important; }
+
+/* Catégories repliables du menu */
+.menu-cat { display: flex; width: 100%; align-items: center; justify-content: space-between; cursor: pointer; background: none; border: 0; text-align: left; padding: 6px 10px; border-radius: 10px; margin-bottom: 2px; }
+.menu-cat:hover { background: rgba(148,163,184,.14); }
+.menu-cat-actif { color: #475569; }
+.menu-cat-mobile, .menu-cat-bureau { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #94a3b8; }
+.app-shell.sombre .menu-cat, .app-shell.sombre .menu-cat-mobile, .app-shell.sombre .menu-cat-bureau, .app-shell.sombre .rail-titre { color: #b3bdd2; }
+.app-shell.sombre .menu-cat-actif { color: #fff; }
+.app-shell.sombre .menu-cat:hover { background: rgba(255,255,255,.08); }
+html[data-apparence="graphite"] .app-shell.sombre .menu-cat, html[data-apparence="graphite"] .app-shell.sombre .menu-cat-mobile, html[data-apparence="graphite"] .app-shell.sombre .menu-cat-bureau { color: #a1a1aa; }
+html[data-apparence="graphite"] .app-shell.sombre .menu-cat-actif { color: #fff; }

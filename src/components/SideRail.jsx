@@ -9,6 +9,7 @@ import useMessagesNonLus from "@/hooks/useMessagesNonLus";
 import { prefetchPath } from "@/lib/pages";
 import { supabase } from "@/supabaseClient";
 import ThemePicker from "@/components/ThemePicker";
+import MenuCategories from "@/components/MenuCategories";
 
 const LARGEUR_FERME = 76;
 const LARGEUR_OUVERT = 252;
@@ -46,10 +47,12 @@ function Lien({ item, ouvert, badge }) {
 function Groupe({ titre, items, ouvert, badges }) {
   return (
     <div className="mt-5">
-      {ouvert ? <p className="rail-titre">{titre}</p> : <div className="rail-sep" />}
-      <div className="space-y-0.5">
-        {items.map((it) => <Lien key={it.key} item={it} ouvert={ouvert} badge={badges?.[it.key]} />)}
-      </div>
+      {ouvert && <p className="rail-titre">{titre}</p>}
+      <MenuCategories
+        items={items}
+        replie={!ouvert}
+        rendu={(liste) => liste.map((it) => <Lien key={it.key} item={it} ouvert={ouvert} badge={badges?.[it.key]} />)}
+      />
     </div>
   );
 }
@@ -102,9 +105,11 @@ export default function SideRail() {
       </div>
 
       <div className="flex-1 overflow-y-auto overflow-x-hidden pl-3 pr-0 py-3 no-scrollbar">
-        <div className="space-y-0.5">
-          {principal.map((it) => <Lien key={it.key} item={it} ouvert={ouvert} badge={badges[it.key]} />)}
-        </div>
+        <MenuCategories
+          items={principal}
+          replie={!ouvert}
+          rendu={(liste) => liste.map((it) => <Lien key={it.key} item={it} ouvert={ouvert} badge={badges[it.key]} />)}
+        />
         {isChef && <Groupe titre="Chef de secteur" items={CHEF_NAV_ITEMS} ouvert={ouvert} />}
         {isAdminRh && <Groupe titre="Administratif et RH" items={ADMIN_RH_NAV_ITEMS} ouvert={ouvert} />}
         {isGerant && <Groupe titre="Espace gérant" items={GERANT_NAV_ITEMS} ouvert={ouvert} />}

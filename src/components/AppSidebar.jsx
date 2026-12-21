@@ -7,10 +7,11 @@ import LogoutButton from "@/components/LogoutButton";
 import { useCurrentAgent } from "@/context/CurrentAgentContext";
 import useMessagesNonLus from "@/hooks/useMessagesNonLus";
 import { prefetchPath } from "@/lib/pages";
+import MenuCategories from "@/components/MenuCategories";
 
 const tabSpring = { type: "spring", stiffness: 300, damping: 30 };
 
-function NavList({ items, badges = {}, compact = false }) {
+function ListeLiens({ items, badges = {}, compact = false }) {
   return (
     <ul className={compact ? "space-y-1.5" : "space-y-1"}>
       {items.map((item) => (
@@ -58,6 +59,17 @@ function NavList({ items, badges = {}, compact = false }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+function NavList({ items, badges = {}, compact = false }) {
+  return (
+    <MenuCategories
+      items={items}
+      classeListe={compact ? "space-y-1.5" : "space-y-1"}
+      classeTitre={compact ? "menu-cat-mobile" : "menu-cat-bureau"}
+      rendu={(liste) => <ListeLiens items={liste} badges={badges} compact={compact} />}
+    />
   );
 }
 
