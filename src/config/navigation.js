@@ -31,13 +31,13 @@ export const CHEF_NAV_ITEMS = [
 /** Visible uniquement pour les agents dont le rôle est "gerant". */
 export const GERANT_NAV_ITEMS = [
   { key: "gerant-dashboard", label: "Vue d'ensemble", path: "/gerant", icon: ShieldCheck, exact: true },
+  { key: "gerant-pilotage", label: "Pilotage financier", path: "/gerant/pilotage", icon: Gauge },
   { key: "gerant-objectifs", label: "Objectifs", path: "/gerant/objectifs", icon: Target, groupe: "Pilotage" },
   { key: "gerant-bilans", label: "Bilans et KPI", path: "/gerant/bilans", icon: BarChart3, groupe: "Pilotage" },
   { key: "gerant-mandats",  label: "Tous les mandats", path: "/gerant/mandats", icon: Car, groupe: "Mandats" },
   { key: "gerant-leads", label: "Demandes du site", path: "/gerant/leads", icon: Inbox, groupe: "Mandats" },
   { key: "gerant-archive", label: "Archive", path: "/gerant/archive", icon: Archive, groupe: "Mandats" },
   { key: "gerant-finance",   label: "Suivi financier", path: "/gerant/finance", icon: Receipt, groupe: "Finance" },
-  { key: "gerant-pilotage", label: "Pilotage financier", path: "/gerant/pilotage", icon: Gauge, groupe: "Finance" },
   { key: "gerant-commerciaux", label: "Commerciaux", path: "/gerant/commerciaux", icon: Users, groupe: "Équipe" },
   { key: "gerant-annuaire", label: "Annuaire de l'équipe", path: "/admin/equipe", icon: Contact, groupe: "Équipe" },
   { key: "gerant-postes", label: "Postes à pourvoir", path: "/gerant/postes", icon: Briefcase, groupe: "Équipe" },
