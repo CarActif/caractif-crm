@@ -1,0 +1,5365 @@
+{
+"Revenus":{
+"h":1,
+"r":7,
+"c":3,
+"tot":[
+7
+],
+"cells":{
+"A1":{
+"v":"REVENUS"
+},
+"B1":{
+"v":"MENS"
+},
+"C1":{
+"v":"ANNEE"
+},
+"A2":{
+"v":"Commissions mandats TTC"
+},
+"B2":{
+"f":"=(Paramètres ventes CDI::B3×Exemple vente::B3)+(Paramètres INDÉ::B3×Exemple vente::B3)",
+"k":"e"
+},
+"C2":{
+"f":"=B2×12",
+"k":"e"
+},
+"A3":{
+"v":"Garanties vendues TTC"
+},
+"B3":{
+"f":"=Paramètres ventes CDI::B3×Garanties mois type::E9×(1+Paramètres ventes CDI::B1)",
+"k":"e"
+},
+"C3":{
+"f":"=B3×12",
+"k":"e"
+},
+"A4":{
+"v":"Financement TTC"
+},
+"B4":{
+"f":"=Paramètres ventes CDI::B3×Financement::B2×Financement::B3",
+"k":"e"
+},
+"C4":{
+"f":"=B4×12",
+"k":"e"
+},
+"A5":{
+"v":"Lavage TTC"
+},
+"B5":{
+"f":"=Paramètres ventes CDI::B3×Lavage::B2×Lavage::B3",
+"k":"e"
+},
+"C5":{
+"f":"=B5×12",
+"k":"e"
+},
+"A6":{
+"v":"TVA"
+},
+"B6":{
+"f":"=SOMME(B2:B5)-SOMME(B2:B5)÷(1+Paramètres ventes CDI::B1)",
+"k":"e"
+},
+"C6":{
+"f":"=B6×12",
+"k":"e"
+},
+"A7":{
+"v":"C.A HT"
+},
+"B7":{
+"f":"=SOMME(B2:B5)-B6",
+"k":"e"
+},
+"C7":{
+"f":"=B7×12",
+"k":"e"
+}
+}
+},
+"Charges société":{
+"h":1,
+"r":35,
+"c":4,
+"tot":[
+29,
+30,
+32,
+35
+],
+"cells":{
+"A1":{
+"v":"CHARGES SOCIÉTÉ"
+},
+"B1":{
+"v":"MENS HT"
+},
+"C1":{
+"v":"ANNEE HT"
+},
+"D1":{
+"v":"TAUX"
+},
+"A2":{
+"v":"Salaires indépendants"
+},
+"B2":{
+"f":"=INDEPENDANTS::A2×Barème INDÉPENDANTS::D8",
+"k":"e"
+},
+"C2":{
+"f":"=B2×12",
+"k":"e"
+},
+"D2":{
+"k":"n",
+"n":1
+},
+"A3":{
+"v":"Salaires fixes des commerciaux, chargés"
+},
+"B3":{
+"f":"=Suivi ventes CDI::A2×Commerciaux::C2×Commerciaux::D2",
+"k":"e"
+},
+"C3":{
+"f":"=B3×12",
+"k":"e"
+},
+"D3":{
+"k":"n",
+"n":1
+},
+"A4":{
+"v":"Commissions des commerciaux, chargées"
+},
+"B4":{
+"f":"=Suivi ventes CDI::A2×Barème commerciaux CDI::D8×Commerciaux::D2+Paramètres ventes CDI::B3×(Garanties mois type::H9+Financement::B2×Financement::B4)×Commerciaux::D2",
+"k":"e"
+},
+"C4":{
+"f":"=B4×12",
+"k":"e"
+},
+"D4":{
+"k":"n",
+"n":1
+},
+"A5":{
+"v":"Véhicules et tickets restaurant des commerciaux"
+},
+"B5":{
+"f":"=Suivi ventes CDI::A2×(Commerciaux::F2+Commerciaux::H2×Commerciaux::D3)",
+"k":"e"
+},
+"C5":{
+"f":"=B5×12",
+"k":"e"
+},
+"D5":{
+"k":"n",
+"n":1
+},
+"A6":{
+"v":"Carburant des commerciaux"
+},
+"B6":{
+"f":"=Suivi ventes CDI::A2×Commerciaux::G2",
+"k":"e"
+},
+"C6":{
+"f":"=B6×12",
+"k":"e"
+},
+"D6":{
+"k":"n",
+"n":1
+},
+"A7":{
+"v":"PRIX LACENTRALE"
+},
+"B7":{
+"f":"=(Suivi ventes CDI::A2+INDEPENDANTS::A2)×Coûts unitaires::B2",
+"k":"e"
+},
+"C7":{
+"f":"=B7×12",
+"k":"e"
+},
+"D7":{
+"k":"n",
+"n":1
+},
+"A8":{
+"v":"PUBLI LEBONCOIN"
+},
+"B8":{
+"f":"=(Paramètres ventes CDI::B3+Paramètres INDÉ::B3)×Coûts unitaires::B3×Coûts unitaires::B4",
+"k":"e"
+},
+"C8":{
+"f":"=B8×12",
+"k":"e"
+},
+"D8":{
+"k":"n",
+"n":1
+},
+"A9":{
+"v":"REMONTÉES LBC"
+},
+"B9":{
+"f":"=(Paramètres ventes CDI::B3+Paramètres INDÉ::B3)×Coûts unitaires::B5",
+"k":"e"
+},
+"C9":{
+"f":"=B9×12",
+"k":"e"
+},
+"D9":{
+"k":"n",
+"n":1
+},
+"A10":{
+"v":"ASSURANCE 3 MOIS (offerte, Opteven)"
+},
+"B10":{
+"f":"=(Paramètres ventes CDI::B3+Paramètres INDÉ::B3)×Garanties mois type::B2×Garanties mois type::D2",
+"k":"e"
+},
+"C10":{
+"f":"=B10×12",
+"k":"e"
+},
+"D10":{
+"k":"n",
+"n":1
+},
+"A11":{
+"v":"ASSURANCE SUPP (extensions et options, Opteven)"
+},
+"B11":{
+"f":"=(Paramètres ventes CDI::B3+Paramètres INDÉ::B3)×(Garanties mois type::D9-Garanties mois type::B2×Garanties mois type::D2)",
+"k":"e"
+},
+"C11":{
+"f":"=B11×12",
+"k":"e"
+},
+"D11":{
+"k":"n",
+"n":1
+},
+"A12":{
+"v":"LAVAGE (produits et laveur)"
+},
+"B12":{
+"f":"=(Paramètres ventes CDI::B3+Paramètres INDÉ::B3)×Lavage::B2×(Lavage::B20+Lavage::B4×Lavage::B5)",
+"k":"e"
+},
+"C12":{
+"f":"=B12×12",
+"k":"e"
+},
+"D12":{
+"k":"n",
+"n":1
+},
+"A13":{
+"v":"MASSE SALARIALE ADMINISTRATIVE"
+},
+"B13":{
+"f":"=Salariés admin ou cadres::H17",
+"k":"e"
+},
+"C13":{
+"f":"=B13×12",
+"k":"e"
+},
+"D13":{
+"k":"n",
+"n":1
+},
+"A14":{
+"v":"COMMISSION CHEFS D'ÉQUIPE"
+},
+"B14":{
+"f":"=Coûts unitaires::B6×Revenus::B7",
+"k":"e"
+},
+"C14":{
+"f":"=B14×12",
+"k":"e"
+},
+"D14":{
+"k":"n",
+"n":1
+},
+"A15":{
+"v":"FRAIS FONCTIONNEMENT"
+},
+"B15":{
+"f":"=Coûts unitaires::B7×Revenus::B7",
+"k":"e"
+},
+"C15":{
+"f":"=B15×12",
+"k":"e"
+},
+"D15":{
+"k":"n",
+"n":1
+},
+"A16":{
+"v":"IK "
+},
+"B16":{
+"k":"e",
+"n":1
+},
+"C16":{
+"f":"=B16×12",
+"k":"e"
+},
+"D16":{
+"k":"n",
+"n":1
+},
+"A17":{
+"v":"RCP"
+},
+"B17":{
+"k":"e",
+"n":1
+},
+"C17":{
+"f":"=B17×12",
+"k":"e"
+},
+"D17":{
+"k":"n",
+"n":1
+},
+"A18":{
+"v":"MUTUEL"
+},
+"B18":{
+"k":"e",
+"n":1
+},
+"C18":{
+"f":"=B18×12",
+"k":"e"
+},
+"D18":{
+"k":"n",
+"n":1
+},
+"A19":{
+"v":"EXPERT COMPT"
+},
+"B19":{
+"k":"e",
+"n":1
+},
+"C19":{
+"f":"=B19×12",
+"k":"e"
+},
+"D19":{
+"k":"n",
+"n":1
+},
+"A20":{
+"v":"CARTE CAD"
+},
+"B20":{
+"k":"e",
+"n":1
+},
+"C20":{
+"f":"=B20×12",
+"k":"e"
+},
+"D20":{
+"k":"n",
+"n":1
+},
+"A21":{
+"v":"TEL"
+},
+"B21":{
+"k":"e",
+"n":1
+},
+"C21":{
+"f":"=B21×12",
+"k":"e"
+},
+"D21":{
+"k":"n",
+"n":1
+},
+"A22":{
+"v":"VOITURE DIRECTION"
+},
+"B22":{
+"k":"e",
+"n":1
+},
+"C22":{
+"f":"=B22×12",
+"k":"e"
+},
+"D22":{
+"k":"n",
+"n":1
+},
+"A23":{
+"v":"CARBURANT DIRECTION"
+},
+"B23":{
+"k":"e",
+"n":1
+},
+"C23":{
+"f":"=B23×12",
+"k":"e"
+},
+"D23":{
+"k":"n",
+"n":1
+},
+"A24":{
+"v":"ASSU"
+},
+"B24":{
+"k":"e",
+"n":1
+},
+"C24":{
+"f":"=B24×12",
+"k":"e"
+},
+"D24":{
+"k":"n",
+"n":1
+},
+"A25":{
+"v":"RESTO"
+},
+"B25":{
+"k":"e",
+"n":1
+},
+"C25":{
+"f":"=B25×12",
+"k":"e"
+},
+"D25":{
+"k":"n",
+"n":1
+},
+"A26":{
+"v":"SOCIÉTÉS DIVERSES (WIWI, ASH, MLV...)"
+},
+"B26":{
+"k":"e",
+"n":1
+},
+"C26":{
+"f":"=B26×12",
+"k":"e"
+},
+"D26":{
+"k":"n",
+"n":1
+},
+"A27":{
+"v":"SALAIRE DIRIGEANT (coût total, voir Rémunération gérant)"
+},
+"B27":{
+"f":"=Rémunération gérant::B5",
+"k":"e"
+},
+"C27":{
+"f":"=B27×12",
+"k":"e"
+},
+"D27":{
+"k":"n",
+"n":1
+},
+"A28":{
+"v":"LOYER SIÈGE"
+},
+"B28":{
+"k":"e",
+"n":1
+},
+"C28":{
+"f":"=B28×12",
+"k":"e"
+},
+"D28":{
+"k":"n",
+"n":1
+},
+"A29":{
+"v":"TOT DES CHARGES"
+},
+"B29":{
+"f":"=SOMME(B2:B28)",
+"k":"e"
+},
+"C29":{
+"f":"=B29×12",
+"k":"e"
+},
+"A30":{
+"v":"RESULTAT AV IS"
+},
+"B30":{
+"f":"=Revenus::B7-B29",
+"k":"e"
+},
+"C30":{
+"f":"=B30×12",
+"k":"e"
+},
+"A31":{
+"v":"IS (15 % jusqu'au seuil, 25 % au-delà)"
+},
+"B31":{
+"f":"=C31÷12",
+"k":"e"
+},
+"C31":{
+"f":"=SI(C30≤0;0;MIN(C30;IS et dividendes::B2)×IS et dividendes::B3+MAX(C30-IS et dividendes::B2;0)×IS et dividendes::B4)",
+"k":"e"
+},
+"A32":{
+"v":"RESULTAT NET APRES IS"
+},
+"B32":{
+"f":"=B30-B31",
+"k":"e"
+},
+"C32":{
+"f":"=C30-C31",
+"k":"e"
+},
+"A33":{
+"v":"SOLDE AV DIV"
+},
+"B33":{
+"f":"=B32",
+"k":"e"
+},
+"C33":{
+"f":"=C32",
+"k":"e"
+},
+"A34":{
+"v":"DIVIDENDES"
+},
+"B34":{
+"f":"=MAX(0;B32)×IS et dividendes::B5",
+"k":"e"
+},
+"C34":{
+"f":"=B34×12",
+"k":"e"
+},
+"A35":{
+"v":"RESULTAT NET FINAL"
+},
+"B35":{
+"f":"=B33-B34",
+"k":"e"
+},
+"C35":{
+"f":"=C33-C34",
+"k":"e"
+}
+}
+},
+"Remboursement":{
+"h":1,
+"r":4,
+"c":4,
+"tot":[
+4
+],
+"cells":{
+"A1":{
+"v":"REMBOURSEMENT"
+},
+"B1":{
+"v":"MENS HT"
+},
+"C1":{
+"v":"TVA"
+},
+"D1":{
+"v":"MENS TTC"
+},
+"A2":{
+"v":"INDEMN KIL"
+},
+"B2":{
+"k":"e",
+"n":1
+},
+"C2":{
+"k":"p",
+"n":1
+},
+"D2":{
+"f":"=B2×(1+C2)",
+"k":"e"
+},
+"A3":{
+"v":"AUTRES FRAIS DIVERS"
+},
+"B3":{
+"k":"e",
+"n":1
+},
+"C3":{
+"k":"p",
+"n":1
+},
+"D3":{
+"f":"=B3×(1+C3)",
+"k":"e"
+},
+"A4":{
+"v":"SOMMES À SE FACTURER"
+},
+"D4":{
+"f":"=SOMME(D2:D3)",
+"k":"e"
+}
+}
+},
+"Revenus perso":{
+"h":1,
+"r":5,
+"c":3,
+"tot":[
+5
+],
+"cells":{
+"A1":{
+"v":"REVENUS PERSO"
+},
+"B1":{
+"v":"MENS"
+},
+"C1":{
+"v":"ANNEE"
+},
+"A2":{
+"v":"Salaire de base (net de cotisations, avant impôt)"
+},
+"B2":{
+"f":"=Rémunération gérant::B2",
+"k":"e"
+},
+"C2":{
+"f":"=B2×12",
+"k":"e"
+},
+"A3":{
+"v":"DIVIDENDES"
+},
+"B3":{
+"f":"=Charges société::B34",
+"k":"e"
+},
+"C3":{
+"f":"=B3×12",
+"k":"e"
+},
+"A4":{
+"v":"Remboursement factures"
+},
+"B4":{
+"f":"=Remboursement::D4",
+"k":"e"
+},
+"C4":{
+"f":"=B4×12",
+"k":"e"
+},
+"A5":{
+"v":"Revenus totaux"
+},
+"B5":{
+"f":"=SOMME(B2:B4)",
+"k":"e"
+},
+"C5":{
+"f":"=B5×12",
+"k":"e"
+}
+}
+},
+"Dépenses":{
+"h":1,
+"r":15,
+"c":4,
+"tot":[
+14,
+15
+],
+"cells":{
+"A1":{
+"v":"SORTIES D'ARGENT"
+},
+"B1":{
+"v":"MENSUELLE"
+},
+"C1":{
+"v":"ANNEE"
+},
+"D1":{
+"v":"%"
+},
+"A2":{
+"v":"IMPOTS REVENU"
+},
+"B2":{
+"f":"=Rémunération gérant::C11",
+"k":"e"
+},
+"C2":{
+"f":"=B2×12",
+"k":"e"
+},
+"A3":{
+"v":"FLAT TAX"
+},
+"B3":{
+"f":"=Charges société::B34×D3",
+"k":"e"
+},
+"C3":{
+"f":"=B3×12",
+"k":"e"
+},
+"D3":{
+"k":"p",
+"n":1
+},
+"A4":{
+"v":"COMPTE COMMUN"
+},
+"B4":{
+"k":"e",
+"n":1
+},
+"C4":{
+"f":"=B4×12",
+"k":"e"
+},
+"A5":{
+"v":"Loyer"
+},
+"B5":{
+"k":"e",
+"n":1
+},
+"C5":{
+"f":"=B5×12",
+"k":"e"
+},
+"A6":{
+"v":"Factures"
+},
+"B6":{
+"k":"e",
+"n":1
+},
+"C6":{
+"f":"=B6×12",
+"k":"e"
+},
+"A7":{
+"v":"essence / péage"
+},
+"B7":{
+"k":"e",
+"n":1
+},
+"C7":{
+"f":"=B7×12",
+"k":"e"
+},
+"A8":{
+"v":"SFR"
+},
+"B8":{
+"k":"e",
+"n":1
+},
+"C8":{
+"f":"=B8×12",
+"k":"e"
+},
+"A9":{
+"v":"Alimentation"
+},
+"B9":{
+"k":"e",
+"n":1
+},
+"C9":{
+"f":"=B9×12",
+"k":"e"
+},
+"A10":{
+"v":"Restau"
+},
+"B10":{
+"k":"e",
+"n":1
+},
+"C10":{
+"f":"=B10×12",
+"k":"e"
+},
+"A11":{
+"v":"Plaisir"
+},
+"B11":{
+"k":"e",
+"n":1
+},
+"C11":{
+"f":"=B11×12",
+"k":"e"
+},
+"A12":{
+"v":"Crédit voiture"
+},
+"B12":{
+"k":"e",
+"n":1
+},
+"C12":{
+"f":"=B12×12",
+"k":"e"
+},
+"A13":{
+"v":"Assurance voiture"
+},
+"B13":{
+"k":"e",
+"n":1
+},
+"C13":{
+"f":"=B13×12",
+"k":"e"
+},
+"A14":{
+"v":"Economie"
+},
+"B14":{
+"f":"=Revenus perso::B5-SOMME(B2:B13)",
+"k":"e"
+},
+"C14":{
+"f":"=B14×12",
+"k":"e"
+},
+"A15":{
+"v":"Dépenses totales"
+},
+"B15":{
+"f":"=SOMME(B2:B13)",
+"k":"e"
+},
+"C15":{
+"f":"=B15×12",
+"k":"e"
+}
+}
+},
+"Net":{
+"h":1,
+"r":4,
+"c":3,
+"tot":[
+4
+],
+"cells":{
+"A1":{
+"v":"EPARGNE"
+},
+"B1":{
+"v":"MENS"
+},
+"C1":{
+"v":"ANNEE"
+},
+"A2":{
+"v":"Epargne PERSO"
+},
+"B2":{
+"f":"=Dépenses::B14",
+"k":"e"
+},
+"C2":{
+"f":"=B2×12",
+"k":"e"
+},
+"A3":{
+"v":"Epargne PRO"
+},
+"B3":{
+"f":"=Charges société::B35",
+"k":"e"
+},
+"C3":{
+"f":"=B3×12",
+"k":"e"
+},
+"A4":{
+"v":"Epargne total"
+},
+"B4":{
+"f":"=SOMME(B2:B3)",
+"k":"e"
+},
+"C4":{
+"f":"=B4×12",
+"k":"e"
+}
+}
+},
+"TRESO TVA":{
+"h":1,
+"r":37,
+"c":4,
+"tot":[
+28,
+32,
+36
+],
+"cells":{
+"A1":{
+"v":"CHARGES SOCIÉTÉ"
+},
+"B1":{
+"v":"MENS TVA"
+},
+"C1":{
+"v":"ANNEE TVA"
+},
+"D1":{
+"v":"TAUX"
+},
+"A2":{
+"f":"=Charges société::A3"
+},
+"B2":{
+"f":"=Charges société::B3×Charges société::D3",
+"k":"e"
+},
+"C2":{
+"f":"=B2×12",
+"k":"e"
+},
+"D2":{
+"f":"=Charges société::D3",
+"k":"n"
+},
+"A3":{
+"f":"=Charges société::A4"
+},
+"B3":{
+"f":"=Charges société::B4×Charges société::D4",
+"k":"e"
+},
+"C3":{
+"f":"=B3×12",
+"k":"e"
+},
+"D3":{
+"f":"=Charges société::D4",
+"k":"n"
+},
+"A4":{
+"f":"=Charges société::A5"
+},
+"B4":{
+"f":"=Charges société::B5×Charges société::D5",
+"k":"e"
+},
+"C4":{
+"f":"=B4×12",
+"k":"e"
+},
+"D4":{
+"f":"=Charges société::D5",
+"k":"n"
+},
+"A5":{
+"f":"=Charges société::A6"
+},
+"B5":{
+"f":"=Charges société::B6×Charges société::D6",
+"k":"e"
+},
+"C5":{
+"f":"=B5×12",
+"k":"e"
+},
+"D5":{
+"f":"=Charges société::D6",
+"k":"n"
+},
+"A6":{
+"f":"=Charges société::A7"
+},
+"B6":{
+"f":"=Charges société::B7×Charges société::D7",
+"k":"e"
+},
+"C6":{
+"f":"=B6×12",
+"k":"e"
+},
+"D6":{
+"f":"=Charges société::D7",
+"k":"n"
+},
+"A7":{
+"f":"=Charges société::A8"
+},
+"B7":{
+"f":"=Charges société::B8×Charges société::D8",
+"k":"e"
+},
+"C7":{
+"f":"=B7×12",
+"k":"e"
+},
+"D7":{
+"f":"=Charges société::D8",
+"k":"n"
+},
+"A8":{
+"f":"=Charges société::A9"
+},
+"B8":{
+"f":"=Charges société::B9×Charges société::D9",
+"k":"e"
+},
+"C8":{
+"f":"=B8×12",
+"k":"e"
+},
+"D8":{
+"f":"=Charges société::D9",
+"k":"n"
+},
+"A9":{
+"f":"=Charges société::A10"
+},
+"B9":{
+"f":"=Charges société::B10×Charges société::D10",
+"k":"e"
+},
+"C9":{
+"f":"=B9×12",
+"k":"e"
+},
+"D9":{
+"f":"=Charges société::D10",
+"k":"n"
+},
+"A10":{
+"f":"=Charges société::A11"
+},
+"B10":{
+"f":"=Charges société::B11×Charges société::D11",
+"k":"e"
+},
+"C10":{
+"f":"=B10×12",
+"k":"e"
+},
+"D10":{
+"f":"=Charges société::D11",
+"k":"n"
+},
+"A11":{
+"f":"=Charges société::A12"
+},
+"B11":{
+"f":"=Charges société::B12×Charges société::D12",
+"k":"e"
+},
+"C11":{
+"f":"=B11×12",
+"k":"e"
+},
+"D11":{
+"f":"=Charges société::D12",
+"k":"n"
+},
+"A12":{
+"f":"=Charges société::A13"
+},
+"B12":{
+"f":"=Charges société::B13×Charges société::D13",
+"k":"e"
+},
+"C12":{
+"f":"=B12×12",
+"k":"e"
+},
+"D12":{
+"f":"=Charges société::D13",
+"k":"n"
+},
+"A13":{
+"f":"=Charges société::A14"
+},
+"B13":{
+"f":"=Charges société::B14×Charges société::D14",
+"k":"e"
+},
+"C13":{
+"f":"=B13×12",
+"k":"e"
+},
+"D13":{
+"f":"=Charges société::D14",
+"k":"n"
+},
+"A14":{
+"f":"=Charges société::A15"
+},
+"B14":{
+"f":"=Charges société::B15×Charges société::D15",
+"k":"e"
+},
+"C14":{
+"f":"=B14×12",
+"k":"e"
+},
+"D14":{
+"f":"=Charges société::D15",
+"k":"n"
+},
+"A15":{
+"f":"=Charges société::A16"
+},
+"B15":{
+"f":"=Charges société::B16×Charges société::D16",
+"k":"e"
+},
+"C15":{
+"f":"=B15×12",
+"k":"e"
+},
+"D15":{
+"f":"=Charges société::D16",
+"k":"n"
+},
+"A16":{
+"f":"=Charges société::A17"
+},
+"B16":{
+"f":"=Charges société::B17×Charges société::D17",
+"k":"e"
+},
+"C16":{
+"f":"=B16×12",
+"k":"e"
+},
+"D16":{
+"f":"=Charges société::D17",
+"k":"n"
+},
+"A17":{
+"f":"=Charges société::A18"
+},
+"B17":{
+"f":"=Charges société::B18×Charges société::D18",
+"k":"e"
+},
+"C17":{
+"f":"=B17×12",
+"k":"e"
+},
+"D17":{
+"f":"=Charges société::D18",
+"k":"n"
+},
+"A18":{
+"f":"=Charges société::A19"
+},
+"B18":{
+"f":"=Charges société::B19×Charges société::D19",
+"k":"e"
+},
+"C18":{
+"f":"=B18×12",
+"k":"e"
+},
+"D18":{
+"f":"=Charges société::D19",
+"k":"n"
+},
+"A19":{
+"f":"=Charges société::A20"
+},
+"B19":{
+"f":"=Charges société::B20×Charges société::D20",
+"k":"e"
+},
+"C19":{
+"f":"=B19×12",
+"k":"e"
+},
+"D19":{
+"f":"=Charges société::D20",
+"k":"n"
+},
+"A20":{
+"f":"=Charges société::A21"
+},
+"B20":{
+"f":"=Charges société::B21×Charges société::D21",
+"k":"e"
+},
+"C20":{
+"f":"=B20×12",
+"k":"e"
+},
+"D20":{
+"f":"=Charges société::D21",
+"k":"n"
+},
+"A21":{
+"f":"=Charges société::A22"
+},
+"B21":{
+"f":"=Charges société::B22×Charges société::D22",
+"k":"e"
+},
+"C21":{
+"f":"=B21×12",
+"k":"e"
+},
+"D21":{
+"f":"=Charges société::D22",
+"k":"n"
+},
+"A22":{
+"f":"=Charges société::A23"
+},
+"B22":{
+"f":"=Charges société::B23×Charges société::D23",
+"k":"e"
+},
+"C22":{
+"f":"=B22×12",
+"k":"e"
+},
+"D22":{
+"f":"=Charges société::D23",
+"k":"n"
+},
+"A23":{
+"f":"=Charges société::A24"
+},
+"B23":{
+"f":"=Charges société::B24×Charges société::D24",
+"k":"e"
+},
+"C23":{
+"f":"=B23×12",
+"k":"e"
+},
+"D23":{
+"f":"=Charges société::D24",
+"k":"n"
+},
+"A24":{
+"f":"=Charges société::A25"
+},
+"B24":{
+"f":"=Charges société::B25×Charges société::D25",
+"k":"e"
+},
+"C24":{
+"f":"=B24×12",
+"k":"e"
+},
+"D24":{
+"f":"=Charges société::D25",
+"k":"n"
+},
+"A25":{
+"f":"=Charges société::A26"
+},
+"B25":{
+"f":"=Charges société::B26×Charges société::D26",
+"k":"e"
+},
+"C25":{
+"f":"=B25×12",
+"k":"e"
+},
+"D25":{
+"f":"=Charges société::D26",
+"k":"n"
+},
+"A26":{
+"f":"=Charges société::A27"
+},
+"B26":{
+"f":"=Charges société::B27×Charges société::D27",
+"k":"e"
+},
+"C26":{
+"f":"=B26×12",
+"k":"e"
+},
+"D26":{
+"f":"=Charges société::D27",
+"k":"n"
+},
+"A27":{
+"f":"=Charges société::A28"
+},
+"B27":{
+"f":"=Charges société::B28×Charges société::D28",
+"k":"e"
+},
+"C27":{
+"f":"=B27×12",
+"k":"e"
+},
+"D27":{
+"f":"=Charges société::D28",
+"k":"n"
+},
+"A28":{
+"v":"TOT DES CHARGES TTC"
+},
+"B28":{
+"f":"=SOMME(B2:B27)",
+"k":"e"
+},
+"C28":{
+"f":"=B28×12",
+"k":"e"
+},
+"A29":{
+"v":"C.A TTC encaissé"
+},
+"B29":{
+"f":"=SOMME(Revenus::B2:B5)",
+"k":"e"
+},
+"C29":{
+"f":"=B29×12",
+"k":"e"
+},
+"A30":{
+"v":"RESULTAT TTC (encaissé - décaissé)"
+},
+"B30":{
+"f":"=B29-B28",
+"k":"e"
+},
+"C30":{
+"f":"=B30×12",
+"k":"e"
+},
+"A31":{
+"v":"TVA À REVERSER (collectée - récupérable)"
+},
+"B31":{
+"f":"=Revenus::B6-(B28-Charges société::B29)",
+"k":"e"
+},
+"C31":{
+"f":"=B31×12",
+"k":"e"
+},
+"A32":{
+"v":"SOLDE APRES TVA"
+},
+"B32":{
+"f":"=B30-B31",
+"k":"e"
+},
+"C32":{
+"f":"=B32×12",
+"k":"e"
+},
+"A33":{
+"v":"IS"
+},
+"B33":{
+"f":"=Charges société::C31÷12",
+"k":"e"
+},
+"C33":{
+"f":"=Charges société::C31",
+"k":"e"
+},
+"A34":{
+"v":"RESULTAT NET APRES IS"
+},
+"B34":{
+"f":"=B32-B33",
+"k":"e"
+},
+"C34":{
+"f":"=C32-C33",
+"k":"e"
+},
+"A35":{
+"v":"DIVIDENDES"
+},
+"B35":{
+"f":"=Charges société::B34",
+"k":"e"
+},
+"C35":{
+"f":"=B35×12",
+"k":"e"
+},
+"A36":{
+"v":"TRESO FINALE"
+},
+"B36":{
+"f":"=B34-B35",
+"k":"e"
+},
+"C36":{
+"f":"=C34-C35",
+"k":"e"
+},
+"A37":{
+"v":"Contrôle : égale le résultat net final"
+},
+"B37":{
+"f":"=SI(ABS(B36-Charges société::B35)<0,01;\"OK\";\"ÉCART\")"
+}
+}
+},
+"IS et dividendes":{
+"h":1,
+"r":5,
+"c":2,
+"tot":[],
+"cells":{
+"A1":{
+"v":"PARAMÈTRE"
+},
+"B1":{
+"v":"VALEUR"
+},
+"A2":{
+"v":"Seuil du taux réduit (par an)"
+},
+"B2":{
+"k":"e",
+"n":1
+},
+"A3":{
+"v":"Taux d'IS réduit"
+},
+"B3":{
+"k":"p",
+"n":1
+},
+"A4":{
+"v":"Taux d'IS normal"
+},
+"B4":{
+"k":"p",
+"n":1
+},
+"A5":{
+"v":"Part du résultat net versée en dividendes"
+},
+"B5":{
+"k":"p",
+"n":1
+}
+}
+},
+"Coûts unitaires":{
+"h":1,
+"r":7,
+"c":2,
+"tot":[],
+"cells":{
+"A1":{
+"v":"PARAMÈTRE"
+},
+"B1":{
+"v":"VALEUR"
+},
+"A2":{
+"v":"Abonnement LaCentrale / commercial / mois HT"
+},
+"B2":{
+"k":"e",
+"n":1
+},
+"A3":{
+"v":"Publicité Leboncoin par vente HT"
+},
+"B3":{
+"k":"e",
+"n":1
+},
+"A4":{
+"v":"Coefficient annonces multiples"
+},
+"B4":{
+"k":"n",
+"n":1
+},
+"A5":{
+"v":"Remontées Leboncoin par vente HT"
+},
+"B5":{
+"k":"e",
+"n":1
+},
+"A6":{
+"v":"Commission des chefs d'équipe (% du CA HT)"
+},
+"B6":{
+"k":"p",
+"n":1
+},
+"A7":{
+"v":"Frais de fonctionnement (% du CA HT)"
+},
+"B7":{
+"k":"p",
+"n":1
+}
+}
+},
+"Rémunération gérant":{
+"h":1,
+"r":13,
+"c":3,
+"tot":[
+5,
+12
+],
+"cells":{
+"A1":{
+"v":"RÉMUNÉRATION DU GÉRANT"
+},
+"B1":{
+"v":"MENS"
+},
+"C1":{
+"v":"ANNEE"
+},
+"A2":{
+"v":"Rémunération nette de cotisations, avant impôt"
+},
+"B2":{
+"k":"e",
+"n":1
+},
+"C2":{
+"f":"=B2×12",
+"k":"e"
+},
+"A3":{
+"v":"Taux de cotisations sociales TNS (sur la rémunération nette)"
+},
+"B3":{
+"k":"p",
+"n":1
+},
+"A4":{
+"v":"Cotisations sociales"
+},
+"B4":{
+"f":"=B2×B3",
+"k":"e"
+},
+"C4":{
+"f":"=B4×12",
+"k":"e"
+},
+"A5":{
+"v":"Coût total pour la société (brut chargé)"
+},
+"B5":{
+"f":"=B2+B2×B3",
+"k":"e"
+},
+"C5":{
+"f":"=B5×12",
+"k":"e"
+},
+"A6":{
+"v":"Abattement forfaitaire de 10 % pour frais"
+},
+"B6":{
+"k":"p",
+"n":1
+},
+"A7":{
+"v":"Revenu imposable"
+},
+"B7":{
+"f":"=B2×12×(1-B6)",
+"k":"e"
+},
+"A8":{
+"v":"Nombre de parts du foyer"
+},
+"B8":{
+"k":"n",
+"n":1
+},
+"A9":{
+"v":"Revenu imposable par part"
+},
+"B9":{
+"f":"=B7÷B8",
+"k":"e"
+},
+"A10":{
+"v":"Impôt sur le revenu par part"
+},
+"B10":{
+"f":"=SOMME(Barème IR::D2:D6)",
+"k":"e"
+},
+"A11":{
+"v":"Impôt sur le revenu du foyer"
+},
+"B11":{
+"f":"=B10×B8",
+"k":"e"
+},
+"C11":{
+"f":"=B11÷12",
+"k":"e"
+},
+"A12":{
+"v":"Net après impôt"
+},
+"B12":{
+"f":"=B2-C11",
+"k":"e"
+},
+"C12":{
+"f":"=B2×12-B11",
+"k":"e"
+},
+"A13":{
+"v":"Taux moyen d'imposition"
+},
+"B13":{
+"f":"=SI(B2=0;0;B11÷(B2×12))",
+"k":"p"
+}
+}
+},
+"Barème IR":{
+"h":1,
+"r":6,
+"c":4,
+"tot":[],
+"cells":{
+"A1":{
+"v":"DÉBUT DE TRANCHE (par part)"
+},
+"B1":{
+"v":"TAUX"
+},
+"C1":{
+"v":"ÉCART DE TAUX"
+},
+"D1":{
+"v":"IMPÔT PAR TRANCHE"
+},
+"A2":{
+"k":"e",
+"n":1
+},
+"B2":{
+"k":"p",
+"n":1
+},
+"C2":{
+"f":"=B2",
+"k":"p"
+},
+"D2":{
+"f":"=MAX(0;Rémunération gérant::B9-A2)×C2",
+"k":"e"
+},
+"A3":{
+"k":"e",
+"n":1
+},
+"B3":{
+"k":"p",
+"n":1
+},
+"C3":{
+"f":"=B3-B2",
+"k":"p"
+},
+"D3":{
+"f":"=MAX(0;Rémunération gérant::B9-A3)×C3",
+"k":"e"
+},
+"A4":{
+"k":"e",
+"n":1
+},
+"B4":{
+"k":"p",
+"n":1
+},
+"C4":{
+"f":"=B4-B3",
+"k":"p"
+},
+"D4":{
+"f":"=MAX(0;Rémunération gérant::B9-A4)×C4",
+"k":"e"
+},
+"A5":{
+"k":"e",
+"n":1
+},
+"B5":{
+"k":"p",
+"n":1
+},
+"C5":{
+"f":"=B5-B4",
+"k":"p"
+},
+"D5":{
+"f":"=MAX(0;Rémunération gérant::B9-A5)×C5",
+"k":"e"
+},
+"A6":{
+"k":"e",
+"n":1
+},
+"B6":{
+"k":"p",
+"n":1
+},
+"C6":{
+"f":"=B6-B5",
+"k":"p"
+},
+"D6":{
+"f":"=MAX(0;Rémunération gérant::B9-A6)×C6",
+"k":"e"
+}
+}
+},
+"Suivi ventes CDI":{
+"h":1,
+"r":3,
+"c":6,
+"tot":[],
+"cells":{
+"A1":{
+"v":"NOMBRE COMMERCIAUX"
+},
+"B1":{
+"v":"% POUR LE SALES HT"
+},
+"C1":{
+"v":"C.A MENS TOTAL HT"
+},
+"D1":{
+"v":"PART COMMERCIAL HT"
+},
+"E1":{
+"v":"PART SOCIÉTÉ HT"
+},
+"F1":{
+"v":"C.A ANNUEL HT"
+},
+"A2":{
+"k":"n",
+"n":1
+},
+"B2":{
+"f":"=SI(C2=0;0;D2÷C2)",
+"k":"p"
+},
+"C2":{
+"f":"=Paramètres ventes CDI::B3×Exemple vente::B5",
+"k":"e"
+},
+"D2":{
+"f":"=A2×Barème commerciaux CDI::D8",
+"k":"e"
+},
+"E2":{
+"f":"=C2-D2",
+"k":"e"
+},
+"F2":{
+"f":"=C2×12",
+"k":"e"
+},
+"A3":{
+"v":"C.A MOYEN HT (par commercial)"
+},
+"B3":{
+"f":"=Barème commerciaux CDI::D9",
+"k":"e"
+}
+}
+},
+"Suivi ventes TTC":{
+"h":1,
+"r":2,
+"c":6,
+"tot":[],
+"cells":{
+"A1":{
+"v":"NOMBRE COMMERCIAUX"
+},
+"B1":{
+"v":"% POUR LE SALES"
+},
+"C1":{
+"v":"C.A MENS TOTAL TTC"
+},
+"D1":{
+"v":"PART COMMERCIAL TTC"
+},
+"E1":{
+"v":"PART SOCIÉTÉ TTC"
+},
+"F1":{
+"v":"C.A ANNUEL TTC"
+},
+"A2":{
+"f":"=Suivi ventes CDI::A2",
+"k":"n"
+},
+"B2":{
+"f":"=Suivi ventes CDI::B2",
+"k":"p"
+},
+"C2":{
+"f":"=Suivi ventes CDI::C2×(1+Paramètres ventes CDI::B1)",
+"k":"e"
+},
+"D2":{
+"f":"=Suivi ventes CDI::A2×Barème commerciaux CDI::D8×(1+Paramètres ventes CDI::B1)",
+"k":"e"
+},
+"E2":{
+"f":"=C2-D2",
+"k":"e"
+},
+"F2":{
+"f":"=C2×12",
+"k":"e"
+}
+}
+},
+"Paramètres ventes CDI":{
+"h":0,
+"r":6,
+"c":2,
+"tot":[],
+"cells":{
+"A1":{
+"v":"TVA"
+},
+"B1":{
+"k":"p",
+"n":1
+},
+"A2":{
+"v":"VENTES PAR COMMERCIAL ET PAR MOIS"
+},
+"B2":{
+"k":"n",
+"n":1
+},
+"A3":{
+"v":"NOMBRE DE VENTES TOTAL / MOIS"
+},
+"B3":{
+"f":"=Suivi ventes CDI::A2×B2",
+"k":"n"
+},
+"A4":{
+"v":"PANIER MOYEN : COMMISSION HT PAR VENTE"
+},
+"B4":{
+"f":"=Exemple vente::B5",
+"k":"e"
+},
+"A5":{
+"v":"C.A HT"
+},
+"B5":{
+"f":"=B4×B2",
+"k":"e"
+},
+"A6":{
+"v":"C.A TTC"
+},
+"B6":{
+"f":"=Exemple vente::B3×B2",
+"k":"e"
+}
+}
+},
+"Commerciaux":{
+"h":1,
+"r":5,
+"c":11,
+"tot":[
+5
+],
+"cells":{
+"A1":{
+"v":"QUI"
+},
+"B1":{
+"v":"FONCTION"
+},
+"C1":{
+"v":"SALAIRE BRUT MENS"
+},
+"D1":{
+"v":"COMM BRUT"
+},
+"E1":{
+"v":"TOT BRUT"
+},
+"F1":{
+"v":"VÉHIC FONC. + ASSU"
+},
+"G1":{
+"v":"CARBU / PEAGES"
+},
+"H1":{
+"v":"TICKET REPAS 60/40"
+},
+"I1":{
+"v":"COUT TOTAL SALAIRE"
+},
+"J1":{
+"v":"COUT TOTAL FULL"
+},
+"K1":{
+"v":"SALAIRE NET"
+},
+"A2":{
+"v":"BASE"
+},
+"B2":{
+"v":"BASE"
+},
+"C2":{
+"k":"e",
+"n":1
+},
+"D2":{
+"k":"n",
+"n":1
+},
+"F2":{
+"f":"=Voiture societe 2P::B3+Voiture societe 2P::B4",
+"k":"e"
+},
+"G2":{
+"f":"=Voiture societe 2P::B5",
+"k":"e"
+},
+"H2":{
+"k":"e",
+"n":1
+},
+"A3":{
+"v":"COEFFICIENTS"
+},
+"B3":{
+"v":"coût employeur | part employeur des tickets"
+},
+"C3":{
+"k":"n",
+"n":1
+},
+"D3":{
+"k":"p",
+"n":1
+},
+"A4":{
+"v":"COMMERCIAL MOYEN"
+},
+"B4":{
+"v":"COMMERCIAL"
+},
+"C4":{
+"f":"=C2",
+"k":"e"
+},
+"D4":{
+"f":"=Barème commerciaux CDI::D11",
+"k":"e"
+},
+"E4":{
+"f":"=C4+D4+Garanties mois type::H4+Garanties mois type::H5+Garanties mois type::H6",
+"k":"e"
+},
+"F4":{
+"f":"=F2",
+"k":"e"
+},
+"G4":{
+"f":"=G2",
+"k":"e"
+},
+"H4":{
+"f":"=H2×D3",
+"k":"e"
+},
+"I4":{
+"f":"=(E4×C3)×D2",
+"k":"e"
+},
+"J4":{
+"f":"=I4+F4+G4+H4",
+"k":"e"
+},
+"K4":{
+"f":"=E4-(E4×0,22)+(Suivi ventes CDI::A2)",
+"k":"e"
+},
+"A5":{
+"v":"TOTAL RÉSEAU (x nombre de commerciaux)"
+},
+"B5":{
+"f":"=Suivi ventes CDI::A2",
+"k":"n"
+},
+"C5":{
+"f":"=C4×Suivi ventes CDI::A2",
+"k":"e"
+},
+"D5":{
+"f":"=D4×Suivi ventes CDI::A2",
+"k":"e"
+},
+"E5":{
+"f":"=E4×Suivi ventes CDI::A2",
+"k":"e"
+},
+"F5":{
+"f":"=F4×Suivi ventes CDI::A2",
+"k":"e"
+},
+"G5":{
+"f":"=G4×Suivi ventes CDI::A2",
+"k":"e"
+},
+"H5":{
+"f":"=H4×Suivi ventes CDI::A2",
+"k":"e"
+},
+"I5":{
+"f":"=I4×Suivi ventes CDI::A2",
+"k":"e"
+},
+"J5":{
+"f":"=J4×Suivi ventes CDI::A2",
+"k":"e"
+}
+}
+},
+"Salariés admin ou cadres":{
+"h":1,
+"r":17,
+"c":8,
+"tot":[
+2,
+5,
+8,
+11,
+14,
+17
+],
+"cells":{
+"A1":{
+"v":"FONCTION"
+},
+"B1":{
+"v":"NB DE POSTE"
+},
+"C1":{
+"v":"SALAIRE BRUT MENS"
+},
+"D1":{
+"v":"/AN"
+},
+"E1":{
+"v":"COEFF. CHARGES"
+},
+"F1":{
+"v":"VÉHIC. FONC."
+},
+"G1":{
+"v":"CARBU"
+},
+"H1":{
+"v":"COUT TOTAL MENSUEL"
+},
+"A2":{
+"v":"RECRUTEMENT & RH"
+},
+"A3":{
+"v":"ADMI"
+},
+"B3":{
+"k":"n",
+"n":1
+},
+"C3":{
+"k":"e",
+"n":1
+},
+"D3":{
+"f":"=C3×12",
+"k":"e"
+},
+"E3":{
+"k":"n",
+"n":1
+},
+"F3":{
+"k":"e",
+"n":1
+},
+"G3":{
+"k":"e",
+"n":1
+},
+"H3":{
+"f":"=B3×(C3×E3+F3+G3)",
+"k":"e"
+},
+"A4":{
+"v":"CHARGE RH"
+},
+"B4":{
+"k":"n",
+"n":1
+},
+"C4":{
+"k":"e",
+"n":1
+},
+"D4":{
+"f":"=C4×12",
+"k":"e"
+},
+"E4":{
+"k":"n",
+"n":1
+},
+"F4":{
+"k":"e",
+"n":1
+},
+"G4":{
+"k":"e",
+"n":1
+},
+"H4":{
+"f":"=B4×(C4×E4+F4+G4)",
+"k":"e"
+},
+"A5":{
+"v":"FORMATION"
+},
+"A6":{
+"v":"RESP FORMATION"
+},
+"B6":{
+"k":"n",
+"n":1
+},
+"C6":{
+"k":"e",
+"n":1
+},
+"D6":{
+"f":"=C6×12",
+"k":"e"
+},
+"E6":{
+"k":"n",
+"n":1
+},
+"F6":{
+"k":"e",
+"n":1
+},
+"G6":{
+"k":"e",
+"n":1
+},
+"H6":{
+"f":"=B6×(C6×E6+F6+G6)",
+"k":"e"
+},
+"A7":{
+"v":"FORMATEURS"
+},
+"B7":{
+"k":"n",
+"n":1
+},
+"C7":{
+"k":"e",
+"n":1
+},
+"D7":{
+"f":"=C7×12",
+"k":"e"
+},
+"E7":{
+"k":"n",
+"n":1
+},
+"F7":{
+"k":"e",
+"n":1
+},
+"G7":{
+"k":"e",
+"n":1
+},
+"H7":{
+"f":"=B7×(C7×E7+F7+G7)",
+"k":"e"
+},
+"A8":{
+"v":"MANAGEMENT COMMERCIAL"
+},
+"A9":{
+"v":"RESP COM FRANCE / 4 SUD NORD EST OUEST"
+},
+"B9":{
+"k":"n",
+"n":1
+},
+"C9":{
+"k":"e",
+"n":1
+},
+"D9":{
+"f":"=C9×12",
+"k":"e"
+},
+"E9":{
+"k":"n",
+"n":1
+},
+"F9":{
+"f":"=Voiture societe Cadre::$B$3",
+"k":"e"
+},
+"G9":{
+"f":"=Voiture societe Cadre::$B$5",
+"k":"e"
+},
+"H9":{
+"f":"=B9×(C9×E9+F9+G9)",
+"k":"e"
+},
+"A10":{
+"v":"RESPONSABLE COM REGIONS"
+},
+"B10":{
+"k":"n",
+"n":1
+},
+"C10":{
+"k":"e",
+"n":1
+},
+"D10":{
+"f":"=C10×12",
+"k":"e"
+},
+"E10":{
+"k":"n",
+"n":1
+},
+"F10":{
+"f":"=Voiture societe Cadre::$B$3",
+"k":"e"
+},
+"G10":{
+"f":"=Voiture societe Cadre::$B$5",
+"k":"e"
+},
+"H10":{
+"f":"=B10×((C10×E10)+F10+G10)",
+"k":"e"
+},
+"A11":{
+"v":"LAVAGE"
+},
+"A12":{
+"v":"LAVEUR VEHICULE (commission dans le tableau Lavage)"
+},
+"B12":{
+"k":"n",
+"n":1
+},
+"C12":{
+"k":"e",
+"n":1
+},
+"D12":{
+"f":"=C12×12",
+"k":"e"
+},
+"E12":{
+"k":"n",
+"n":1
+},
+"F12":{
+"k":"e",
+"n":1
+},
+"G12":{
+"k":"e",
+"n":1
+},
+"H12":{
+"f":"=B12×(C12×E12+F12+G12)",
+"k":"e"
+},
+"A13":{
+"v":"COMMUNITY MANAGER"
+},
+"B13":{
+"k":"n",
+"n":1
+},
+"C13":{
+"k":"e",
+"n":1
+},
+"D13":{
+"f":"=C13×12",
+"k":"e"
+},
+"E13":{
+"k":"n",
+"n":1
+},
+"F13":{
+"k":"e",
+"n":1
+},
+"G13":{
+"k":"e",
+"n":1
+},
+"H13":{
+"f":"=B13×(C13×E13+F13+G13)",
+"k":"e"
+},
+"A14":{
+"v":"SUPPORT"
+},
+"A15":{
+"v":"DIR COMMERCIAL"
+},
+"B15":{
+"k":"n",
+"n":1
+},
+"C15":{
+"k":"e",
+"n":1
+},
+"D15":{
+"f":"=C15×12",
+"k":"e"
+},
+"E15":{
+"k":"n",
+"n":1
+},
+"F15":{
+"k":"e",
+"n":1
+},
+"G15":{
+"k":"e",
+"n":1
+},
+"H15":{
+"f":"=B15×(C15×E15+F15+G15)",
+"k":"e"
+},
+"A16":{
+"v":"MLV"
+},
+"B16":{
+"k":"n",
+"n":1
+},
+"C16":{
+"k":"e",
+"n":1
+},
+"D16":{
+"f":"=C16×12",
+"k":"e"
+},
+"E16":{
+"k":"n",
+"n":1
+},
+"F16":{
+"k":"e",
+"n":1
+},
+"G16":{
+"k":"e",
+"n":1
+},
+"H16":{
+"f":"=B16×(C16×E16+F16+G16)",
+"k":"e"
+},
+"A17":{
+"v":"TOTAL"
+},
+"H17":{
+"f":"=SOMME(H2:H16)",
+"k":"e"
+}
+}
+},
+"Lavage":{
+"h":1,
+"r":22,
+"c":4,
+"tot":[
+20
+],
+"cells":{
+"A1":{
+"v":"PRODUIT"
+},
+"B1":{
+"v":"P.U. / LAVAGE"
+},
+"C1":{
+"v":"QUANTITÉ / MOIS"
+},
+"D1":{
+"v":"TOTAL HT"
+},
+"A2":{
+"v":"PART DES VENTES AVEC LAVAGE + APPOINT"
+},
+"B2":{
+"k":"p",
+"n":1
+},
+"A3":{
+"v":"PRIX DU LAVAGE TTC"
+},
+"B3":{
+"k":"e",
+"n":1
+},
+"A4":{
+"v":"COMMISSION LAVEUR BRUT / LAVAGE"
+},
+"B4":{
+"k":"e",
+"n":1
+},
+"A5":{
+"v":"COEFFICIENT CHARGES LAVEUR"
+},
+"B5":{
+"k":"n",
+"n":1
+},
+"A6":{
+"v":"SHAMPOO"
+},
+"B6":{
+"k":"e",
+"n":1
+},
+"C6":{
+"f":"=Paramètres ventes CDI::B3×B2",
+"k":"n"
+},
+"D6":{
+"f":"=B6×C6",
+"k":"e"
+},
+"A7":{
+"v":"CIRE"
+},
+"B7":{
+"k":"e",
+"n":1
+},
+"C7":{
+"f":"=Paramètres ventes CDI::B3×B2",
+"k":"n"
+},
+"D7":{
+"f":"=B7×C7",
+"k":"e"
+},
+"A8":{
+"v":"EAU"
+},
+"B8":{
+"k":"e",
+"n":1
+},
+"C8":{
+"f":"=Paramètres ventes CDI::B3×B2",
+"k":"n"
+},
+"D8":{
+"f":"=B8×C8",
+"k":"e"
+},
+"A9":{
+"v":"MICROFIBRE"
+},
+"B9":{
+"k":"e",
+"n":1
+},
+"C9":{
+"f":"=Paramètres ventes CDI::B3×B2",
+"k":"n"
+},
+"D9":{
+"f":"=B9×C9",
+"k":"e"
+},
+"A10":{
+"v":"VITRE"
+},
+"B10":{
+"k":"e",
+"n":1
+},
+"C10":{
+"f":"=Paramètres ventes CDI::B3×B2",
+"k":"n"
+},
+"D10":{
+"f":"=B10×C10",
+"k":"e"
+},
+"A11":{
+"v":"TISSU"
+},
+"B11":{
+"k":"e",
+"n":1
+},
+"C11":{
+"f":"=Paramètres ventes CDI::B3×B2",
+"k":"n"
+},
+"D11":{
+"f":"=B11×C11",
+"k":"e"
+},
+"A12":{
+"v":"CUIR"
+},
+"B12":{
+"k":"e",
+"n":1
+},
+"C12":{
+"f":"=Paramètres ventes CDI::B3×B2",
+"k":"n"
+},
+"D12":{
+"f":"=B12×C12",
+"k":"e"
+},
+"A13":{
+"v":"PAQUET BONBON"
+},
+"B13":{
+"k":"e",
+"n":1
+},
+"C13":{
+"f":"=Paramètres ventes CDI::B3×B2",
+"k":"n"
+},
+"D13":{
+"f":"=B13×C13",
+"k":"e"
+},
+"A14":{
+"v":"PAFRUM"
+},
+"B14":{
+"k":"e",
+"n":1
+},
+"C14":{
+"f":"=Paramètres ventes CDI::B3×B2",
+"k":"n"
+},
+"D14":{
+"f":"=B14×C14",
+"k":"e"
+},
+"A15":{
+"v":"SAPIN"
+},
+"B15":{
+"k":"e",
+"n":1
+},
+"C15":{
+"f":"=Paramètres ventes CDI::B3×B2",
+"k":"n"
+},
+"D15":{
+"f":"=B15×C15",
+"k":"e"
+},
+"A16":{
+"v":"PINCEAU / BROSSE"
+},
+"B16":{
+"k":"e",
+"n":1
+},
+"C16":{
+"f":"=Paramètres ventes CDI::B3×B2",
+"k":"n"
+},
+"D16":{
+"f":"=B16×C16",
+"k":"e"
+},
+"A17":{
+"v":"HUILE"
+},
+"B17":{
+"k":"e",
+"n":1
+},
+"C17":{
+"f":"=Paramètres ventes CDI::B3×B2",
+"k":"n"
+},
+"D17":{
+"f":"=B17×C17",
+"k":"e"
+},
+"A18":{
+"v":"LIQUIDE REF"
+},
+"B18":{
+"k":"e",
+"n":1
+},
+"C18":{
+"f":"=Paramètres ventes CDI::B3×B2",
+"k":"n"
+},
+"D18":{
+"f":"=B18×C18",
+"k":"e"
+},
+"A19":{
+"v":"LAVE GLACE"
+},
+"B19":{
+"k":"e",
+"n":1
+},
+"C19":{
+"f":"=Paramètres ventes CDI::B3×B2",
+"k":"n"
+},
+"D19":{
+"f":"=B19×C19",
+"k":"e"
+},
+"A20":{
+"v":"TOTAL"
+},
+"B20":{
+"f":"=SOMME(B6:B19)",
+"k":"e"
+},
+"D20":{
+"f":"=SOMME(D6:D19)",
+"k":"e"
+},
+"A21":{
+"v":"TVA"
+},
+"D21":{
+"f":"=D20×Paramètres ventes CDI::B1",
+"k":"e"
+},
+"A22":{
+"v":"COUT TTC DES PRODUITS"
+},
+"D22":{
+"f":"=D20+D21",
+"k":"e"
+}
+}
+},
+"Paramètres garanties":{
+"h":1,
+"r":7,
+"c":3,
+"tot":[],
+"cells":{
+"A1":{
+"v":"PARAMÈTRE"
+},
+"B1":{
+"v":"VALEUR"
+},
+"C1":{
+"v":"NOTE"
+},
+"A2":{
+"v":"Niveau de garantie proposé en extension"
+},
+"B2":{
+"v":"Performance"
+},
+"C2":{
+"v":"Classique, Performance, Performance +, Excellence"
+},
+"A3":{
+"v":"Tranche du véhicule"
+},
+"B3":{
+"k":"n",
+"n":1
+},
+"C3":{
+"v":"1 = plus récent et moins de km, 2 = plus ancien"
+},
+"A4":{
+"v":"Coefficient du véhicule"
+},
+"B4":{
+"k":"n",
+"n":1
+},
+"C4":{
+"v":"1 = standard (autres coefficients plus bas)"
+},
+"A5":{
+"v":"Option jointe à la Classique 3 mois"
+},
+"B5":{
+"v":"Sans vétusté"
+},
+"C5":{
+"v":"Sans vétusté, Plafond 5 000 €, Véhicule de remplacement (15 j)"
+},
+"A6":{
+"v":"Marge CarActif sur le tarif Opteven HTVA"
+},
+"B6":{
+"k":"p",
+"n":1
+},
+"C6":{
+"v":"Paramètre du CRM"
+},
+"A7":{
+"v":"Part de la marge HT reversée au commercial"
+},
+"B7":{
+"k":"p",
+"n":1
+},
+"C7":{
+"v":"Paramètre du CRM, en brut"
+}
+}
+},
+"Garanties mois type":{
+"h":1,
+"r":9,
+"c":11,
+"tot":[
+7,
+8,
+9
+],
+"cells":{
+"A1":{
+"v":"FORMULE VENDUE"
+},
+"B1":{
+"v":"PART DES VENTES"
+},
+"C1":{
+"v":"NB VENTES / MOIS"
+},
+"D1":{
+"v":"COÛT OPTEVEN HTVA"
+},
+"E1":{
+"v":"PRIX CLIENT HT"
+},
+"F1":{
+"v":"PRIX CLIENT TTC"
+},
+"G1":{
+"v":"MARGE HT"
+},
+"H1":{
+"v":"COM. COMMERCIAL (BRUT)"
+},
+"I1":{
+"v":"RESTE À CARACTIF"
+},
+"J1":{
+"v":"CA HT / MOIS"
+},
+"K1":{
+"v":"COÛT OPTEVEN / MOIS"
+},
+"A2":{
+"v":"3 mois offerts (sans option)"
+},
+"B2":{
+"f":"=1-B7",
+"k":"p"
+},
+"C2":{
+"f":"=Paramètres ventes CDI::B3×B2",
+"k":"n"
+},
+"D2":{
+"f":"=Coûts Opteven retenus::B2",
+"k":"e"
+},
+"E2":{
+"f":"=0",
+"k":"e"
+},
+"F2":{
+"f":"=0",
+"k":"e"
+},
+"G2":{
+"f":"=0",
+"k":"e"
+},
+"H2":{
+"f":"=0",
+"k":"e"
+},
+"I2":{
+"f":"=-D2",
+"k":"e"
+},
+"J2":{
+"f":"=C2×E2",
+"k":"e"
+},
+"K2":{
+"f":"=C2×D2",
+"k":"e"
+},
+"A3":{
+"v":"3 mois + option (garantie complète)"
+},
+"B3":{
+"k":"p",
+"n":1
+},
+"C3":{
+"f":"=Paramètres ventes CDI::B3×B3",
+"k":"n"
+},
+"D3":{
+"f":"=Coûts Opteven retenus::B2+Coûts Opteven retenus::B3",
+"k":"e"
+},
+"E3":{
+"f":"=D3×(1+Paramètres garanties::B6)",
+"k":"e"
+},
+"F3":{
+"f":"=E3×(1+Paramètres ventes CDI::B1)",
+"k":"e"
+},
+"G3":{
+"f":"=D3×Paramètres garanties::B6",
+"k":"e"
+},
+"H3":{
+"f":"=G3×Paramètres garanties::B7",
+"k":"e"
+},
+"I3":{
+"f":"=E3-D3-H3",
+"k":"e"
+},
+"J3":{
+"f":"=C3×E3",
+"k":"e"
+},
+"K3":{
+"f":"=C3×D3",
+"k":"e"
+},
+"A4":{
+"v":"Extension 6 mois"
+},
+"B4":{
+"k":"p",
+"n":1
+},
+"C4":{
+"f":"=Paramètres ventes CDI::B3×B4",
+"k":"n"
+},
+"D4":{
+"f":"=Coûts Opteven retenus::B4",
+"k":"e"
+},
+"E4":{
+"f":"=D4×(1+Paramètres garanties::B6)",
+"k":"e"
+},
+"F4":{
+"f":"=E4×(1+Paramètres ventes CDI::B1)",
+"k":"e"
+},
+"G4":{
+"f":"=D4×Paramètres garanties::B6",
+"k":"e"
+},
+"H4":{
+"f":"=G4×Paramètres garanties::B7",
+"k":"e"
+},
+"I4":{
+"f":"=E4-D4-H4",
+"k":"e"
+},
+"J4":{
+"f":"=C4×E4",
+"k":"e"
+},
+"K4":{
+"f":"=C4×D4",
+"k":"e"
+},
+"A5":{
+"v":"Extension 12 mois"
+},
+"B5":{
+"k":"p",
+"n":1
+},
+"C5":{
+"f":"=Paramètres ventes CDI::B3×B5",
+"k":"n"
+},
+"D5":{
+"f":"=Coûts Opteven retenus::B5",
+"k":"e"
+},
+"E5":{
+"f":"=D5×(1+Paramètres garanties::B6)",
+"k":"e"
+},
+"F5":{
+"f":"=E5×(1+Paramètres ventes CDI::B1)",
+"k":"e"
+},
+"G5":{
+"f":"=D5×Paramètres garanties::B6",
+"k":"e"
+},
+"H5":{
+"f":"=G5×Paramètres garanties::B7",
+"k":"e"
+},
+"I5":{
+"f":"=E5-D5-H5",
+"k":"e"
+},
+"J5":{
+"f":"=C5×E5",
+"k":"e"
+},
+"K5":{
+"f":"=C5×D5",
+"k":"e"
+},
+"A6":{
+"v":"Extension 24 mois"
+},
+"B6":{
+"k":"p",
+"n":1
+},
+"C6":{
+"f":"=Paramètres ventes CDI::B3×B6",
+"k":"n"
+},
+"D6":{
+"f":"=Coûts Opteven retenus::B6",
+"k":"e"
+},
+"E6":{
+"f":"=D6×(1+Paramètres garanties::B6)",
+"k":"e"
+},
+"F6":{
+"f":"=E6×(1+Paramètres ventes CDI::B1)",
+"k":"e"
+},
+"G6":{
+"f":"=D6×Paramètres garanties::B6",
+"k":"e"
+},
+"H6":{
+"f":"=G6×Paramètres garanties::B7",
+"k":"e"
+},
+"I6":{
+"f":"=E6-D6-H6",
+"k":"e"
+},
+"J6":{
+"f":"=C6×E6",
+"k":"e"
+},
+"K6":{
+"f":"=C6×D6",
+"k":"e"
+},
+"A7":{
+"v":"PART AVEC OPTION OU EXTENSION"
+},
+"B7":{
+"f":"=SOMME(B3:B6)",
+"k":"p"
+},
+"A8":{
+"v":"TOTAL DU MOIS"
+},
+"B8":{
+"f":"=B2+B7",
+"k":"p"
+},
+"C8":{
+"f":"=SOMME(C2:C6)",
+"k":"n"
+},
+"J8":{
+"f":"=SOMME(J2:J6)",
+"k":"e"
+},
+"K8":{
+"f":"=SOMME(K2:K6)",
+"k":"e"
+},
+"A9":{
+"v":"MOYENNE PAR VENTE"
+},
+"D9":{
+"f":"=SOMMEPROD(B2:B6;D2:D6)",
+"k":"e"
+},
+"E9":{
+"f":"=SOMMEPROD(B2:B6;E2:E6)",
+"k":"e"
+},
+"H9":{
+"f":"=SOMMEPROD(B2:B6;H2:H6)",
+"k":"e"
+},
+"I9":{
+"f":"=SOMMEPROD(B2:B6;I2:I6)",
+"k":"e"
+}
+}
+},
+"Coûts Opteven retenus":{
+"h":1,
+"r":7,
+"c":2,
+"tot":[],
+"cells":{
+"A1":{
+"v":"LECTURE DES TARIFS (section tarifs)"
+},
+"B1":{
+"v":"VALEUR"
+},
+"A2":{
+"v":"Classique 3 mois (base offerte)"
+},
+"B2":{
+"f":"=SOMME.SI(Tarifs Opteven::A2:A19;\"Classique|1|3\";Tarifs Opteven::G2:G19)×Paramètres garanties::B4",
+"k":"e"
+},
+"A3":{
+"v":"Option choisie sur 3 mois"
+},
+"B3":{
+"f":"=SOMME.SI(Options Opteven::A2:A40;\"Classique|\"&Paramètres garanties::B5&\"|3\";Options Opteven::E2:E40)×Paramètres garanties::B4",
+"k":"e"
+},
+"A4":{
+"v":"Extension 6 mois"
+},
+"B4":{
+"f":"=SOMME.SI(Tarifs Opteven::A2:A19;Paramètres garanties::B2&\"|\"&Paramètres garanties::B3&\"|6\";Tarifs Opteven::G2:G19)×Paramètres garanties::B4",
+"k":"e"
+},
+"A5":{
+"v":"Extension 12 mois"
+},
+"B5":{
+"f":"=SOMME.SI(Tarifs Opteven::A2:A19;Paramètres garanties::B2&\"|\"&Paramètres garanties::B3&\"|12\";Tarifs Opteven::G2:G19)×Paramètres garanties::B4",
+"k":"e"
+},
+"A6":{
+"v":"Extension 24 mois (0 = non proposée)"
+},
+"B6":{
+"f":"=SOMME.SI(Tarifs Opteven::A2:A19;Paramètres garanties::B2&\"|\"&Paramètres garanties::B3&\"|24\";Tarifs Opteven::G2:G19)×Paramètres garanties::B4",
+"k":"e"
+},
+"A7":{
+"v":"Contrôle des durées utilisées"
+},
+"B7":{
+"f":"=SI(ET(OU(Garanties mois type::B4=0;B4>0);OU(Garanties mois type::B5=0;B5>0);OU(Garanties mois type::B6=0;B6>0);B2>0;Garanties mois type::B7≤1);\"OK\";\"ERREUR : durée indisponible ou parts > 100 %\")"
+}
+}
+},
+"Barème commission":{
+"h":1,
+"r":9,
+"c":4,
+"tot":[],
+"cells":{
+"A1":{
+"v":"DEBUT"
+},
+"B1":{
+"v":"FIN"
+},
+"C1":{
+"v":"COMMISSION TTC"
+},
+"D1":{
+"v":"% DU PRIX"
+},
+"A2":{
+"k":"i",
+"n":1
+},
+"B2":{
+"k":"i",
+"n":1
+},
+"C2":{
+"k":"e",
+"n":1
+},
+"D2":{
+"f":"=C2÷B2×100",
+"k":"n"
+},
+"A3":{
+"k":"i",
+"n":1
+},
+"B3":{
+"k":"i",
+"n":1
+},
+"C3":{
+"k":"e",
+"n":1
+},
+"D3":{
+"f":"=C3÷B3×100",
+"k":"n"
+},
+"A4":{
+"k":"i",
+"n":1
+},
+"B4":{
+"k":"i",
+"n":1
+},
+"C4":{
+"k":"e",
+"n":1
+},
+"D4":{
+"f":"=C4÷B4×100",
+"k":"n"
+},
+"A5":{
+"k":"i",
+"n":1
+},
+"B5":{
+"k":"i",
+"n":1
+},
+"C5":{
+"k":"e",
+"n":1
+},
+"D5":{
+"f":"=C5÷B5×100",
+"k":"n"
+},
+"A6":{
+"k":"i",
+"n":1
+},
+"B6":{
+"k":"i",
+"n":1
+},
+"C6":{
+"k":"e",
+"n":1
+},
+"D6":{
+"f":"=C6÷B6×100",
+"k":"n"
+},
+"A7":{
+"k":"i",
+"n":1
+},
+"B7":{
+"k":"i",
+"n":1
+},
+"C7":{
+"k":"e",
+"n":1
+},
+"D7":{
+"f":"=C7÷B7×100",
+"k":"n"
+},
+"A8":{
+"k":"i",
+"n":1
+},
+"B8":{
+"k":"i",
+"n":1
+},
+"C8":{
+"k":"e",
+"n":1
+},
+"D8":{
+"f":"=C8÷B8×100",
+"k":"n"
+},
+"A9":{
+"k":"i",
+"n":1
+},
+"B9":{
+"k":"i",
+"n":1
+},
+"C9":{
+"k":"e",
+"n":1
+},
+"D9":{
+"f":"=C9÷B9×100",
+"k":"n"
+}
+}
+},
+"Exemple vente":{
+"h":1,
+"r":7,
+"c":2,
+"tot":[],
+"cells":{
+"B1":{
+"v":"VALEUR"
+},
+"A2":{
+"v":"PRIX NET VENDEUR TTC"
+},
+"B2":{
+"k":"e",
+"n":1
+},
+"A3":{
+"v":"COMMISSION TTC (barème)"
+},
+"B3":{
+"f":"=INDEX(Barème commission::C2:C9;EQUIV(B2;Barème commission::A2:A9;1);1)",
+"k":"e"
+},
+"A4":{
+"v":"PRIX AFFICHÉ TTC"
+},
+"B4":{
+"f":"=B2+B3",
+"k":"e"
+},
+"A5":{
+"v":"COMMISSION TVA DÉDUITE (HT)"
+},
+"B5":{
+"f":"=B3÷(1+Paramètres ventes CDI::B1)",
+"k":"e"
+},
+"A6":{
+"v":"/ COMMERCIAL (au barème)"
+},
+"B6":{
+"f":"=B5×Barème commerciaux CDI::D10",
+"k":"e"
+},
+"A7":{
+"v":"/ SOCIÉTÉ"
+},
+"B7":{
+"f":"=B5-B6",
+"k":"e"
+}
+}
+},
+"Barème commerciaux CDI":{
+"h":1,
+"r":11,
+"c":4,
+"tot":[
+8
+],
+"cells":{
+"A1":{
+"v":"DEBUT"
+},
+"B1":{
+"v":"FIN"
+},
+"C1":{
+"v":"% POUR LE COMMERCIAL BRUT"
+},
+"D1":{
+"v":"COM COMMERCIAL"
+},
+"A2":{
+"k":"e",
+"n":1
+},
+"B2":{
+"k":"e",
+"n":1
+},
+"C2":{
+"k":"p",
+"n":1
+},
+"D2":{
+"f":"=MAX(0;MIN($D$9;B2)-A2)×C2",
+"k":"e"
+},
+"A3":{
+"f":"=B2+0,01",
+"k":"e"
+},
+"B3":{
+"k":"e",
+"n":1
+},
+"C3":{
+"k":"p",
+"n":1
+},
+"D3":{
+"f":"=MAX(0;MIN($D$9;B3)-A3)×C3",
+"k":"e"
+},
+"A4":{
+"f":"=B3+0,01",
+"k":"e"
+},
+"B4":{
+"k":"e",
+"n":1
+},
+"C4":{
+"k":"p",
+"n":1
+},
+"D4":{
+"f":"=MAX(0;MIN($D$9;B4)-A4)×C4",
+"k":"e"
+},
+"A5":{
+"f":"=B4+0,01",
+"k":"e"
+},
+"B5":{
+"k":"e",
+"n":1
+},
+"C5":{
+"k":"p",
+"n":1
+},
+"D5":{
+"f":"=MAX(0;MIN($D$9;B5)-A5)×C5",
+"k":"e"
+},
+"A6":{
+"f":"=B5+0,01",
+"k":"e"
+},
+"B6":{
+"k":"e",
+"n":1
+},
+"C6":{
+"k":"p",
+"n":1
+},
+"D6":{
+"f":"=MAX(0;MIN($D$9;B6)-A6)×C6",
+"k":"e"
+},
+"A7":{
+"f":"=B6+0,01",
+"k":"e"
+},
+"B7":{
+"v":"ET PLUS"
+},
+"C7":{
+"k":"p",
+"n":1
+},
+"D7":{
+"f":"=MAX(0;MIN($D$9;B7)-A7)×C7",
+"k":"e"
+},
+"A8":{
+"v":"COM COMMERCIAL AU BARÈME (commercial moyen)"
+},
+"D8":{
+"f":"=SOMME(D2:D7)",
+"k":"e"
+},
+"A9":{
+"v":"Commission HT mensuelle d'un commercial moyen"
+},
+"D9":{
+"f":"=Paramètres ventes CDI::B2×Exemple vente::B5",
+"k":"e"
+},
+"A10":{
+"v":"Taux moyen au barème"
+},
+"D10":{
+"f":"=SI(D9=0;0;D8÷D9)",
+"k":"p"
+},
+"A11":{
+"v":"Commission brute totale d'un commercial moyen"
+},
+"D11":{
+"f":"=D8+Paramètres ventes CDI::B2×Garanties mois type::H9+Paramètres ventes CDI::B2×Financement::B2×Financement::B4",
+"k":"e"
+}
+}
+},
+"Commission vente":{
+"h":1,
+"r":10,
+"c":2,
+"tot":[
+9
+],
+"cells":{
+"A1":{
+"v":"COM SANS TVA"
+},
+"B1":{
+"v":"VALEUR"
+},
+"A2":{
+"v":"Formule de garantie vendue"
+},
+"B2":{
+"v":"3 mois offerts (sans option)"
+},
+"A3":{
+"v":"Commission mandat TTC"
+},
+"B3":{
+"f":"=Exemple vente::B3",
+"k":"e"
+},
+"A4":{
+"v":"Commission mandat HT"
+},
+"B4":{
+"f":"=Exemple vente::B5",
+"k":"e"
+},
+"A5":{
+"v":"Part commerciale au barème (taux moyen)"
+},
+"B5":{
+"f":"=Exemple vente::B5×Barème commerciaux CDI::D10",
+"k":"e"
+},
+"A6":{
+"v":"Commission garantie (brut commercial)"
+},
+"B6":{
+"f":"=SOMME.SI(Garanties mois type::A2:A6;B2;Garanties mois type::H2:H6)",
+"k":"e"
+},
+"A7":{
+"v":"Financement ? (1 = oui, 0 = non)"
+},
+"B7":{
+"k":"n",
+"n":1
+},
+"A8":{
+"v":"Commission financement (brut commercial)"
+},
+"B8":{
+"f":"=B7×Financement::B4",
+"k":"e"
+},
+"A9":{
+"v":"Commission totale brute du commercial"
+},
+"B9":{
+"f":"=B5+B6+B8",
+"k":"e"
+},
+"A10":{
+"v":"Rappel : 3 mois offerts sans option"
+},
+"B10":{
+"v":"aucune commission garantie"
+}
+}
+},
+"Financement":{
+"h":1,
+"r":4,
+"c":2,
+"tot":[],
+"cells":{
+"A1":{
+"v":"PARAMÈTRE"
+},
+"B1":{
+"v":"VALEUR"
+},
+"A2":{
+"v":"Part des ventes avec financement"
+},
+"B2":{
+"k":"p",
+"n":1
+},
+"A3":{
+"v":"Revenu par dossier TTC"
+},
+"B3":{
+"k":"e",
+"n":1
+},
+"A4":{
+"v":"Commission commercial par dossier (brut)"
+},
+"B4":{
+"k":"e",
+"n":1
+}
+}
+},
+"Tarifs Opteven":{
+"h":1,
+"r":19,
+"c":8,
+"tot":[],
+"cells":{
+"A1":{
+"v":"CLÉ"
+},
+"B1":{
+"v":"NIVEAU"
+},
+"C1":{
+"v":"TRANCHE"
+},
+"D1":{
+"v":"ÂGE MAX"
+},
+"E1":{
+"v":"KM MAX"
+},
+"F1":{
+"v":"DURÉE (mois)"
+},
+"G1":{
+"v":"PRIX HTVA"
+},
+"H1":{
+"v":"PLAFOND / SINISTRE"
+},
+"A2":{
+"f":"=B2&\"|\"&C2&\"|\"&F2"
+},
+"B2":{
+"v":"Classique"
+},
+"C2":{
+"k":"n",
+"n":1
+},
+"D2":{
+"k":"n",
+"n":1
+},
+"E2":{
+"k":"n",
+"n":1
+},
+"F2":{
+"k":"n",
+"n":1
+},
+"G2":{
+"k":"e",
+"n":1
+},
+"H2":{
+"k":"e",
+"n":1
+},
+"A3":{
+"f":"=B3&\"|\"&C3&\"|\"&F3"
+},
+"B3":{
+"v":"Classique"
+},
+"C3":{
+"k":"n",
+"n":1
+},
+"D3":{
+"k":"n",
+"n":1
+},
+"E3":{
+"k":"n",
+"n":1
+},
+"F3":{
+"k":"n",
+"n":1
+},
+"G3":{
+"k":"e",
+"n":1
+},
+"H3":{
+"k":"e",
+"n":1
+},
+"A4":{
+"f":"=B4&\"|\"&C4&\"|\"&F4"
+},
+"B4":{
+"v":"Classique"
+},
+"C4":{
+"k":"n",
+"n":1
+},
+"D4":{
+"k":"n",
+"n":1
+},
+"E4":{
+"k":"n",
+"n":1
+},
+"F4":{
+"k":"n",
+"n":1
+},
+"G4":{
+"k":"e",
+"n":1
+},
+"H4":{
+"k":"e",
+"n":1
+},
+"A5":{
+"f":"=B5&\"|\"&C5&\"|\"&F5"
+},
+"B5":{
+"v":"Performance"
+},
+"C5":{
+"k":"n",
+"n":1
+},
+"D5":{
+"k":"n",
+"n":1
+},
+"E5":{
+"k":"n",
+"n":1
+},
+"F5":{
+"k":"n",
+"n":1
+},
+"G5":{
+"k":"e",
+"n":1
+},
+"H5":{
+"k":"e",
+"n":1
+},
+"A6":{
+"f":"=B6&\"|\"&C6&\"|\"&F6"
+},
+"B6":{
+"v":"Performance"
+},
+"C6":{
+"k":"n",
+"n":1
+},
+"D6":{
+"k":"n",
+"n":1
+},
+"E6":{
+"k":"n",
+"n":1
+},
+"F6":{
+"k":"n",
+"n":1
+},
+"G6":{
+"k":"e",
+"n":1
+},
+"H6":{
+"k":"e",
+"n":1
+},
+"A7":{
+"f":"=B7&\"|\"&C7&\"|\"&F7"
+},
+"B7":{
+"v":"Performance"
+},
+"C7":{
+"k":"n",
+"n":1
+},
+"D7":{
+"k":"n",
+"n":1
+},
+"E7":{
+"k":"n",
+"n":1
+},
+"F7":{
+"k":"n",
+"n":1
+},
+"G7":{
+"k":"e",
+"n":1
+},
+"H7":{
+"k":"e",
+"n":1
+},
+"A8":{
+"f":"=B8&\"|\"&C8&\"|\"&F8"
+},
+"B8":{
+"v":"Performance +"
+},
+"C8":{
+"k":"n",
+"n":1
+},
+"D8":{
+"k":"n",
+"n":1
+},
+"E8":{
+"k":"n",
+"n":1
+},
+"F8":{
+"k":"n",
+"n":1
+},
+"G8":{
+"k":"e",
+"n":1
+},
+"H8":{
+"k":"e",
+"n":1
+},
+"A9":{
+"f":"=B9&\"|\"&C9&\"|\"&F9"
+},
+"B9":{
+"v":"Performance +"
+},
+"C9":{
+"k":"n",
+"n":1
+},
+"D9":{
+"k":"n",
+"n":1
+},
+"E9":{
+"k":"n",
+"n":1
+},
+"F9":{
+"k":"n",
+"n":1
+},
+"G9":{
+"k":"e",
+"n":1
+},
+"H9":{
+"k":"e",
+"n":1
+},
+"A10":{
+"f":"=B10&\"|\"&C10&\"|\"&F10"
+},
+"B10":{
+"v":"Performance +"
+},
+"C10":{
+"k":"n",
+"n":1
+},
+"D10":{
+"k":"n",
+"n":1
+},
+"E10":{
+"k":"n",
+"n":1
+},
+"F10":{
+"k":"n",
+"n":1
+},
+"G10":{
+"k":"e",
+"n":1
+},
+"H10":{
+"k":"e",
+"n":1
+},
+"A11":{
+"f":"=B11&\"|\"&C11&\"|\"&F11"
+},
+"B11":{
+"v":"Performance +"
+},
+"C11":{
+"k":"n",
+"n":1
+},
+"D11":{
+"k":"n",
+"n":1
+},
+"E11":{
+"k":"n",
+"n":1
+},
+"F11":{
+"k":"n",
+"n":1
+},
+"G11":{
+"k":"e",
+"n":1
+},
+"H11":{
+"k":"e",
+"n":1
+},
+"A12":{
+"f":"=B12&\"|\"&C12&\"|\"&F12"
+},
+"B12":{
+"v":"Performance +"
+},
+"C12":{
+"k":"n",
+"n":1
+},
+"D12":{
+"k":"n",
+"n":1
+},
+"E12":{
+"k":"n",
+"n":1
+},
+"F12":{
+"k":"n",
+"n":1
+},
+"G12":{
+"k":"e",
+"n":1
+},
+"H12":{
+"k":"e",
+"n":1
+},
+"A13":{
+"f":"=B13&\"|\"&C13&\"|\"&F13"
+},
+"B13":{
+"v":"Performance +"
+},
+"C13":{
+"k":"n",
+"n":1
+},
+"D13":{
+"k":"n",
+"n":1
+},
+"E13":{
+"k":"n",
+"n":1
+},
+"F13":{
+"k":"n",
+"n":1
+},
+"G13":{
+"k":"e",
+"n":1
+},
+"H13":{
+"k":"e",
+"n":1
+},
+"A14":{
+"f":"=B14&\"|\"&C14&\"|\"&F14"
+},
+"B14":{
+"v":"Excellence"
+},
+"C14":{
+"k":"n",
+"n":1
+},
+"D14":{
+"k":"n",
+"n":1
+},
+"E14":{
+"k":"n",
+"n":1
+},
+"F14":{
+"k":"n",
+"n":1
+},
+"G14":{
+"k":"e",
+"n":1
+},
+"H14":{
+"k":"e",
+"n":1
+},
+"A15":{
+"f":"=B15&\"|\"&C15&\"|\"&F15"
+},
+"B15":{
+"v":"Excellence"
+},
+"C15":{
+"k":"n",
+"n":1
+},
+"D15":{
+"k":"n",
+"n":1
+},
+"E15":{
+"k":"n",
+"n":1
+},
+"F15":{
+"k":"n",
+"n":1
+},
+"G15":{
+"k":"e",
+"n":1
+},
+"H15":{
+"k":"e",
+"n":1
+},
+"A16":{
+"f":"=B16&\"|\"&C16&\"|\"&F16"
+},
+"B16":{
+"v":"Excellence"
+},
+"C16":{
+"k":"n",
+"n":1
+},
+"D16":{
+"k":"n",
+"n":1
+},
+"E16":{
+"k":"n",
+"n":1
+},
+"F16":{
+"k":"n",
+"n":1
+},
+"G16":{
+"k":"e",
+"n":1
+},
+"H16":{
+"k":"e",
+"n":1
+},
+"A17":{
+"f":"=B17&\"|\"&C17&\"|\"&F17"
+},
+"B17":{
+"v":"Excellence"
+},
+"C17":{
+"k":"n",
+"n":1
+},
+"D17":{
+"k":"n",
+"n":1
+},
+"E17":{
+"k":"n",
+"n":1
+},
+"F17":{
+"k":"n",
+"n":1
+},
+"G17":{
+"k":"e",
+"n":1
+},
+"H17":{
+"k":"e",
+"n":1
+},
+"A18":{
+"f":"=B18&\"|\"&C18&\"|\"&F18"
+},
+"B18":{
+"v":"Excellence"
+},
+"C18":{
+"k":"n",
+"n":1
+},
+"D18":{
+"k":"n",
+"n":1
+},
+"E18":{
+"k":"n",
+"n":1
+},
+"F18":{
+"k":"n",
+"n":1
+},
+"G18":{
+"k":"e",
+"n":1
+},
+"H18":{
+"k":"e",
+"n":1
+},
+"A19":{
+"f":"=B19&\"|\"&C19&\"|\"&F19"
+},
+"B19":{
+"v":"Excellence"
+},
+"C19":{
+"k":"n",
+"n":1
+},
+"D19":{
+"k":"n",
+"n":1
+},
+"E19":{
+"k":"n",
+"n":1
+},
+"F19":{
+"k":"n",
+"n":1
+},
+"G19":{
+"k":"e",
+"n":1
+},
+"H19":{
+"k":"e",
+"n":1
+}
+}
+},
+"Options Opteven":{
+"h":1,
+"r":40,
+"c":5,
+"tot":[],
+"cells":{
+"A1":{
+"v":"CLÉ"
+},
+"B1":{
+"v":"NIVEAU"
+},
+"C1":{
+"v":"OPTION"
+},
+"D1":{
+"v":"DURÉE (mois)"
+},
+"E1":{
+"v":"PRIX HTVA"
+},
+"A2":{
+"f":"=B2&\"|\"&C2&\"|\"&D2"
+},
+"B2":{
+"v":"Classique"
+},
+"C2":{
+"v":"Sans vétusté"
+},
+"D2":{
+"k":"n",
+"n":1
+},
+"E2":{
+"k":"e",
+"n":1
+},
+"A3":{
+"f":"=B3&\"|\"&C3&\"|\"&D3"
+},
+"B3":{
+"v":"Classique"
+},
+"C3":{
+"v":"Sans vétusté"
+},
+"D3":{
+"k":"n",
+"n":1
+},
+"E3":{
+"k":"e",
+"n":1
+},
+"A4":{
+"f":"=B4&\"|\"&C4&\"|\"&D4"
+},
+"B4":{
+"v":"Classique"
+},
+"C4":{
+"v":"Sans vétusté"
+},
+"D4":{
+"k":"n",
+"n":1
+},
+"E4":{
+"k":"e",
+"n":1
+},
+"A5":{
+"f":"=B5&\"|\"&C5&\"|\"&D5"
+},
+"B5":{
+"v":"Classique"
+},
+"C5":{
+"v":"Plafond 5 000 €"
+},
+"D5":{
+"k":"n",
+"n":1
+},
+"E5":{
+"k":"e",
+"n":1
+},
+"A6":{
+"f":"=B6&\"|\"&C6&\"|\"&D6"
+},
+"B6":{
+"v":"Classique"
+},
+"C6":{
+"v":"Plafond 5 000 €"
+},
+"D6":{
+"k":"n",
+"n":1
+},
+"E6":{
+"k":"e",
+"n":1
+},
+"A7":{
+"f":"=B7&\"|\"&C7&\"|\"&D7"
+},
+"B7":{
+"v":"Classique"
+},
+"C7":{
+"v":"Plafond 5 000 €"
+},
+"D7":{
+"k":"n",
+"n":1
+},
+"E7":{
+"k":"e",
+"n":1
+},
+"A8":{
+"f":"=B8&\"|\"&C8&\"|\"&D8"
+},
+"B8":{
+"v":"Classique"
+},
+"C8":{
+"v":"Véhicule de remplacement (15 j)"
+},
+"D8":{
+"k":"n",
+"n":1
+},
+"E8":{
+"k":"e",
+"n":1
+},
+"A9":{
+"f":"=B9&\"|\"&C9&\"|\"&D9"
+},
+"B9":{
+"v":"Classique"
+},
+"C9":{
+"v":"Véhicule de remplacement (15 j)"
+},
+"D9":{
+"k":"n",
+"n":1
+},
+"E9":{
+"k":"e",
+"n":1
+},
+"A10":{
+"f":"=B10&\"|\"&C10&\"|\"&D10"
+},
+"B10":{
+"v":"Classique"
+},
+"C10":{
+"v":"Véhicule de remplacement (15 j)"
+},
+"D10":{
+"k":"n",
+"n":1
+},
+"E10":{
+"k":"e",
+"n":1
+},
+"A11":{
+"f":"=B11&\"|\"&C11&\"|\"&D11"
+},
+"B11":{
+"v":"Performance"
+},
+"C11":{
+"v":"Sans vétusté"
+},
+"D11":{
+"k":"n",
+"n":1
+},
+"E11":{
+"k":"e",
+"n":1
+},
+"A12":{
+"f":"=B12&\"|\"&C12&\"|\"&D12"
+},
+"B12":{
+"v":"Performance"
+},
+"C12":{
+"v":"Sans vétusté"
+},
+"D12":{
+"k":"n",
+"n":1
+},
+"E12":{
+"k":"e",
+"n":1
+},
+"A13":{
+"f":"=B13&\"|\"&C13&\"|\"&D13"
+},
+"B13":{
+"v":"Performance"
+},
+"C13":{
+"v":"Sans vétusté"
+},
+"D13":{
+"k":"n",
+"n":1
+},
+"E13":{
+"k":"e",
+"n":1
+},
+"A14":{
+"f":"=B14&\"|\"&C14&\"|\"&D14"
+},
+"B14":{
+"v":"Performance"
+},
+"C14":{
+"v":"Plafond 5 000 €"
+},
+"D14":{
+"k":"n",
+"n":1
+},
+"E14":{
+"k":"e",
+"n":1
+},
+"A15":{
+"f":"=B15&\"|\"&C15&\"|\"&D15"
+},
+"B15":{
+"v":"Performance"
+},
+"C15":{
+"v":"Plafond 5 000 €"
+},
+"D15":{
+"k":"n",
+"n":1
+},
+"E15":{
+"k":"e",
+"n":1
+},
+"A16":{
+"f":"=B16&\"|\"&C16&\"|\"&D16"
+},
+"B16":{
+"v":"Performance"
+},
+"C16":{
+"v":"Plafond 5 000 €"
+},
+"D16":{
+"k":"n",
+"n":1
+},
+"E16":{
+"k":"e",
+"n":1
+},
+"A17":{
+"f":"=B17&\"|\"&C17&\"|\"&D17"
+},
+"B17":{
+"v":"Performance"
+},
+"C17":{
+"v":"Plafond VRADE"
+},
+"D17":{
+"k":"n",
+"n":1
+},
+"E17":{
+"k":"e",
+"n":1
+},
+"A18":{
+"f":"=B18&\"|\"&C18&\"|\"&D18"
+},
+"B18":{
+"v":"Performance"
+},
+"C18":{
+"v":"Plafond VRADE"
+},
+"D18":{
+"k":"n",
+"n":1
+},
+"E18":{
+"k":"e",
+"n":1
+},
+"A19":{
+"f":"=B19&\"|\"&C19&\"|\"&D19"
+},
+"B19":{
+"v":"Performance"
+},
+"C19":{
+"v":"Plafond VRADE"
+},
+"D19":{
+"k":"n",
+"n":1
+},
+"E19":{
+"k":"e",
+"n":1
+},
+"A20":{
+"f":"=B20&\"|\"&C20&\"|\"&D20"
+},
+"B20":{
+"v":"Performance"
+},
+"C20":{
+"v":"Véhicule de remplacement (15 j)"
+},
+"D20":{
+"k":"n",
+"n":1
+},
+"E20":{
+"k":"e",
+"n":1
+},
+"A21":{
+"f":"=B21&\"|\"&C21&\"|\"&D21"
+},
+"B21":{
+"v":"Performance"
+},
+"C21":{
+"v":"Véhicule de remplacement (15 j)"
+},
+"D21":{
+"k":"n",
+"n":1
+},
+"E21":{
+"k":"e",
+"n":1
+},
+"A22":{
+"f":"=B22&\"|\"&C22&\"|\"&D22"
+},
+"B22":{
+"v":"Performance"
+},
+"C22":{
+"v":"Véhicule de remplacement (15 j)"
+},
+"D22":{
+"k":"n",
+"n":1
+},
+"E22":{
+"k":"e",
+"n":1
+},
+"A23":{
+"f":"=B23&\"|\"&C23&\"|\"&D23"
+},
+"B23":{
+"v":"Performance +"
+},
+"C23":{
+"v":"Sans vétusté"
+},
+"D23":{
+"k":"n",
+"n":1
+},
+"E23":{
+"k":"e",
+"n":1
+},
+"A24":{
+"f":"=B24&\"|\"&C24&\"|\"&D24"
+},
+"B24":{
+"v":"Performance +"
+},
+"C24":{
+"v":"Sans vétusté"
+},
+"D24":{
+"k":"n",
+"n":1
+},
+"E24":{
+"k":"e",
+"n":1
+},
+"A25":{
+"f":"=B25&\"|\"&C25&\"|\"&D25"
+},
+"B25":{
+"v":"Performance +"
+},
+"C25":{
+"v":"Sans vétusté"
+},
+"D25":{
+"k":"n",
+"n":1
+},
+"E25":{
+"k":"e",
+"n":1
+},
+"A26":{
+"f":"=B26&\"|\"&C26&\"|\"&D26"
+},
+"B26":{
+"v":"Performance +"
+},
+"C26":{
+"v":"Plafond VRADE"
+},
+"D26":{
+"k":"n",
+"n":1
+},
+"E26":{
+"k":"e",
+"n":1
+},
+"A27":{
+"f":"=B27&\"|\"&C27&\"|\"&D27"
+},
+"B27":{
+"v":"Performance +"
+},
+"C27":{
+"v":"Plafond VRADE"
+},
+"D27":{
+"k":"n",
+"n":1
+},
+"E27":{
+"k":"e",
+"n":1
+},
+"A28":{
+"f":"=B28&\"|\"&C28&\"|\"&D28"
+},
+"B28":{
+"v":"Performance +"
+},
+"C28":{
+"v":"Plafond VRADE"
+},
+"D28":{
+"k":"n",
+"n":1
+},
+"E28":{
+"k":"e",
+"n":1
+},
+"A29":{
+"f":"=B29&\"|\"&C29&\"|\"&D29"
+},
+"B29":{
+"v":"Performance +"
+},
+"C29":{
+"v":"Véhicule de remplacement (15 j)"
+},
+"D29":{
+"k":"n",
+"n":1
+},
+"E29":{
+"k":"e",
+"n":1
+},
+"A30":{
+"f":"=B30&\"|\"&C30&\"|\"&D30"
+},
+"B30":{
+"v":"Performance +"
+},
+"C30":{
+"v":"Véhicule de remplacement (15 j)"
+},
+"D30":{
+"k":"n",
+"n":1
+},
+"E30":{
+"k":"e",
+"n":1
+},
+"A31":{
+"f":"=B31&\"|\"&C31&\"|\"&D31"
+},
+"B31":{
+"v":"Performance +"
+},
+"C31":{
+"v":"Véhicule de remplacement (15 j)"
+},
+"D31":{
+"k":"n",
+"n":1
+},
+"E31":{
+"k":"e",
+"n":1
+},
+"A32":{
+"f":"=B32&\"|\"&C32&\"|\"&D32"
+},
+"B32":{
+"v":"Excellence"
+},
+"C32":{
+"v":"Sans vétusté"
+},
+"D32":{
+"k":"n",
+"n":1
+},
+"E32":{
+"k":"e",
+"n":1
+},
+"A33":{
+"f":"=B33&\"|\"&C33&\"|\"&D33"
+},
+"B33":{
+"v":"Excellence"
+},
+"C33":{
+"v":"Sans vétusté"
+},
+"D33":{
+"k":"n",
+"n":1
+},
+"E33":{
+"k":"e",
+"n":1
+},
+"A34":{
+"f":"=B34&\"|\"&C34&\"|\"&D34"
+},
+"B34":{
+"v":"Excellence"
+},
+"C34":{
+"v":"Sans vétusté"
+},
+"D34":{
+"k":"n",
+"n":1
+},
+"E34":{
+"k":"e",
+"n":1
+},
+"A35":{
+"f":"=B35&\"|\"&C35&\"|\"&D35"
+},
+"B35":{
+"v":"Excellence"
+},
+"C35":{
+"v":"Plafond VRADE"
+},
+"D35":{
+"k":"n",
+"n":1
+},
+"E35":{
+"k":"e",
+"n":1
+},
+"A36":{
+"f":"=B36&\"|\"&C36&\"|\"&D36"
+},
+"B36":{
+"v":"Excellence"
+},
+"C36":{
+"v":"Plafond VRADE"
+},
+"D36":{
+"k":"n",
+"n":1
+},
+"E36":{
+"k":"e",
+"n":1
+},
+"A37":{
+"f":"=B37&\"|\"&C37&\"|\"&D37"
+},
+"B37":{
+"v":"Excellence"
+},
+"C37":{
+"v":"Plafond VRADE"
+},
+"D37":{
+"k":"n",
+"n":1
+},
+"E37":{
+"k":"e",
+"n":1
+},
+"A38":{
+"f":"=B38&\"|\"&C38&\"|\"&D38"
+},
+"B38":{
+"v":"Excellence"
+},
+"C38":{
+"v":"Véhicule de remplacement (15 j)"
+},
+"D38":{
+"k":"n",
+"n":1
+},
+"E38":{
+"k":"e",
+"n":1
+},
+"A39":{
+"f":"=B39&\"|\"&C39&\"|\"&D39"
+},
+"B39":{
+"v":"Excellence"
+},
+"C39":{
+"v":"Véhicule de remplacement (15 j)"
+},
+"D39":{
+"k":"n",
+"n":1
+},
+"E39":{
+"k":"e",
+"n":1
+},
+"A40":{
+"f":"=B40&\"|\"&C40&\"|\"&D40"
+},
+"B40":{
+"v":"Excellence"
+},
+"C40":{
+"v":"Véhicule de remplacement (15 j)"
+},
+"D40":{
+"k":"n",
+"n":1
+},
+"E40":{
+"k":"e",
+"n":1
+}
+}
+},
+"Coefficients véhicule":{
+"h":1,
+"r":5,
+"c":2,
+"tot":[],
+"cells":{
+"A1":{
+"v":"TYPE DE VÉHICULE"
+},
+"B1":{
+"v":"COEFFICIENT"
+},
+"A2":{
+"v":"Véhicule standard"
+},
+"B2":{
+"k":"n",
+"n":1
+},
+"A3":{
+"v":"4x4, supercar (3 000 cm³ ou plus, ou plus de 55 000 € à neuf), utilitaire PTAC > 2,3 T"
+},
+"B3":{
+"k":"n",
+"n":1
+},
+"A4":{
+"v":"Valeur à neuf entre 100 000 et 180 000 € TTC"
+},
+"B4":{
+"k":"n",
+"n":1
+},
+"A5":{
+"v":"Jaguar et Land Rover"
+},
+"B5":{
+"k":"n",
+"n":1
+}
+}
+},
+"Lancement":{
+"h":1,
+"r":3,
+"c":2,
+"tot":[],
+"cells":{
+"A1":{
+"v":"PARAMÈTRE"
+},
+"B1":{
+"v":"VALEUR"
+},
+"A2":{
+"v":"Frais de lancement (mois 1)"
+},
+"B2":{
+"k":"e",
+"n":1
+},
+"A3":{
+"v":"Trésorerie de départ (capital)"
+},
+"B3":{
+"k":"e",
+"n":1
+}
+}
+},
+"Calculs intermédiaires":{
+"h":1,
+"r":5,
+"c":2,
+"tot":[],
+"cells":{
+"A1":{
+"v":"LIGNE"
+},
+"B1":{
+"v":"VALEUR"
+},
+"A2":{
+"v":"Coût mensuel d'un commercial moyen (hors commissions garanties et financement)"
+},
+"B2":{
+"f":"=(Commerciaux::C2+Barème commerciaux CDI::D8)×Commerciaux::C3+Commerciaux::F2+Commerciaux::G2+Commerciaux::H2×Commerciaux::D3+Coûts unitaires::B2",
+"k":"e"
+},
+"A3":{
+"v":"Coût variable par vente"
+},
+"B3":{
+"f":"=Garanties mois type::D9+(Garanties mois type::H9+Financement::B2×Financement::B4)×Commerciaux::C3+Coûts unitaires::B3×Coûts unitaires::B4+Coûts unitaires::B5+Lavage::B2×(Lavage::B20+Lavage::B4×Lavage::B5)",
+"k":"e"
+},
+"A4":{
+"v":"Chiffre d'affaires HT par vente"
+},
+"B4":{
+"f":"=Exemple vente::B5+Garanties mois type::E9+Financement::B2×Financement::B3÷(1+Paramètres ventes CDI::B1)+Lavage::B2×Lavage::B3÷(1+Paramètres ventes CDI::B1)",
+"k":"e"
+},
+"A5":{
+"v":"Contrôle des garanties"
+},
+"B5":{
+"f":"=Coûts Opteven retenus::B7"
+}
+}
+},
+"Voiture societe 2P":{
+"h":1,
+"r":5,
+"c":2,
+"tot":[],
+"cells":{
+"A1":{
+"v":"PARAMÈTRE"
+},
+"B1":{
+"v":"VALEUR"
+},
+"A2":{
+"v":"Prix total"
+},
+"B2":{
+"k":"e",
+"n":1
+},
+"A3":{
+"v":"Mensualité "
+},
+"B3":{
+"f":"=B2÷5÷12",
+"k":"e"
+},
+"A4":{
+"v":"Assurance"
+},
+"B4":{
+"k":"e",
+"n":1
+},
+"A5":{
+"v":"Carburant "
+},
+"B5":{
+"k":"e",
+"n":1
+}
+}
+},
+"Voiture societe Cadre":{
+"h":1,
+"r":5,
+"c":2,
+"tot":[],
+"cells":{
+"A1":{
+"v":"PARAMÈTRE"
+},
+"B1":{
+"v":"VALEUR"
+},
+"A2":{
+"v":"Prix total"
+},
+"B2":{
+"k":"e",
+"n":1
+},
+"A3":{
+"v":"Mensualité "
+},
+"B3":{
+"f":"=B2÷5÷12",
+"k":"e"
+},
+"A4":{
+"v":"Assurance"
+},
+"B4":{
+"k":"e",
+"n":1
+},
+"A5":{
+"v":"Carburant "
+},
+"B5":{
+"k":"e",
+"n":1
+}
+}
+},
+"Barème INDÉPENDANTS":{
+"h":1,
+"r":11,
+"c":4,
+"tot":[
+8
+],
+"cells":{
+"A1":{
+"v":"DEBUT"
+},
+"B1":{
+"v":"FIN"
+},
+"C1":{
+"v":"% POUR LE COMMERCIAL BRUT"
+},
+"D1":{
+"v":"COM COMMERCIAL"
+},
+"A2":{
+"k":"e",
+"n":1
+},
+"B2":{
+"k":"e",
+"n":1
+},
+"C2":{
+"k":"p",
+"n":1
+},
+"D2":{
+"f":"=MAX(0;MIN($D$9;B2)-A2)×C2",
+"k":"e"
+},
+"A3":{
+"f":"=B2+0,01",
+"k":"e"
+},
+"B3":{
+"k":"e",
+"n":1
+},
+"C3":{
+"k":"p",
+"n":1
+},
+"D3":{
+"f":"=MAX(0;MIN($D$9;B3)-A3)×C3",
+"k":"e"
+},
+"A4":{
+"f":"=B3+0,01",
+"k":"e"
+},
+"B4":{
+"k":"e",
+"n":1
+},
+"C4":{
+"k":"p",
+"n":1
+},
+"D4":{
+"f":"=MAX(0;MIN($D$9;B4)-A4)×C4",
+"k":"e"
+},
+"A5":{
+"f":"=B4+0,01",
+"k":"e"
+},
+"B5":{
+"k":"e",
+"n":1
+},
+"C5":{
+"k":"p",
+"n":1
+},
+"D5":{
+"f":"=MAX(0;MIN($D$9;B5)-A5)×C5",
+"k":"e"
+},
+"A6":{
+"f":"=B5+0,01",
+"k":"e"
+},
+"B6":{
+"k":"e",
+"n":1
+},
+"C6":{
+"k":"p",
+"n":1
+},
+"D6":{
+"f":"=MAX(0;MIN($D$9;B6)-A6)×C6",
+"k":"e"
+},
+"A7":{
+"f":"=B6+0,01",
+"k":"e"
+},
+"B7":{
+"v":"ET PLUS"
+},
+"C7":{
+"k":"p",
+"n":1
+},
+"D7":{
+"f":"=MAX(0;MIN($D$9;B7)-A7)×C7",
+"k":"e"
+},
+"A8":{
+"v":"COM COMMERCIAL AU BARÈME (commercial moyen)"
+},
+"D8":{
+"f":"=SOMME(D2:D7)",
+"k":"e"
+},
+"A9":{
+"v":"Commission HT mensuelle d'un commercial moyen"
+},
+"D9":{
+"f":"=Paramètres INDÉ::B2×Exemple vente::B5",
+"k":"e"
+},
+"A10":{
+"v":"Taux moyen au barème"
+},
+"D10":{
+"f":"=SI(D9=0;0;D8÷D9)",
+"k":"p"
+},
+"A11":{
+"v":"Commission brute totale d'un commercial moyen"
+},
+"D11":{
+"k":"e",
+"n":1
+}
+}
+},
+"INDEPENDANTS":{
+"h":1,
+"r":3,
+"c":6,
+"tot":[],
+"cells":{
+"A1":{
+"v":"NOMBRE COMMERCIAUX"
+},
+"B1":{
+"v":"% POUR LE SALES HT"
+},
+"C1":{
+"v":"C.A MENS TOTAL HT"
+},
+"D1":{
+"v":"PART COMMERCIAL HT"
+},
+"E1":{
+"v":"PART SOCIÉTÉ HT"
+},
+"F1":{
+"v":"C.A ANNUEL HT"
+},
+"A2":{
+"k":"n",
+"n":1
+},
+"B2":{
+"f":"=SI(C2=0;0;D2÷C2)",
+"k":"p"
+},
+"C2":{
+"f":"=Paramètres INDÉ::B3×Exemple vente::B5",
+"k":"e"
+},
+"D2":{
+"f":"=A2×Barème INDÉPENDANTS::D8",
+"k":"e"
+},
+"E2":{
+"f":"=C2-D2",
+"k":"e"
+},
+"F2":{
+"f":"=C2×12",
+"k":"e"
+},
+"A3":{
+"v":"C.A MOYEN HT (par commercial)"
+},
+"B3":{
+"f":"=Barème INDÉPENDANTS::D8",
+"k":"e"
+}
+}
+},
+"Paramètres INDÉ":{
+"h":0,
+"r":6,
+"c":2,
+"tot":[],
+"cells":{
+"A1":{
+"v":"TVA"
+},
+"B1":{
+"k":"p",
+"n":1
+},
+"A2":{
+"v":"VENTES PAR COMMERCIAL ET PAR MOIS"
+},
+"B2":{
+"k":"n",
+"n":1
+},
+"A3":{
+"v":"NOMBRE DE VENTES TOTAL / MOIS"
+},
+"B3":{
+"f":"=INDEPENDANTS::A2×B2",
+"k":"n"
+},
+"A4":{
+"v":"PANIER MOYEN : COMMISSION HT PAR VENTE"
+},
+"B4":{
+"f":"=Exemple vente::B5",
+"k":"e"
+},
+"A5":{
+"v":"C.A HT"
+},
+"B5":{
+"f":"=B4×B2",
+"k":"e"
+},
+"A6":{
+"v":"C.A TTC"
+},
+"B6":{
+"f":"=Exemple vente::B3×B2",
+"k":"e"
+}
+}
+}
+}

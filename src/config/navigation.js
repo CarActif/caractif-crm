@@ -1,6 +1,6 @@
 // src/config/navigation.js
 
-import { MessageSquare, Home, List, Kanban, PlusCircle, Receipt, ShieldCheck, Target, Users, Car, Inbox, Briefcase, FileUser, Settings, ClipboardCheck, BarChart3, Archive, Shield, UserCog, CalendarDays, Calculator, Contact, PhoneCall, LayoutDashboard, Bot } from "lucide-react";
+import { MessageSquare, Home, List, Kanban, PlusCircle, Receipt, ShieldCheck, Target, Users, Car, Inbox, Briefcase, FileUser, Settings, ClipboardCheck, BarChart3, Archive, Shield, UserCog, CalendarDays, Calculator, Contact, PhoneCall, LayoutDashboard, Bot, Gauge } from "lucide-react";
 
 export const NAV_ITEMS = [
   { key: "dashboard",   label: "Dashboard",     path: "/dashboard",   icon: Home, exact: true },
@@ -37,6 +37,7 @@ export const GERANT_NAV_ITEMS = [
   { key: "gerant-leads", label: "Demandes du site", path: "/gerant/leads", icon: Inbox, groupe: "Mandats" },
   { key: "gerant-archive", label: "Archive", path: "/gerant/archive", icon: Archive, groupe: "Mandats" },
   { key: "gerant-finance",   label: "Suivi financier", path: "/gerant/finance", icon: Receipt, groupe: "Finance" },
+  { key: "gerant-pilotage", label: "Pilotage financier", path: "/gerant/pilotage", icon: Gauge, groupe: "Finance" },
   { key: "gerant-commerciaux", label: "Commerciaux", path: "/gerant/commerciaux", icon: Users, groupe: "Équipe" },
   { key: "gerant-annuaire", label: "Annuaire de l'équipe", path: "/admin/equipe", icon: Contact, groupe: "Équipe" },
   { key: "gerant-postes", label: "Postes à pourvoir", path: "/gerant/postes", icon: Briefcase, groupe: "Équipe" },

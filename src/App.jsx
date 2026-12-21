@@ -13,7 +13,7 @@ import { CurrentAgentProvider } from "./context/CurrentAgentContext";
 import { useTheme, chargerThemeCompte } from "@/lib/theme";
 import { useCurrentAgent } from "@/context/CurrentAgentContext";
 
-const { Dashboard, AddVehicle, VehicleList, EditVehicle, VehicleDetail, DefinirMotDePasse, Estimation, Contact: ContactPage, ContactCreate: ContactCreatePage, ContactEdit: ContactEditPage, Facturation: FacturationPage, Leads, Messagerie, Agenda, Kpi, BilanJour, KpiBilans, Archive: ArchivePage, Garanties, Prospection, ChefEquipe, MesCommerciaux, MonDossier, GerantDashboard, GerantFinance, GerantCommerciaux, FicheAgent, Parametres, Assistants, GerantObjectifs, GerantMandats, GerantLeads, GerantPostes, GerantCandidatures, AdminDashboard, AdminEquipe, AdminDossiers, DossierSalarie, AdminIK, AdminAbsences, AdminModeles } = P;
+const { Dashboard, AddVehicle, VehicleList, EditVehicle, VehicleDetail, DefinirMotDePasse, Estimation, Contact: ContactPage, ContactCreate: ContactCreatePage, ContactEdit: ContactEditPage, Facturation: FacturationPage, Leads, Messagerie, Agenda, Kpi, BilanJour, KpiBilans, Archive: ArchivePage, Garanties, Prospection, ChefEquipe, MesCommerciaux, MonDossier, GerantDashboard, GerantFinance, Pilotage, GerantCommerciaux, FicheAgent, Parametres, Assistants, GerantObjectifs, GerantMandats, GerantLeads, GerantPostes, GerantCandidatures, AdminDashboard, AdminEquipe, AdminDossiers, DossierSalarie, AdminIK, AdminAbsences, AdminModeles } = P;
 
 /** L'Admin et RH arrive directement dans son espace, les autres sur le dashboard habituel. */
 function DashboardParRole() {
@@ -79,6 +79,7 @@ function AppWrapper() {
                 <Route path="/gerant/candidatures" element={<ProtectedRoute role="gerant"><GerantCandidatures /></ProtectedRoute>} />
                 <Route path="/gerant/mandats" element={<ProtectedRoute role="gerant"><GerantMandats /></ProtectedRoute>} />
                 <Route path="/gerant/finance" element={<ProtectedRoute role="gerant"><GerantFinance /></ProtectedRoute>} />
+                <Route path="/gerant/pilotage" element={<ProtectedRoute role="gerant"><Pilotage /></ProtectedRoute>} />
                 <Route path="/gerant/commerciaux" element={<ProtectedRoute role="gerant"><GerantCommerciaux /></ProtectedRoute>} />
                 <Route path="/gerant/equipe/:id" element={<ProtectedRoute role="gerant"><FicheAgent /></ProtectedRoute>} />
                 <Route path="/gerant/parametres" element={<ProtectedRoute role="gerant"><Parametres /></ProtectedRoute>} />
