@@ -1703,3 +1703,26 @@ html[data-apparence="graphite"] .app-shell.sombre :is(.glass-btn-primary,.btn-pr
 .app-shell.sombre .menu-cat:hover { background: rgba(255,255,255,.08); }
 html[data-apparence="graphite"] .app-shell.sombre .menu-cat, html[data-apparence="graphite"] .app-shell.sombre .menu-cat-mobile, html[data-apparence="graphite"] .app-shell.sombre .menu-cat-bureau { color: #a1a1aa; }
 html[data-apparence="graphite"] .app-shell.sombre .menu-cat-actif { color: #fff; }
+
+/* Page Estimation */
+.est-track { position: relative; height: 10px; border-radius: 999px; background: rgba(100,116,139,.22); margin: 28px 6px 0; }
+.est-plage { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: rgba(100,116,139,.45); }
+.est-mark { position: absolute; top: -5px; width: 4px; height: 20px; border-radius: 2px; transform: translateX(-50%); }
+.est-mark span { position: absolute; font-size: 11px; font-weight: 600; white-space: nowrap; left: 50%; transform: translateX(-50%); }
+.est-mark-moy { background: #7c3aed; }
+.est-mark-moy span { top: 24px; color: #7c3aed; }
+.est-mark-prix { background: #0f172a; }
+.est-mark-prix span { bottom: 24px; color: #0f172a; }
+.est-stat { padding: 10px 12px; border-radius: 14px; background: rgba(100,116,139,.08); }
+.est-ligne-base { background: rgba(124,58,237,.07); border-radius: 12px; }
+.app-shell.sombre .est-track { background: rgba(255,255,255,.14); }
+.app-shell.sombre .est-plage { background: rgba(255,255,255,.28); }
+.app-shell.sombre .est-mark-prix { background: #fff; }
+.app-shell.sombre .est-mark-prix span { color: #fff; }
+.app-shell.sombre .est-mark-moy { background: #c4a5ff; }
+.app-shell.sombre .est-mark-moy span { color: #d9c4ff; }
+.app-shell.sombre .est-stat { background: rgba(255,255,255,.07); }
+.app-shell.sombre .est-ligne-base { background: rgba(196,165,255,.12); }
+.est-suppr { display: inline-grid; place-items: center; height: 36px; width: 36px; flex: none; padding: 0; border-radius: 999px; border: 1px solid rgba(220,38,38,.35); color: #dc2626; background: rgba(220,38,38,.08); cursor: pointer; }
+.est-suppr:hover { background: rgba(220,38,38,.18); }
+.app-shell.sombre .est-suppr { color: #fca5a5; border-color: rgba(252,165,165,.4); background: rgba(252,165,165,.1); }
