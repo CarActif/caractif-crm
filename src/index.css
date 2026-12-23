@@ -1726,3 +1726,25 @@ html[data-apparence="graphite"] .app-shell.sombre .menu-cat-actif { color: #fff;
 .est-suppr { display: inline-grid; place-items: center; height: 36px; width: 36px; flex: none; padding: 0; border-radius: 999px; border: 1px solid rgba(220,38,38,.35); color: #dc2626; background: rgba(220,38,38,.08); cursor: pointer; }
 .est-suppr:hover { background: rgba(220,38,38,.18); }
 .app-shell.sombre .est-suppr { color: #fca5a5; border-color: rgba(252,165,165,.4); background: rgba(252,165,165,.1); }
+
+/* Estimation : étapes, messages, feuille imprimable */
+.est-etape { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 6px 8px; border-radius: 14px; border: 1px solid rgba(100,116,139,.25); background: rgba(100,116,139,.06); cursor: pointer; font-size: 13px; font-weight: 600; }
+.est-etape-num { display: inline-grid; place-items: center; height: 22px; width: 22px; border-radius: 999px; background: rgba(100,116,139,.25); font-size: 12px; flex: none; }
+.est-etape-actif { background: rgba(124,58,237,.14); border-color: rgba(124,58,237,.5); }
+.est-etape-actif .est-etape-num { background: #7c3aed; color: #fff; }
+@media (max-width: 640px) { .est-etape-nom { display: none; } .est-etape-actif .est-etape-nom { display: inline; font-size: 12px; } .est-etape-actif { grid-column: span 1; } }
+.est-msg-ok { background: rgba(16,185,129,.14); border: 1px solid rgba(16,185,129,.4); }
+.est-msg-err { background: rgba(239,68,68,.12); border: 1px solid rgba(239,68,68,.4); }
+.avis-print { display: none; }
+@media print {
+  #root { display: none !important; }
+  .avis-print { display: block !important; width: 100%; padding: 24px; color: #111; background: #fff; font-size: 12px; }
+  body { background: #fff !important; }
+  .avis-print h1 { font-size: 22px; margin: 0 0 4px; }
+  .avis-print h2 { font-size: 14px; margin: 18px 0 6px; }
+  .avis-print-sous { color: #555; margin: 0 0 14px; }
+  .avis-print-tab { width: 100%; border-collapse: collapse; }
+  .avis-print-tab th, .avis-print-tab td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; }
+  .avis-print ul { padding-left: 18px; }
+  .avis-print-note { margin-top: 18px; color: #555; font-size: 11px; }
+}
