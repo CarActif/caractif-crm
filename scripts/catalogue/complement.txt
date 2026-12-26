@@ -1,0 +1,1329 @@
+# Complément des modèles courants. Chaque moteur est recoupé par construire.py avant d'être gardé.
+# @Marque|Modèle   !années:finitions   années;carburant;moteur;boîtes(M/A)
+@Peugeot|108
+!2014-2021:Access,Active,Style,Allure,Collection,Top!
+2014-2021;E;1.0 VTi 68;MA
+2014-2018;E;1.2 PureTech 82;M
+2018-2021;E;1.0 VTi 72;MA
+@Peugeot|208
+!2012-2019:Access,Like,Active,Style,Signature,Allure,Féline,GT Line,GTi,Active Business
+!2019-2026:Like,Style,Active,Active Pack,Allure,Allure Pack,GT Line,GT,Active Business
+2015-2019;D;1.6 BlueHDi 75;M
+2015-2019;D;1.6 BlueHDi 100;M
+2015-2018;D;1.6 BlueHDi 120;M
+2018-2023;D;1.5 BlueHDi 100;M
+2012-2019;E;1.0 PureTech 68;M
+2012-2019;E;1.2 PureTech 82;MA
+2015-2019;E;1.2 PureTech 110;MA
+2015-2018;E;1.6 THP 208;M
+2019-2024;E;1.2 PureTech 75;M
+2019-2024;E;1.2 PureTech 100;MA
+2019-2024;E;1.2 PureTech 130;A
+2023-2026;H;1.2 Hybrid 100;A
+2023-2026;H;1.2 Hybrid 136;A
+2019-2026;L;e-208 136;A
+2023-2026;L;e-208 156;A
+@Peugeot|2008
+!2013-2019:Access,Active,Style,Allure,Féline,Crossway,GT Line,Active Business
+!2019-2026:Active,Active Pack,Allure,Allure Pack,GT Line,GT,Active Business
+2015-2018;D;1.6 BlueHDi 75;M
+2015-2018;D;1.6 BlueHDi 100;M
+2015-2018;D;1.6 BlueHDi 120;MA
+2018-2020;D;1.5 BlueHDi 100;M
+2019-2023;D;1.5 BlueHDi 130;A
+2020-2023;D;1.5 BlueHDi 110;M
+2013-2019;E;1.2 PureTech 82;M
+2014-2019;E;1.2 PureTech 110;MA
+2014-2019;E;1.2 PureTech 130;M
+2019-2024;E;1.2 PureTech 100;M
+2019-2024;E;1.2 PureTech 130;MA
+2019-2022;E;1.2 PureTech 155;A
+2023-2026;H;1.2 Hybrid 136;A
+2020-2026;L;e-2008 136;A
+2023-2026;L;e-2008 156;A
+@Peugeot|308
+!2007-2013:Access,Active,Allure,Féline,Confort,Premium,Sport,GT,GTi,Business
+!2013-2021:Access,Active,Style,Allure,Féline,GT Line,GT,GTi,Active Business,Allure Business,Tech Edition
+!2021-2026:Active,Active Pack,Style,Allure,Allure Pack,GT,GT Pack,GT Exclusive
+2014-2018;D;1.6 BlueHDi 100;M
+2014-2018;D;1.6 BlueHDi 120;MA
+2014-2018;D;2.0 BlueHDi 150;MA
+2014-2021;D;2.0 BlueHDi 180;A
+2018-2021;D;1.5 BlueHDi 100;M
+2017-2025;D;1.5 BlueHDi 130;MA
+2014-2023;E;1.2 PureTech 110;M
+2014-2025;E;1.2 PureTech 130;MA
+2014-2018;E;1.6 THP 205;M
+2018-2021;E;1.6 PureTech 225;A
+2015-2020;E;1.6 THP 270;M
+2017-2021;E;1.6 PureTech 263;M
+2021-2025;R;1.6 Hybrid 180;A
+2021-2025;R;1.6 Hybrid 225;A
+2023-2026;H;1.2 Hybrid 136;A
+2023-2026;L;e-308 156;A
+@Peugeot|3008
+!2009-2016:Access,Confort,Premium,Active,Style,Allure,Féline,Crossway,Active Business
+!2016-2024:Access,Active,Active Business,Allure,Allure Business,GT Line,GT,Crossway,Active Pack,Allure Pack,GT Pack
+!2024-2026:Allure,GT
+2014-2018;D;1.6 BlueHDi 120;MA
+2016-2018;D;1.6 BlueHDi 100;M
+2014-2018;D;2.0 BlueHDi 150;MA
+2016-2020;D;2.0 BlueHDi 180;A
+2017-2024;D;1.5 BlueHDi 130;MA
+2014-2024;E;1.2 PureTech 130;MA
+2016-2018;E;1.6 THP 165;A
+2018-2021;E;1.6 PureTech 180;A
+2019-2024;R;1.6 Hybrid 225;A
+2019-2024;R;1.6 Hybrid4 300;A
+2021-2024;R;1.6 Hybrid 180;A
+2023-2026;H;1.2 Hybrid 136;A
+2024-2026;L;e-3008 210;A
+@Peugeot|5008
+!2009-2017:Access,Confort,Premium,Active,Style,Allure,Féline,Active Business
+!2017-2024:Access,Active,Active Business,Allure,Allure Business,GT Line,GT,Crossway,Active Pack,Allure Pack,GT Pack
+!2024-2026:Allure,GT
+2014-2018;D;1.6 BlueHDi 120;MA
+2014-2018;D;2.0 BlueHDi 150;MA
+2017-2021;D;2.0 BlueHDi 180;A
+2017-2024;D;1.5 BlueHDi 130;MA
+2014-2024;E;1.2 PureTech 130;MA
+2016-2018;E;1.6 THP 165;A
+2018-2021;E;1.6 PureTech 180;A
+2023-2026;H;1.2 Hybrid 136;A
+@Peugeot|508
+!2010-2018:Access,Active,Style,Allure,Féline,GT,RXH,Active Business
+!2018-2025:Active,Active Business,Allure,Allure Business,GT Line,GT,First Edition,PSE
+2014-2018;D;1.6 BlueHDi 120;MA
+2014-2018;D;2.0 BlueHDi 150;M
+2014-2018;D;2.0 BlueHDi 180;A
+2018-2023;D;1.5 BlueHDi 130;MA
+2018-2021;D;2.0 BlueHDi 160;A
+2014-2018;E;1.6 THP 165;A
+2018-2023;E;1.6 PureTech 180;A
+2018-2021;E;1.6 PureTech 225;A
+2019-2024;E;1.2 PureTech 130;A
+2019-2024;R;1.6 Hybrid 225;A
+2021-2024;R;1.6 Hybrid4 360;A
+@Peugeot|Rifter
+!2018-2026:Active,Allure,GT Line,GT
+2018-2019;D;1.6 BlueHDi 100;M
+2018-2026;D;1.5 BlueHDi 100;M
+2018-2026;D;1.5 BlueHDi 130;MA
+2018-2023;E;1.2 PureTech 110;M
+2019-2023;E;1.2 PureTech 130;A
+@Citroën|C1
+!2014-2022:Live,Feel,Shine,Airscape,Urban Ride
+2014-2022;E;1.0 VTi 68;MA
+2014-2018;E;1.2 PureTech 82;M
+2018-2022;E;1.0 VTi 72;M
+@Citroën|C3
+!2009-2016:Attraction,Confort,Collection,Exclusive,Feel Edition,Business,Live,Feel,Shine
+!2016-2024:Live,Feel,Shine,Graphic,C-Series,Feel Business,You,Origins
+!2024-2026:You,Plus,Max
+2015-2018;D;1.6 BlueHDi 75;M
+2014-2018;D;1.6 BlueHDi 100;M
+2018-2023;D;1.5 BlueHDi 100;M
+2012-2017;E;1.0 PureTech 68;M
+2012-2018;E;1.2 PureTech 82;MA
+2018-2024;E;1.2 PureTech 83;M
+2014-2024;E;1.2 PureTech 110;MA
+@Citroën|C3 Aircross
+!2017-2024:Live,Feel,Feel Business,Shine,Rip Curl,C-Series,Shine Pack
+!2024-2026:You,Plus,Max
+2017-2018;D;1.6 BlueHDi 100;M
+2017-2018;D;1.6 BlueHDi 120;M
+2018-2020;D;1.5 BlueHDi 100;M
+2020-2024;D;1.5 BlueHDi 110;M
+2018-2024;D;1.5 BlueHDi 120;A
+2017-2019;E;1.2 PureTech 82;M
+2017-2024;E;1.2 PureTech 110;MA
+2017-2024;E;1.2 PureTech 130;MA
+@Citroën|C4 Cactus
+!2014-2018:Start,Live,Feel,Shine,Rip Curl,Feel Business
+!2018-2020:Live,Feel,Shine,Feel Business,Origins
+2014-2018;D;1.6 BlueHDi 100;M
+2018-2020;D;1.5 BlueHDi 100;M
+2018-2020;D;1.5 BlueHDi 120;A
+2014-2016;E;1.2 PureTech 75;M
+2014-2018;E;1.2 PureTech 82;MA
+2014-2020;E;1.2 PureTech 110;MA
+2018-2020;E;1.2 PureTech 130;M
+@Citroën|C4
+!2004-2010:Attraction,Pack,Pack Ambiance,Exclusive,Collection,VTR,VTS
+!2010-2018:Attraction,Confort,Collection,Exclusive,Live,Feel,Shine,Business,Feel Edition
+!2020-2026:Live,Live Pack,Feel,Feel Pack,Shine,Shine Pack,C-Series,Plus,Max,You
+2014-2018;D;1.6 BlueHDi 100;M
+2014-2018;D;1.6 BlueHDi 120;MA
+2020-2024;D;1.5 BlueHDi 110;M
+2020-2024;D;1.5 BlueHDi 130;A
+2014-2018;E;1.2 PureTech 110;M
+2014-2024;E;1.2 PureTech 130;MA
+2020-2024;E;1.2 PureTech 100;M
+2020-2023;E;1.2 PureTech 155;A
+2020-2026;L;ë-C4 136;A
+2023-2026;L;ë-C4 156;A
+2024-2026;H;1.2 Hybrid 136;A
+@Citroën|C4 Picasso
+!2006-2013:Pack,Pack Ambiance,Confort,Exclusive,Collection,Millenium,Business
+!2013-2022:Attraction,Live,Feel,Intensive,Shine,Exclusive,Business,Rip Curl
+2014-2018;D;1.6 BlueHDi 100;M
+2014-2018;D;1.6 BlueHDi 120;MA
+2013-2018;D;2.0 BlueHDi 150;MA
+2014-2018;E;1.2 PureTech 130;MA
+2015-2018;E;1.6 THP 165;A
+@Citroën|C4 SpaceTourer
+!2018-2022:Live,Feel,Shine,Business,Rip Curl
+2018-2022;D;1.5 BlueHDi 130;MA
+2018-2020;D;2.0 BlueHDi 160;A
+2018-2022;E;1.2 PureTech 130;MA
+@Citroën|C5 Aircross
+!2018-2025:Start,Live,Feel,Feel Pack,Shine,Shine Pack,C-Series,Business
+2018-2025;D;1.5 BlueHDi 130;MA
+2018-2021;D;2.0 BlueHDi 180;A
+2018-2025;E;1.2 PureTech 130;MA
+2018-2021;E;1.6 PureTech 180;A
+2020-2025;R;1.6 Hybrid 225;A
+2022-2025;R;1.6 Hybrid 180;A
+2023-2026;H;1.2 Hybrid 136;A
+@Citroën|C5
+!2008-2017:Attraction,Confort,Millenium,Exclusive,Business,CrossTourer,Dynamique
+2015-2017;D;1.6 BlueHDi 120;A
+2015-2017;D;2.0 BlueHDi 150;M
+2015-2017;D;2.0 BlueHDi 180;A
+@Citroën|Berlingo
+!2008-2018:Attraction,Confort,Multispace,Exclusive,Live,Feel,XTR,Shine
+!2018-2026:Live,Feel,Shine,XTR,Plus,Max
+2015-2018;D;1.6 BlueHDi 75;M
+2015-2019;D;1.6 BlueHDi 100;MA
+2015-2018;D;1.6 BlueHDi 120;M
+2018-2026;D;1.5 BlueHDi 100;M
+2018-2026;D;1.5 BlueHDi 130;MA
+2015-2023;E;1.2 PureTech 110;M
+2019-2023;E;1.2 PureTech 130;A
+@Citroën|DS3
+!2009-2016:Chic,So Chic,Sport Chic,Be Chic,Racing,Executive
+2014-2016;D;1.6 BlueHDi 100;M
+2014-2016;D;1.6 BlueHDi 120;M
+2013-2016;E;1.2 PureTech 82;M
+2014-2016;E;1.2 PureTech 110;MA
+@Citroën|DS4
+!2011-2016:Chic,So Chic,Sport Chic,Be Chic,Executive,1955
+2014-2016;D;1.6 BlueHDi 120;MA
+2014-2016;D;2.0 BlueHDi 150;M
+2014-2016;D;2.0 BlueHDi 180;A
+2014-2016;E;1.2 PureTech 130;M
+@Citroën|DS5
+!2011-2016:Chic,So Chic,Sport Chic,Be Chic,Executive,Business,1955
+2014-2016;D;1.6 BlueHDi 120;MA
+2014-2016;D;2.0 BlueHDi 150;M
+2014-2016;D;2.0 BlueHDi 180;A
+@DS|DS 3
+!2016-2019:Chic,So Chic,Sport Chic,Performance,Performance Line,Café Racer,Connected Chic
+2016-2019;D;1.6 BlueHDi 100;M
+2016-2018;D;1.6 BlueHDi 120;M
+2016-2019;E;1.2 PureTech 82;M
+2016-2019;E;1.2 PureTech 110;MA
+2016-2018;E;1.2 PureTech 130;M
+2016-2018;E;1.6 THP 165;M
+2016-2018;E;1.6 THP 208;M
+@DS|DS 3 Crossback
+!2019-2023:Chic,So Chic,Performance Line,Grand Chic,Bastille,Rivoli
+2019-2022;D;1.5 BlueHDi 100;M
+2019-2023;D;1.5 BlueHDi 130;A
+2019-2023;E;1.2 PureTech 100;M
+2019-2023;E;1.2 PureTech 130;A
+2019-2022;E;1.2 PureTech 155;A
+2019-2023;L;E-Tense 136;A
+@DS|DS 4
+!2015-2018:Chic,So Chic,Sport Chic,Performance Line,Connected Chic,Crossback,Executive
+!2021-2026:Bastille,Trocadéro,Performance Line,Rivoli,Cross,Opéra
+2015-2018;D;1.6 BlueHDi 120;MA
+2015-2018;D;2.0 BlueHDi 150;M
+2015-2018;D;2.0 BlueHDi 180;A
+2015-2018;E;1.2 PureTech 130;MA
+2015-2018;E;1.6 THP 165;A
+2021-2025;D;1.5 BlueHDi 130;A
+2021-2024;E;1.2 PureTech 130;A
+2021-2024;E;1.6 PureTech 180;A
+2021-2024;E;1.6 PureTech 225;A
+2021-2026;R;1.6 E-Tense 225;A
+@DS|DS 5
+!2015-2018:Chic,So Chic,Sport Chic,Be Chic,Performance Line,Executive,Prestige
+2015-2018;D;1.6 BlueHDi 120;MA
+2015-2018;D;2.0 BlueHDi 150;M
+2015-2018;D;2.0 BlueHDi 180;A
+2015-2018;E;1.6 THP 165;A
+2015-2018;E;1.6 THP 210;M
+2015-2018;H;2.0 Hybrid 4x4 (diesel) 200;A
+@DS|DS 7 Crossback
+!2017-2026:Chic,So Chic,Performance Line,Grand Chic,Executive,Bastille,Rivoli,Opéra,Louvre,La Première
+2018-2024;D;1.5 BlueHDi 130;MA
+2017-2021;D;2.0 BlueHDi 180;A
+2018-2022;E;1.2 PureTech 130;MA
+2018-2023;E;1.6 PureTech 180;A
+2017-2021;E;1.6 PureTech 225;A
+2019-2026;R;1.6 E-Tense 225;A
+2019-2026;R;1.6 E-Tense 4x4 300;A
+@Renault|Twingo
+!2007-2014:Authentique,Access,Trend,Dynamique,Expression,Purple,Initiale,GT,RS
+!2014-2024:Life,Zen,Intens,Limited,E-Sport,GT,Signature,Le Coq Sportif
+2014-2020;E;1.0 SCe 70;M
+2014-2024;E;0.9 TCe 90;MA
+2019-2024;E;1.0 SCe 65;M
+2019-2022;E;1.0 SCe 75;M
+2019-2022;E;0.9 TCe 95;MA
+2020-2024;L;E-Tech Electric 82;A
+@Renault|Clio
+!2005-2012:Authentique,Expression,Dynamique,Exception,Privilège,Night&Day,GT,RS,Alizé,TomTom
+!2012-2019:Life,Expression,Zen,Dynamique,Intens,Limited,Business,Trend,Generation,GT Line,GT,RS,Initiale Paris
+!2019-2023:Life,Zen,Business,Intens,Limited,Evolution,Equilibre,Techno,SL Edition One,RS Line,Initiale Paris,E-Tech Engineered
+!2023-2026:Evolution,Equilibre,Techno,Esprit Alpine
+2012-2019;D;1.5 dCi 75;M
+2012-2019;D;1.5 dCi 90;MA
+2015-2019;D;1.5 dCi 110;M
+2019-2021;D;1.5 Blue dCi 85;M
+2019-2021;D;1.5 Blue dCi 115;M
+2020-2024;D;1.5 Blue dCi 100;M
+2012-2019;E;1.2 16V 75;M
+2012-2020;E;0.9 TCe 90;M
+2018-2019;E;0.9 TCe 75;M
+2013-2019;E;1.2 TCe 120;MA
+2019-2021;E;1.0 TCe 100;MA
+2020-2025;E;1.0 TCe 90;MA
+2019-2021;E;1.3 TCe 130;A
+2019-2025;E;1.0 SCe 65;M
+2019-2021;E;1.0 SCe 75;M
+2020-2025;G;1.0 TCe 100 GPL;M
+2020-2022;H;1.6 E-Tech 140;A
+2022-2025;H;1.6 E-Tech 145;A
+@Renault|Captur
+!2013-2019:Life,Zen,Intens,Wave,Red Edition,Business,Initiale Paris,Hypnotic,Helly Hansen,Arizona
+!2019-2026:Life,Zen,Business,Intens,Evolution,Equilibre,Techno,RS Line,Rive Gauche,Esprit Alpine,Initiale Paris
+2013-2019;D;1.5 dCi 90;MA
+2015-2019;D;1.5 dCi 110;M
+2019-2021;D;1.5 Blue dCi 95;M
+2019-2021;D;1.5 Blue dCi 115;MA
+2013-2019;E;0.9 TCe 90;M
+2013-2018;E;1.2 TCe 120;MA
+2018-2020;E;1.3 TCe 130;MA
+2018-2020;E;1.3 TCe 150;A
+2019-2021;E;1.0 TCe 100;M
+2020-2026;E;1.0 TCe 90;M
+2021-2024;E;1.3 TCe 140;MA
+2020-2026;G;1.0 TCe 100 GPL;M
+2021-2024;H;1.6 E-Tech 145;A
+2020-2023;R;1.6 E-Tech 160;A
+@Renault|Megane
+!2002-2008:Authentique,Confort,Expression,Dynamique,Luxe,Privilège,Exception,GT,RS
+!2008-2016:Authentique,Expression,Dynamique,Privilège,Carminat TomTom,Bose,GT Line,GT,RS,Business,Zen,Intens,Limited,Life
+!2015-2024:Life,Zen,Intens,Limited,Business,GT Line,GT,RS,RS Line,Akaju,Bose,Evolution,Equilibre,Techno
+2008-2016;D;1.5 dCi 95;M
+2015-2018;D;1.5 dCi 90;M
+2015-2018;D;1.5 dCi 110;MA
+2015-2018;D;1.6 dCi 130;M
+2016-2018;D;1.6 dCi 165;A
+2018-2021;D;1.5 Blue dCi 95;M
+2018-2023;D;1.5 Blue dCi 115;MA
+2019-2021;D;1.7 Blue dCi 150;A
+2015-2018;E;1.2 TCe 100;M
+2012-2018;E;1.2 TCe 130;MA
+2018-2021;E;1.3 TCe 115;M
+2018-2023;E;1.3 TCe 140;MA
+2018-2021;E;1.3 TCe 160;A
+2015-2018;E;1.6 TCe 205;A
+2020-2023;R;1.6 E-Tech 160;A
+@Renault|Megane E-Tech
+!2022-2026:Equilibre,Evolution,Techno,Iconic,Esprit Alpine
+2022-2026;L;EV40 130;A
+2022-2026;L;EV60 220;A
+@Renault|Scenic
+!2009-2016:Authentique,Expression,Dynamique,Privilège,Carminat TomTom,Bose,Zen,Intens,Jade,Initiale,Business,Limited
+!2016-2023:Life,Zen,Limited,Intens,Bose,Initiale Paris,Business,Black Edition
+!2024-2026:Evolution,Techno,Esprit Alpine,Iconic
+2016-2018;D;1.5 dCi 95;M
+2016-2018;D;1.5 dCi 110;MA
+2016-2018;D;1.6 dCi 130;M
+2016-2018;D;1.6 dCi 160;A
+2018-2021;D;1.7 Blue dCi 120;MA
+2018-2021;D;1.7 Blue dCi 150;MA
+2016-2018;E;1.2 TCe 115;M
+2012-2018;E;1.2 TCe 130;M
+2018-2020;E;1.3 TCe 115;M
+2018-2022;E;1.3 TCe 140;MA
+2018-2020;E;1.3 TCe 160;A
+@Renault|Kadjar
+!2015-2022:Life,Zen,Intens,Business,Graphite,Bose,XMOD,Black Edition,RS Line,Limited,Techno
+2015-2018;D;1.5 dCi 110;MA
+2015-2018;D;1.6 dCi 130;MA
+2018-2022;D;1.5 Blue dCi 115;MA
+2018-2021;D;1.7 Blue dCi 150;M
+2015-2018;E;1.2 TCe 130;MA
+2017-2018;E;1.6 TCe 165;M
+2018-2022;E;1.3 TCe 140;MA
+2018-2022;E;1.3 TCe 160;MA
+@Renault|Talisman
+!2015-2022:Life,Zen,Business,Intens,S-Edition,Initiale Paris,Limited
+2015-2018;D;1.5 dCi 110;MA
+2015-2018;D;1.6 dCi 130;MA
+2015-2018;D;1.6 dCi 160;A
+2018-2020;D;1.7 Blue dCi 120;M
+2018-2020;D;1.7 Blue dCi 150;MA
+2018-2022;D;2.0 Blue dCi 160;A
+2018-2021;D;2.0 Blue dCi 200;A
+2015-2018;E;1.6 TCe 150;A
+2015-2018;E;1.6 TCe 200;A
+2018-2022;E;1.3 TCe 160;A
+2018-2021;E;1.8 TCe 225;A
+@Renault|Arkana
+!2021-2026:Zen,Business,Intens,RS Line,Evolution,Equilibre,Techno,Esprit Alpine
+2021-2026;E;1.3 TCe 140;A
+2021-2024;E;1.3 TCe 160;A
+2021-2026;H;1.6 E-Tech 145;A
+@Renault|Austral
+!2022-2026:Evolution,Equilibre,Techno,Esprit Alpine,Iconic
+2022-2025;E;1.3 TCe 140;M
+2022-2025;E;1.3 TCe 160;A
+2022-2026;H;1.2 E-Tech 200;A
+@Renault|Zoe
+!2012-2024:Life,Zen,Intens,Exception,Edition One,Business,Bose,Iconic,Equilibre,Evolution
+2012-2024;L;R75 75;A
+2015-2020;L;R90 90;A
+2018-2024;L;R110 110;A
+2019-2024;L;R135 135;A
+@Renault|Kangoo
+!2008-2021:Authentique,Expression,Privilège,Zen,Intens,Extrem,Business,Limited
+!2021-2026:Zen,Intens,Equilibre,Techno,Authentic
+2010-2019;D;1.5 dCi 75;M
+2010-2019;D;1.5 dCi 90;MA
+2010-2019;D;1.5 dCi 110;M
+2019-2021;D;1.5 Blue dCi 80;M
+2019-2026;D;1.5 Blue dCi 95;MA
+2019-2026;D;1.5 Blue dCi 115;M
+2013-2019;E;1.2 TCe 115;M
+2021-2026;E;1.3 TCe 100;M
+2021-2026;E;1.3 TCe 130;MA
+@Dacia|Sandero
+!2008-2012:Ambiance,Lauréate,Prestige,Stepway,Black Line,Blackline
+!2012-2020:Sandero,Ambiance,Lauréate,Prestige,Stepway,Stepway Ambiance,Stepway Prestige,Essentiel,SL Techroad,SL City+
+!2020-2026:Access,Essentiel,Confort,Expression,Journey,Stepway Essentiel,Stepway Confort,Stepway Expression,Stepway Extreme
+2012-2018;D;1.5 dCi 75;M
+2012-2018;D;1.5 dCi 90;MA
+2018-2020;D;1.5 Blue dCi 75;M
+2018-2020;D;1.5 Blue dCi 95;M
+2012-2017;E;1.2 16V 75;M
+2012-2020;E;0.9 TCe 90;MA
+2016-2020;E;1.0 SCe 75;M
+2020-2023;E;1.0 SCe 65;M
+2020-2026;E;1.0 TCe 90;MA
+2019-2020;E;1.0 TCe 100;M
+2021-2026;E;1.0 TCe 110;M
+2020-2026;G;1.0 ECO-G 100 GPL;M
+@Dacia|Duster
+!2010-2017:Duster,Ambiance,Lauréate,Prestige,Prestige Edition,Black Touch,Delsey,Steel
+!2018-2024:Access,Essentiel,Confort,Prestige,Techroad,Adventure,15 ans,Black Collector,Journey,Expression,Extreme
+!2024-2026:Essential,Expression,Journey,Extreme
+2010-2018;D;1.5 dCi 90;M
+2010-2018;D;1.5 dCi 110;MA
+2018-2020;D;1.5 Blue dCi 95;M
+2018-2024;D;1.5 Blue dCi 115;M
+2010-2015;E;1.6 16V 105;M
+2015-2019;E;1.6 SCe 115;M
+2013-2018;E;1.2 TCe 125;M
+2019-2022;E;1.0 TCe 100;M
+2020-2024;E;1.0 TCe 90;M
+2019-2024;E;1.3 TCe 130;M
+2019-2024;E;1.3 TCe 150;MA
+2020-2026;G;1.0 ECO-G 100 GPL;M
+2024-2026;H;1.2 TCe 130;M
+2024-2026;H;1.6 Hybrid 140;A
+@Dacia|Logan MCV
+!2013-2020:Logan,Ambiance,Lauréate,Prestige,Stepway,Essentiel,Silver Line
+2013-2018;D;1.5 dCi 75;M
+2013-2018;D;1.5 dCi 90;MA
+2018-2020;D;1.5 Blue dCi 95;M
+2013-2020;E;0.9 TCe 90;MA
+2013-2016;E;1.2 16V 75;M
+2016-2020;E;1.0 SCe 75;M
+@Dacia|Lodgy
+!2012-2022:Lodgy,Ambiance,Silver Line,Lauréate,Prestige,Stepway,Essentiel,15 ans
+2012-2018;D;1.5 dCi 90;M
+2012-2018;D;1.5 dCi 110;M
+2018-2021;D;1.5 Blue dCi 95;M
+2018-2022;D;1.5 Blue dCi 115;M
+2012-2018;E;1.2 TCe 115;M
+2016-2018;E;1.6 SCe 100;M
+2018-2022;E;1.3 TCe 100;M
+2018-2022;E;1.3 TCe 130;M
+@Dacia|Jogger
+!2022-2026:Essentiel,Confort,Expression,Extreme,Journey,SL Extreme
+2022-2026;E;1.0 TCe 110;M
+2022-2026;G;1.0 ECO-G 100 GPL;M
+2023-2026;H;1.6 Hybrid 140;A
+@Dacia|Spring
+!2021-2026:Confort,Confort Plus,Business,Essential,Expression,Extreme
+2021-2024;L;Electric 45;A
+2023-2026;L;Electric 65;A
+@Volkswagen|Polo
+!2009-2017:Trendline,Confortline,Confortline Business,Carat,Sportline,Style,Match,Lounge,Allstar,BlueMotion,GTI
+!2017-2026:Trendline,Confortline,Confortline Business,Lounge,Carat,R-Line,Style,Life,VW Edition,GTI
+2014-2017;D;1.4 TDI 75;M
+2014-2017;D;1.4 TDI 90;MA
+2017-2021;D;1.6 TDI 80;M
+2017-2021;D;1.6 TDI 95;MA
+2014-2021;E;1.0 MPI 60;M
+2014-2021;E;1.0 MPI 75;M
+2014-2017;E;1.2 TSI 90;MA
+2014-2017;E;1.2 TSI 110;MA
+2017-2026;E;1.0 TSI 95;MA
+2017-2026;E;1.0 TSI 115;MA
+2021-2026;E;1.0 MPI 80;M
+2018-2021;E;1.5 TSI 150;A
+2021-2026;E;1.0 TSI 110;A
+2017-2021;E;2.0 TSI 200;A
+2021-2026;E;2.0 TSI 207;A
+@Volkswagen|Golf
+!2008-2012:Trendline,Confortline,Carat,Sportline,Match,Style,GTD,GTI,R
+!2012-2019:Trendline,Confortline,Confortline Business,Lounge,Cup,Sound,Allstar,Carat,Match,Carat Exclusive,R-Line,GTE,GTD,GTI,R
+!2019-2026:Golf,Life,Life Business,Life Plus,Active,Style,VW Edition,R-Line,GTE,eHybrid,GTD,GTI,R
+2013-2017;D;1.6 TDI 90;M
+2013-2017;D;1.6 TDI 110;MA
+2017-2020;D;1.6 TDI 115;MA
+2012-2020;D;2.0 TDI 150;MA
+2013-2020;D;2.0 TDI 184;MA
+2019-2026;D;2.0 TDI 115;M
+2019-2026;D;2.0 TDI 150;A
+2020-2026;D;2.0 TDI 200;A
+2014-2017;E;1.2 TSI 110;MA
+2014-2018;E;1.4 TSI 125;MA
+2014-2018;E;1.4 TSI 150;MA
+2017-2020;E;1.0 TSI 85;M
+2015-2020;E;1.0 TSI 115;MA
+2017-2022;E;1.0 TSI 110;MA
+2017-2025;E;1.5 TSI 130;MA
+2017-2025;E;1.5 TSI 150;MA
+2013-2017;E;2.0 TSI 220;MA
+2017-2020;E;2.0 TSI 245;MA
+2017-2020;E;2.0 TSI 230;MA
+2020-2024;E;2.0 TSI 300;A
+2014-2020;R;1.4 TSI GTE 204;A
+2020-2024;R;1.4 TSI eHybrid 204;A
+2020-2024;R;1.4 TSI GTE 245;A
+2014-2020;L;e-Golf 136;A
+2020-2024;H;1.0 eTSI 110;A
+2020-2026;H;1.5 eTSI 150;A
+@Volkswagen|Tiguan
+!2007-2016:Trend,Trend & Fun,Sport & Style,Sportline,Carat,Cup,Lounge,Track & Field,R-Line,BlueMotion
+!2016-2024:Trendline,Confortline,Confortline Business,Sound,IQ.Drive,Carat,Carat Exclusive,R-Line,Life,Elegance,Urban Sport
+!2024-2026:Tiguan,Life,Life Plus,VW Edition,Style,R-Line
+2016-2020;D;2.0 TDI 115;M
+2016-2024;D;2.0 TDI 150;MA
+2016-2020;D;2.0 TDI 190;A
+2016-2019;D;2.0 TDI 240;A
+2020-2024;D;2.0 TDI 122;M
+2020-2024;D;2.0 TDI 200;A
+2024-2026;D;2.0 TDI 193;A
+2016-2018;E;1.4 TSI 125;M
+2016-2018;E;1.4 TSI 150;MA
+2018-2024;E;1.5 TSI 130;M
+2018-2024;E;1.5 TSI 150;MA
+2016-2018;E;2.0 TSI 180;A
+2018-2024;E;2.0 TSI 190;A
+2020-2024;R;1.4 TSI eHybrid 245;A
+2024-2026;H;1.5 eTSI 130;A
+2024-2026;H;1.5 eTSI 150;A
+@Volkswagen|T-Roc
+!2017-2026:T-Roc,Lounge,Lounge Business,Carat,Carat Exclusive,Life,Life Plus,Active,Style,VW Edition,R-Line,R
+2017-2021;D;1.6 TDI 115;M
+2017-2025;D;2.0 TDI 150;MA
+2021-2025;D;2.0 TDI 115;M
+2017-2021;E;1.0 TSI 115;M
+2020-2025;E;1.0 TSI 110;M
+2017-2025;E;1.5 TSI 150;MA
+2017-2025;E;2.0 TSI 190;A
+2019-2025;E;2.0 TSI 300;A
+@Volkswagen|T-Cross
+!2019-2026:T-Cross,Lounge,Lounge Business,Carat,Life,Life Plus,Active,Style,VW Edition,R-Line
+2019-2021;D;1.6 TDI 95;MA
+2019-2026;E;1.0 TSI 95;M
+2019-2024;E;1.0 TSI 115;MA
+2020-2023;E;1.0 TSI 110;MA
+2019-2026;E;1.5 TSI 150;A
+@Volkswagen|Touran
+!2010-2015:Trendline,Confortline,Carat,Match,Cup,BlueMotion
+!2015-2024:Trendline,Confortline,Confortline Business,Sound,Carat,IQ.Drive,R-Line
+2015-2018;D;1.6 TDI 110;MA
+2015-2021;D;1.6 TDI 115;MA
+2015-2024;D;2.0 TDI 150;MA
+2015-2020;D;2.0 TDI 190;A
+2020-2024;D;2.0 TDI 122;M
+2015-2018;E;1.2 TSI 110;M
+2015-2018;E;1.4 TSI 150;MA
+2018-2024;E;1.5 TSI 150;MA
+@Volkswagen|Passat
+!2010-2014:Trendline,Confortline,Carat,Highline,BlueMotion
+!2014-2023:Trendline,Confortline,Confortline Business,Carat,Carat Exclusive,R-Line,GTE,Business,Elegance,Alltrack
+!2023-2026:Passat,Business,Elegance,R-Line
+2014-2020;D;1.6 TDI 120;MA
+2014-2024;D;2.0 TDI 150;MA
+2014-2020;D;2.0 TDI 190;MA
+2014-2019;D;2.0 TDI 240;A
+2019-2024;D;2.0 TDI 122;M
+2020-2024;D;2.0 TDI 200;A
+2014-2018;E;1.4 TSI 125;MA
+2014-2018;E;1.4 TSI 150;MA
+2018-2023;E;1.5 TSI 150;MA
+2015-2023;R;1.4 TSI GTE 218;A
+2023-2026;H;1.5 eTSI 150;A
+@Volkswagen|up!
+!2011-2023:Take up!,Move up!,High up!,up!,Beats,Cross,GTI,Black up!,White up!,Active
+2011-2020;E;1.0 60;M
+2011-2020;E;1.0 75;MA
+2016-2019;E;1.0 TSI 90;M
+2018-2023;E;1.0 TSI 115;M
+2020-2023;E;1.0 65;M
+@Audi|A1
+!2010-2018:Attraction,Ambition,Ambiente,Ambition Luxe,S line,Business line,Metropolitan,Active
+!2018-2026:A1,Advanced,Design,Design Luxe,S line,Business line,Edition One,Citycarver
+2014-2018;D;1.4 TDI 90;MA
+2014-2018;D;1.6 TDI 116;MA
+2014-2018;E;1.0 TFSI 95;MA
+2014-2018;E;1.4 TFSI 125;MA
+2014-2018;E;1.4 TFSI 150;MA
+2018-2026;E;1.0 25 TFSI 95;MA
+2018-2021;E;1.0 30 TFSI 116;MA
+2020-2026;E;1.0 30 TFSI 110;MA
+2018-2026;E;1.5 35 TFSI 150;A
+2018-2022;E;2.0 40 TFSI 200;A
+@Audi|A3
+!2008-2012:Attraction,Ambition,Ambiente,S line,Ambition Luxe,Start,Business line
+!2012-2020:Attraction,Ambition,Ambiente,Ambition Luxe,S line,Business line,Design,Design Luxe,Sport,Sport Limited
+!2020-2026:A3,Design,Design Luxe,S line,Business line,Advanced,Business Executive
+2013-2017;D;1.6 TDI 110;MA
+2017-2020;D;1.6 TDI 116;MA
+2012-2020;D;2.0 TDI 150;MA
+2013-2020;D;2.0 TDI 184;MA
+2020-2026;D;2.0 30 TDI 116;MA
+2020-2026;D;2.0 35 TDI 150;A
+2020-2026;D;2.0 40 TDI 200;A
+2013-2018;E;1.2 TFSI 110;MA
+2015-2020;E;1.0 TFSI 115;MA
+2013-2017;E;1.4 TFSI 125;MA
+2013-2017;E;1.4 TFSI 150;MA
+2017-2020;E;1.5 TFSI 150;MA
+2016-2020;E;2.0 TFSI 190;A
+2020-2025;E;1.0 30 TFSI 110;MA
+2020-2026;E;1.5 35 TFSI 150;MA
+2014-2020;R;1.4 TFSI e-tron 204;A
+2020-2024;R;1.4 40 TFSI e 204;A
+2020-2024;R;1.4 45 TFSI e 245;A
+@Audi|A4
+!2007-2015:Attraction,Ambiente,Ambition Luxe,S line,Business line,Advanced Edition,Avus
+!2015-2025:A4,Design,Design Luxe,S line,Business line,Sport,Avus,Business Executive
+2015-2018;D;2.0 TDI 122;MA
+2013-2020;D;2.0 TDI 150;MA
+2013-2020;D;2.0 TDI 190;MA
+2015-2019;D;3.0 TDI 218;A
+2015-2019;D;3.0 TDI 272;A
+2019-2024;D;2.0 35 TDI 163;A
+2019-2021;D;2.0 40 TDI 190;A
+2020-2024;D;2.0 40 TDI 204;A
+2015-2019;E;1.4 TFSI 150;MA
+2015-2019;E;2.0 TFSI 190;MA
+2015-2019;E;2.0 TFSI 252;A
+2019-2024;E;2.0 35 TFSI 150;MA
+@Audi|Q2
+!2016-2026:Q2,Sport,Design,Design Luxe,S line,Business line,Advanced
+2016-2020;D;1.6 TDI 116;MA
+2016-2020;D;2.0 TDI 150;MA
+2016-2020;D;2.0 TDI 190;A
+2020-2025;D;2.0 30 TDI 116;MA
+2020-2025;D;2.0 35 TDI 150;A
+2016-2020;E;1.0 TFSI 116;MA
+2016-2018;E;1.4 TFSI 150;MA
+2017-2020;E;1.5 TFSI 150;MA
+2020-2025;E;1.0 30 TFSI 110;M
+2020-2025;E;1.5 35 TFSI 150;MA
+@Audi|Q3
+!2011-2018:Attraction,Ambiente,Ambition Luxe,S line,Business line,Sport,Midnight Series
+!2018-2026:Q3,Design,Design Luxe,S line,Business line,Advanced
+2014-2018;D;2.0 TDI 120;MA
+2014-2018;D;2.0 TDI 150;MA
+2014-2018;D;2.0 TDI 184;MA
+2018-2025;D;2.0 35 TDI 150;MA
+2018-2021;D;2.0 40 TDI 190;A
+2020-2025;D;2.0 40 TDI 200;A
+2013-2018;E;1.4 TFSI 150;MA
+2014-2018;E;2.0 TFSI 180;A
+2018-2025;E;1.5 35 TFSI 150;MA
+2018-2025;E;2.0 40 TFSI 190;A
+2018-2025;E;2.0 45 TFSI 230;A
+2020-2025;R;1.4 45 TFSI e 245;A
+@Mercedes-Benz|Classe A
+!2004-2012:Classic,Elegance,Avantgarde,Style,Edition
+!2012-2018:Classe A,Intuition,Inspiration,Business,Business Edition,Sensation,Fascination,Kinetic,White Art,Activity,AMG
+!2018-2026:Style Line,Progressive Line,Business Line,AMG Line,Business Line Edition,Edition 1,AMG
+2012-2018;D;1.5 160 d 90;MA
+2012-2018;D;1.5 180 d 109;MA
+2013-2018;D;2.1 200 d 136;MA
+2014-2018;D;2.1 220 d 177;A
+2018-2023;D;1.5 180 d 116;A
+2018-2026;D;2.0 200 d 150;A
+2018-2026;D;2.0 220 d 190;A
+2015-2018;E;1.6 160 102;M
+2012-2018;E;1.6 180 122;MA
+2012-2018;E;1.6 200 156;MA
+2012-2018;E;2.0 250 211;A
+2018-2022;E;1.3 160 109;M
+2018-2026;E;1.3 180 136;MA
+2018-2026;E;1.3 200 163;MA
+2018-2023;E;2.0 250 224;A
+2019-2026;R;1.3 250 e 218;A
+@Mercedes-Benz|Classe B
+!2005-2011:Design,Sport,Classic,Pack Design,Pack Sport
+!2011-2018:Classe B,Design,Classic,Sport,Business,Business Edition,Inspiration,Intuition,Sensation,Fascination,Starlight
+!2018-2026:Style Line,Progressive Line,Business Line,AMG Line,Business Line Edition
+2013-2018;D;1.5 160 d 90;MA
+2011-2018;D;1.5 180 d 109;MA
+2014-2018;D;2.1 200 d 136;MA
+2014-2018;D;2.1 220 d 177;A
+2018-2023;D;1.5 180 d 116;A
+2018-2026;D;2.0 200 d 150;A
+2018-2023;D;2.0 220 d 190;A
+2011-2018;E;1.6 180 122;MA
+2011-2018;E;1.6 200 156;MA
+2018-2026;E;1.3 180 136;A
+2018-2026;E;1.3 200 163;A
+2019-2026;R;1.3 250 e 218;A
+@Mercedes-Benz|CLA
+!2013-2019:CLA,Inspiration,Intuition,Business,Business Edition,Sensation,Fascination,White Art,Launch Edition,AMG
+!2019-2025:Progressive Line,Business Line,AMG Line,Edition 1,AMG
+2013-2019;D;1.5 180 d 109;MA
+2013-2019;D;2.1 200 d 136;MA
+2014-2019;D;2.1 220 d 177;A
+2019-2023;D;1.5 180 d 116;A
+2019-2025;D;2.0 200 d 150;A
+2019-2025;D;2.0 220 d 190;A
+2013-2019;E;1.6 180 122;MA
+2013-2019;E;1.6 200 156;MA
+2019-2025;E;1.3 180 136;MA
+2019-2025;E;1.3 200 163;MA
+2020-2025;R;1.3 250 e 218;A
+@Mercedes-Benz|GLA
+!2014-2020:GLA,Inspiration,Intuition,Business,Business Edition,Sensation,Fascination,White Art,Activity Edition,Starlight,AMG
+!2020-2026:Progressive Line,Business Line,AMG Line,AMG
+2014-2019;D;1.5 180 d 109;MA
+2014-2019;D;2.1 200 d 136;MA
+2014-2019;D;2.1 220 d 177;A
+2020-2023;D;2.0 180 d 116;A
+2020-2026;D;2.0 200 d 150;A
+2020-2026;D;2.0 220 d 190;A
+2015-2019;E;1.6 180 122;MA
+2014-2019;E;1.6 200 156;MA
+2020-2026;E;1.3 200 163;A
+2020-2026;R;1.3 250 e 218;A
+@Mercedes-Benz|Classe C
+!2007-2014:Classic,Elegance,Avantgarde,Business,Avantgarde Executive,AMG
+!2014-2021:Classe C,Executive,Business,Business Executive,Sportline,Fascination,Avantgarde Line,AMG Line,AMG
+!2021-2026:Avantgarde Line,Business Line,AMG Line,AMG
+2014-2018;D;1.6 180 d 116;MA
+2014-2018;D;1.6 200 d 136;MA
+2014-2018;D;2.1 220 d 170;MA
+2014-2018;D;2.1 250 d 204;A
+2018-2021;D;1.6 180 d 122;MA
+2018-2021;D;2.0 200 d 150;A
+2018-2021;D;2.0 220 d 194;A
+2021-2026;D;2.0 200 d 163;A
+2021-2026;D;2.0 220 d 200;A
+2014-2021;E;1.6 180 156;MA
+2014-2018;E;2.0 200 184;MA
+2018-2021;E;1.5 200 184;A
+2021-2026;E;1.5 180 170;A
+2021-2026;E;1.5 200 204;A
+@BMW|Série 1
+!2004-2011:Première,Confort,Luxe,Sport,Sport Design,Edition
+!2011-2019:Série 1,Lounge,Sport,Urban Chic,UrbanChic,M Sport,Executive,Business,Business Design,Edition Sport,M Sport Ultimate
+!2019-2026:Lounge,Edition Sport,Luxury,M Sport,Business Design,Edition M Sport
+2012-2019;D;1.5 116d 116;MA
+2015-2019;D;2.0 118d 150;MA
+2015-2019;D;2.0 120d 190;MA
+2019-2024;D;1.5 116d 116;MA
+2019-2024;D;2.0 118d 150;MA
+2019-2024;D;2.0 120d 190;A
+2015-2019;E;1.5 116i 109;M
+2015-2019;E;1.5 118i 136;MA
+2016-2019;E;2.0 120i 184;MA
+2019-2024;E;1.5 118i 140;MA
+2019-2024;E;1.5 116i 109;MA
+2020-2024;E;2.0 120i 178;A
+@BMW|Série 2 Active Tourer
+!2014-2021:Première,Lounge,Sport,Luxury,M Sport,Business Design,Business
+!2021-2026:Première,Luxury,M Sport,Business Design
+2014-2021;D;1.5 216d 116;MA
+2014-2021;D;2.0 218d 150;MA
+2014-2021;D;2.0 220d 190;A
+2021-2026;D;2.0 218d 150;A
+2015-2021;E;1.5 216i 109;M
+2014-2021;E;1.5 218i 136;MA
+2021-2026;E;1.5 218i 136;A
+2016-2021;R;1.5 225xe 224;A
+@BMW|Série 3
+!2005-2012:Première,Confort,Luxe,Sport,Sport Design,Edition Luxe,Edition Sport,M Sport
+!2012-2019:Série 3,Lounge,Modern,Luxury,Sport,M Sport,Executive,Business,Business Design,Edition Luxury
+!2019-2026:Lounge,Edition Sport,Luxury,M Sport,Business Design
+2012-2019;D;2.0 316d 116;MA
+2015-2019;D;2.0 318d 150;MA
+2015-2019;D;2.0 320d 190;MA
+2019-2026;D;2.0 318d 150;MA
+2019-2026;D;2.0 320d 190;MA
+2015-2019;E;1.5 318i 136;MA
+2015-2019;E;2.0 320i 184;MA
+2020-2026;E;2.0 318i 156;A
+2019-2026;E;2.0 320i 184;A
+2015-2019;R;2.0 330e 252;A
+2019-2026;R;2.0 330e 292;A
+@BMW|X1
+!2009-2015:Première,Confort,Luxe,sDrive Edition,Executive,xLine,Sport,Lounge,M Sport
+!2015-2022:X1,Lounge,Business,Business Design,Sport,xLine,M Sport
+!2022-2026:X1,Première,xLine,M Sport,Business Design
+2015-2022;D;1.5 sDrive16d 116;MA
+2015-2022;D;2.0 sDrive18d 150;MA
+2015-2022;D;2.0 xDrive20d 190;A
+2022-2026;D;2.0 sDrive18d 150;A
+2015-2022;E;1.5 sDrive18i 136;MA
+2015-2022;E;2.0 sDrive20i 192;A
+2022-2026;E;1.5 sDrive18i 136;A
+2020-2022;R;1.5 xDrive25e 220;A
+@Opel|Corsa
+!2006-2014:Essentia,Enjoy,Cosmo,Sport,Graphite,Color Edition,Edition,OPC
+!2014-2019:Essentia,Enjoy,Edition,Play,Design 120 ans,Cosmo,Color Edition,Excite,Black Edition,S,GSi,OPC
+!2019-2026:Corsa,Edition,Edition Business,Elegance,Elegance Business,GS Line,GS,Ultimate
+2014-2018;D;1.3 CDTI 75;M
+2014-2018;D;1.3 CDTI 95;MA
+2019-2023;D;1.5 Diesel 100;M
+2014-2019;E;1.2 70;M
+2014-2019;E;1.4 90;MA
+2014-2019;E;1.4 Turbo 100;M
+2014-2018;E;1.0 Turbo 90;M
+2014-2018;E;1.0 Turbo 115;M
+2019-2024;E;1.2 75;M
+2019-2026;E;1.2 Turbo 100;MA
+2019-2024;E;1.2 Turbo 130;A
+2020-2026;L;Corsa-e 136;A
+@Opel|Astra
+!2009-2015:Essentia,Enjoy,Edition,Cosmo,Sport,Design,GTC,OPC
+!2015-2021:Essentia,Edition,Enjoy,Innovation,Dynamic,Elite,Black Edition,Business Edition,Elegance,GS Line,Ultimate
+!2021-2026:Edition,Elegance,GS Line,GS,Ultimate,Business Edition
+2014-2019;D;1.6 CDTI 95;M
+2014-2019;D;1.6 CDTI 110;M
+2014-2019;D;1.6 CDTI 136;MA
+2019-2021;D;1.5 Diesel 105;M
+2019-2021;D;1.5 Diesel 122;MA
+2021-2025;D;1.5 Diesel 130;MA
+2015-2019;E;1.0 Turbo 105;MA
+2015-2019;E;1.4 Turbo 125;M
+2015-2019;E;1.4 Turbo 150;MA
+2019-2024;E;1.2 Turbo 110;M
+2019-2025;E;1.2 Turbo 130;MA
+2019-2021;E;1.4 Turbo 145;A
+2021-2025;R;1.6 Hybrid 180;A
+@Opel|Mokka
+!2012-2019:Edition,Cosmo,Cosmo Pack,Enjoy,Innovation,Elite,Black Edition,Color Edition,Design 120 ans
+!2020-2026:Mokka,Edition,Elegance,GS Line,GS,Ultimate,Elegance Business
+2015-2019;D;1.6 CDTI 110;M
+2015-2019;D;1.6 CDTI 136;MA
+2012-2015;D;1.7 CDTI 130;MA
+2012-2019;E;1.4 Turbo 140;MA
+2016-2019;E;1.4 Turbo 152;A
+2012-2017;E;1.6 115;M
+2020-2023;D;1.5 Diesel 110;M
+2020-2024;E;1.2 Turbo 100;M
+2020-2024;E;1.2 Turbo 130;MA
+2020-2026;L;Mokka-e 136;A
+@Opel|Crossland X
+!2017-2024:Edition,Innovation,Design 120 ans,Elegance,GS Line,Ultimate,Opel 2020
+2017-2018;D;1.6 Diesel 99;M
+2017-2018;D;1.6 Diesel 120;M
+2018-2021;D;1.5 Diesel 102;M
+2018-2023;D;1.5 Diesel 120;A
+2020-2023;D;1.5 Diesel 110;M
+2017-2024;E;1.2 81;M
+2017-2024;E;1.2 Turbo 110;MA
+2017-2024;E;1.2 Turbo 130;MA
+@Opel|Grandland X
+!2017-2024:Edition,Innovation,Ultimate,Design 120 ans,Elegance,GS Line,Opel 2020,Business Edition
+2017-2018;D;1.6 Diesel 120;MA
+2018-2024;D;1.5 Diesel 130;MA
+2018-2020;D;2.0 Diesel 177;A
+2017-2024;E;1.2 Turbo 130;MA
+2018-2021;E;1.6 Turbo 180;A
+2020-2024;R;1.6 Hybrid 225;A
+2020-2024;R;1.6 Hybrid4 300;A
+@Ford|Fiesta
+!2008-2012:Ambiente,Trend,Ghia,Titanium,Sport,S Edition
+!2012-2017:Ambiente,Trend,Edition,Titanium,Sport,Red Edition,Black Edition,ST,White Edition
+!2017-2023:Essential,Trend,Cool & Connect,Titanium,Titanium X,ST-Line,ST-Line X,Vignale,Active,Active X,ST,Business Nav
+2012-2017;D;1.5 TDCi 75;M
+2015-2017;D;1.5 TDCi 95;M
+2017-2020;D;1.5 TDCi 85;M
+2017-2019;D;1.5 TDCi 120;M
+2012-2017;E;1.0 EcoBoost 100;MA
+2012-2017;E;1.0 EcoBoost 125;M
+2017-2023;E;1.0 EcoBoost 100;MA
+2017-2023;E;1.0 EcoBoost 125;MA
+2017-2020;E;1.0 EcoBoost 140;M
+2017-2020;E;1.1 70;M
+2017-2023;E;1.1 85;M
+2020-2022;E;1.0 EcoBoost 95;M
+2020-2023;H;1.0 EcoBoost mHEV 125;MA
+2020-2023;H;1.0 EcoBoost mHEV 155;M
+2018-2023;E;1.5 EcoBoost 200;M
+@Ford|Focus
+!2011-2018:Ambiente,Trend,Edition,Titanium,Titanium X,Sport,ST-Line,Black Edition,Red Edition,ST,RS,Executive,Business Nav
+!2018-2025:Trend,Trend Business,Cool & Connect,Titanium,Titanium Business,Titanium X,ST-Line,ST-Line Business,ST-Line X,Vignale,Active,Active X,ST
+2014-2018;D;1.5 TDCi 95;M
+2014-2018;D;1.5 TDCi 120;MA
+2014-2018;D;2.0 TDCi 150;MA
+2018-2020;D;1.5 EcoBlue 95;M
+2018-2023;D;1.5 EcoBlue 120;MA
+2018-2022;D;2.0 EcoBlue 150;MA
+2012-2018;E;1.0 EcoBoost 100;M
+2012-2018;E;1.0 EcoBoost 125;MA
+2014-2018;E;1.5 EcoBoost 150;MA
+2014-2018;E;1.5 EcoBoost 182;MA
+2018-2020;E;1.0 EcoBoost 85;M
+2018-2024;E;1.0 EcoBoost 100;M
+2018-2024;E;1.0 EcoBoost 125;MA
+2018-2020;E;1.5 EcoBoost 150;MA
+2018-2020;E;1.5 EcoBoost 182;MA
+2020-2025;H;1.0 EcoBoost mHEV 125;MA
+2020-2025;H;1.0 EcoBoost mHEV 155;MA
+@Ford|Kuga
+!2008-2012:Trend,Titanium,Titanium S,Individual
+!2012-2019:Trend,Titanium,Titanium X,Sport Platinium,White Edition,ST-Line,Vignale,Business Nav,Cool & Connect
+!2019-2026:Trend,Titanium,Titanium Business,Titanium X,ST-Line,ST-Line Business,ST-Line X,Vignale,Active X
+2014-2019;D;1.5 TDCi 120;MA
+2014-2019;D;2.0 TDCi 150;MA
+2014-2019;D;2.0 TDCi 180;MA
+2019-2023;D;1.5 EcoBlue 120;MA
+2019-2023;D;2.0 EcoBlue 190;A
+2020-2022;H;2.0 EcoBlue mHEV 150;M
+2014-2019;E;1.5 EcoBoost 120;M
+2014-2019;E;1.5 EcoBoost 150;M
+2014-2019;E;1.5 EcoBoost 182;A
+2019-2024;E;1.5 EcoBoost 150;M
+2020-2024;H;2.5 Duratec FHEV 190;A
+2019-2026;R;2.5 Duratec PHEV 225;A
+@Ford|Puma
+!2019-2026:Titanium,Titanium Business,Titanium X,ST-Line,ST-Line X,Vignale,ST-Line Vignale,ST
+2019-2022;E;1.0 EcoBoost 125;MA
+2019-2026;H;1.0 EcoBoost mHEV 125;MA
+2019-2026;H;1.0 EcoBoost mHEV 155;MA
+2020-2023;E;1.5 EcoBoost 200;M
+2020-2022;D;1.5 EcoBlue 120;M
+@Ford|C-Max
+!2010-2019:Ambiente,Trend,Edition,Titanium,Titanium X,Sport,Business Nav
+2015-2019;D;1.5 TDCi 95;M
+2015-2019;D;1.5 TDCi 120;MA
+2015-2019;D;2.0 TDCi 150;MA
+2012-2019;E;1.0 EcoBoost 100;M
+2012-2019;E;1.0 EcoBoost 125;M
+2015-2019;E;1.5 EcoBoost 150;MA
+@Toyota|Yaris
+!2011-2020:Active,Tendance,Dynamic,Design,Style,Attitude,Collection,Chic,Business,GR-Sport,France
+!2020-2026:Active,Dynamic,Design,Collection,Iconic,GR-Sport,Première,Dynamic Business,GR Yaris
+2011-2020;E;1.0 VVT-i 69;M
+2011-2017;E;1.3 VVT-i 100;MA
+2017-2020;E;1.5 VVT-i 110;MA
+2011-2016;D;1.4 D-4D 90;M
+2012-2020;H;1.5 Hybride 100;A
+2020-2026;H;1.5 Hybride 116;A
+2020-2026;E;1.6 GR 261;M
+@Toyota|Yaris Cross
+!2021-2026:Dynamic,Dynamic Business,Design,Iconic,Collection,Trail,GR Sport,Première,Adventure
+2021-2026;H;1.5 Hybride 116;A
+2024-2026;H;1.5 Hybride 130;A
+@Toyota|Auris
+!2006-2012:Terra,Luna,Sol,Millenium,Dynamic
+!2012-2018:Active,Dynamic,Tendance,Design,Lounge,Style,Executive,Collection,Business
+2013-2015;D;1.4 D-4D 90;M
+2015-2018;D;1.6 D-4D 112;M
+2015-2018;E;1.2 T 116;MA
+2010-2018;H;1.8 Hybride 136;A
+@Toyota|Corolla
+!2019-2026:Active,Dynamic,Dynamic Business,Design,Collection,GR Sport,Trek
+2019-2020;E;1.2 T 116;M
+2019-2022;H;1.8 Hybride 122;A
+2022-2026;H;1.8 Hybride 140;A
+2019-2022;H;2.0 Hybride 184;A
+2022-2026;H;2.0 Hybride 196;A
+@Toyota|C-HR
+!2016-2023:Active,Dynamic,Dynamic Business,Edition,Graphic,Collection,Distinctive,GR Sport
+!2023-2026:Dynamic,Design,GR Sport,Collection,Première
+2016-2020;E;1.2 T 116;MA
+2016-2023;H;1.8 Hybride 122;A
+2019-2023;H;2.0 Hybride 184;A
+2023-2026;H;1.8 Hybride 140;A
+2023-2026;H;2.0 Hybride 200;A
+@Toyota|RAV4
+!2013-2018:Active,Life,Lounge,Dynamic,Design,Style,Exclusive,Business
+!2018-2026:Active,Dynamic,Dynamic Business,Design,Lounge,Collection,Adventure,GR Sport,Black Edition
+2013-2018;D;2.0 D-4D 143;M
+2013-2015;D;2.0 D-4D 124;M
+2016-2018;H;2.5 Hybride 197;A
+2018-2026;H;2.5 Hybride 218;A
+2018-2026;H;2.5 Hybride AWD 222;A
+@Toyota|Aygo
+!2014-2022:x,x-play,x-black,x-pose,x-clusiv,x-red,x-cite,x-shine,x-trend
+2014-2018;E;1.0 VVT-i 69;MA
+2018-2022;E;1.0 VVT-i 72;MA
+@Nissan|Micra
+!2010-2017:Visia,Visia Pack,Acenta,Tekna,Connect Edition,N-Tec
+!2017-2023:Visia,Visia Pack,Acenta,N-Connecta,Tekna,Made In France,N-Sport,N-Design
+2017-2019;D;1.5 dCi 90;M
+2017-2019;E;0.9 IG-T 90;M
+2019-2021;E;1.0 IG-T 100;MA
+2020-2023;E;1.0 IG-T 92;MA
+2019-2021;E;1.0 DIG-T 117;M
+@Nissan|Juke
+!2010-2019:Visia,Acenta,N-Connecta,N-Tec,Tekna,Shiro,White Edition,Nismo,Bose Edition,Red Touch
+!2019-2026:Visia,Acenta,N-Connecta,N-Design,Tekna,Business Edition,Enigma,Premiere Edition,N-Sport
+2010-2019;D;1.5 dCi 110;M
+2010-2018;E;1.6 94;M
+2010-2019;E;1.6 117;MA
+2014-2019;E;1.2 DIG-T 115;M
+2010-2018;E;1.6 DIG-T 190;MA
+2019-2021;E;1.0 DIG-T 117;MA
+2020-2026;E;1.0 DIG-T 114;MA
+2022-2026;H;1.6 Hybrid 143;A
+@Nissan|Qashqai
+!2007-2013:Visia,Acenta,Tekna,Connect Edition,360,N-Tec,Optima
+!2014-2021:Visia,Acenta,N-Connecta,Connect Edition,Tekna,Tekna+,Business Edition,N-Motion,Black Edition
+!2021-2026:Visia,Acenta,Business Edition,N-Connecta,N-Style,Tekna,Tekna+,Premiere Edition,N-Design
+2014-2018;D;1.5 dCi 110;M
+2014-2018;D;1.6 dCi 130;MA
+2018-2021;D;1.5 dCi 115;MA
+2018-2021;D;1.7 dCi 150;MA
+2014-2018;E;1.2 DIG-T 115;MA
+2014-2018;E;1.6 DIG-T 163;M
+2018-2021;E;1.3 DIG-T 140;M
+2018-2021;E;1.3 DIG-T 160;MA
+2021-2026;H;1.3 DIG-T mHEV 140;M
+2021-2026;H;1.3 DIG-T mHEV 158;MA
+2022-2026;H;1.5 e-Power 190;A
+@Nissan|Leaf
+!2010-2017:Visia,Acenta,Tekna,Black Edition
+!2017-2024:Visia,Acenta,Business,N-Connecta,Tekna,Black Edition
+2010-2017;L;109 109;A
+2017-2024;L;40 kWh 150;A
+2019-2024;L;62 kWh 217;A
+@Fiat|500
+!2007-2024:Pop,Lounge,Sport,S,Star,Rockstar,Mirror,Collezione,Club,Dolcevita,Cult,Connect,Riva,By Gucci,Anniversario
+!2020-2026:Action,Passion,Icône,La Prima,Red,Monochrome
+2007-2020;E;1.2 69;MA
+2010-2020;E;0.9 TwinAir 85;MA
+2014-2018;E;0.9 TwinAir 105;M
+2020-2024;H;1.0 BSG 70;M
+2007-2015;D;1.3 Multijet 95;M
+2020-2026;L;500e 118;A
+@Fiat|500X
+!2014-2024:Pop,Popstar,Lounge,Cross,Cross+,Urban,City Cross,Club,Sport,Connect,Dolcevita,Red
+2014-2018;D;1.3 Multijet 95;M
+2014-2020;D;1.6 Multijet 120;MA
+2014-2018;D;2.0 Multijet 140;MA
+2014-2018;E;1.4 MultiAir 140;MA
+2014-2019;E;1.6 E-Torq 110;M
+2018-2023;E;1.0 FireFly Turbo 120;M
+2018-2021;E;1.3 FireFly Turbo 150;A
+2022-2024;H;1.5 Hybrid 130;A
+@Fiat|Panda
+!2012-2026:Pop,Easy,Lounge,Trekking,Rock,Cross,4x4,City Cross,City Life,Sport,Wild
+2012-2020;E;1.2 69;M
+2012-2020;E;0.9 TwinAir 85;MA
+2020-2026;H;1.0 BSG 70;M
+2012-2018;D;1.3 Multijet 75;M
+2015-2018;D;1.3 Multijet 95;M
+@Fiat|Tipo
+!2015-2026:Pop,Easy,Lounge,Mirror,S-Design,Street,Sport,City Cross,City Life,Cross,Life
+2015-2022;D;1.3 Multijet 95;M
+2015-2026;D;1.6 Multijet 120;MA
+2020-2026;D;1.6 Multijet 130;M
+2015-2020;E;1.4 95;M
+2015-2020;E;1.4 T-Jet 120;M
+2020-2023;E;1.0 FireFly Turbo 100;M
+2022-2026;H;1.5 Hybrid 130;A
+@Seat|Ibiza
+!2008-2017:Reference,Style,FR,I-Tech,Connect,Sport,Chic,Cupra
+!2017-2026:Reference,Style,Style Business,Urban,Xcellence,FR,Copa
+2015-2017;D;1.4 TDI 90;MA
+2017-2020;D;1.6 TDI 80;M
+2017-2021;D;1.6 TDI 95;MA
+2015-2018;E;1.0 MPI 75;M
+2015-2026;E;1.0 TSI 95;M
+2015-2024;E;1.0 TSI 110;MA
+2017-2021;E;1.0 TSI 115;MA
+2020-2023;E;1.0 MPI 80;M
+2017-2026;E;1.5 TSI 150;MA
+@Seat|Leon
+!2012-2020:Reference,Style,Style Business,FR,Xcellence,Connect,Urban,Cupra,I-Tech
+!2020-2026:Reference,Style,Style Business,Urban,Xcellence,FR
+2013-2018;D;1.6 TDI 110;MA
+2016-2020;D;1.6 TDI 115;MA
+2012-2026;D;2.0 TDI 150;MA
+2020-2024;D;2.0 TDI 115;M
+2014-2018;E;1.2 TSI 110;MA
+2014-2018;E;1.4 TSI 125;M
+2014-2018;E;1.4 TSI 150;MA
+2015-2020;E;1.0 TSI 115;MA
+2018-2020;E;1.5 TSI 130;MA
+2018-2026;E;1.5 TSI 150;MA
+2020-2023;E;1.0 TSI 110;M
+2020-2023;E;1.5 TSI 130;M
+2020-2024;H;1.0 eTSI 110;A
+2020-2026;H;1.5 eTSI 150;A
+2020-2024;R;1.4 e-Hybrid 204;A
+@Seat|Arona
+!2017-2026:Reference,Style,Style Business,Urban,Xcellence,Xperience,FR
+2017-2021;D;1.6 TDI 95;MA
+2017-2019;D;1.6 TDI 115;M
+2017-2026;E;1.0 TSI 95;M
+2017-2021;E;1.0 TSI 115;MA
+2020-2026;E;1.0 TSI 110;MA
+2017-2026;E;1.5 TSI 150;MA
+@Seat|Ateca
+!2016-2026:Reference,Style,Style Business,Urban,Xcellence,Xperience,FR
+2016-2020;D;1.6 TDI 115;MA
+2016-2026;D;2.0 TDI 150;MA
+2016-2020;D;2.0 TDI 190;A
+2020-2025;D;2.0 TDI 115;M
+2016-2020;E;1.0 TSI 115;M
+2016-2018;E;1.4 TSI 150;MA
+2018-2026;E;1.5 TSI 150;MA
+2020-2025;E;1.0 TSI 110;M
+@Skoda|Fabia
+!2014-2021:Active,Ambition,Style,Edition,Monte-Carlo,Business,Clever
+!2021-2026:Active,Ambition,Style,Business,Monte-Carlo,Selection
+2014-2019;D;1.4 TDI 90;MA
+2014-2018;D;1.4 TDI 105;M
+2014-2017;E;1.2 TSI 90;M
+2014-2017;E;1.2 TSI 110;MA
+2014-2021;E;1.0 MPI 60;M
+2014-2019;E;1.0 MPI 75;M
+2017-2021;E;1.0 TSI 95;M
+2017-2021;E;1.0 TSI 110;MA
+2021-2026;E;1.0 MPI 80;M
+2021-2026;E;1.0 TSI 95;M
+2021-2024;E;1.0 TSI 110;MA
+@Skoda|Octavia
+!2013-2020:Active,Ambition,Style,Business,Edition,RS,Scout,Laurin & Klement,Clever
+!2020-2026:Active,Ambition,Style,Business,Selection,Sportline,RS,Scout,Laurin & Klement
+2013-2017;D;1.6 TDI 110;MA
+2017-2020;D;1.6 TDI 116;MA
+2013-2020;D;2.0 TDI 150;MA
+2013-2020;D;2.0 TDI 184;MA
+2020-2026;D;2.0 TDI 116;M
+2020-2026;D;2.0 TDI 150;MA
+2020-2024;D;2.0 TDI 200;A
+2015-2017;E;1.2 TSI 110;MA
+2015-2017;E;1.4 TSI 150;MA
+2016-2020;E;1.0 TSI 115;MA
+2017-2026;E;1.5 TSI 150;MA
+2020-2024;E;1.0 TSI 110;M
+2020-2024;H;1.0 TSI mHEV 110;A
+2020-2026;H;1.5 TSI mHEV 150;A
+2020-2024;R;1.4 TSI iV 204;A
+@Kia|Picanto
+!2011-2017:Motion,Style,Active,Premium,Urban Concept,LX
+!2017-2026:Motion,Active,Design,GT Line,X-Line,Urban Edition,Premium
+2017-2020;E;1.0 67;M
+2017-2020;E;1.2 84;MA
+2018-2023;E;1.0 T-GDi 100;M
+2020-2026;E;1.0 DPi 67;MA
+2020-2026;E;1.2 DPi 84;MA
+@Kia|Ceed
+!2012-2018:Motion,Style,Active,Premium,Ultimate,GT Line,GT,Edition
+!2018-2026:Motion,Active,Active Business,Design,Edition 1,Launch Edition,GT Line,GT Line Premium,GT
+2015-2018;D;1.6 CRDi 110;M
+2015-2018;D;1.6 CRDi 136;MA
+2018-2020;D;1.6 CRDi 115;M
+2018-2023;D;1.6 CRDi 136;MA
+2015-2018;E;1.0 T-GDi 100;M
+2015-2023;E;1.0 T-GDi 120;M
+2018-2021;E;1.4 T-GDi 140;MA
+2021-2026;E;1.5 T-GDi 160;MA
+2018-2023;E;1.6 T-GDi 204;MA
+@Kia|Sportage
+!2010-2015:Motion,Style,Active,Premium,Edition
+!2015-2021:Motion,Active,Black Edition,Design,Premium,GT Line,GT Line Premium,Ultimate
+!2021-2026:Motion,Active,Active Business,Design,GT Line,GT Line Premium,Premium
+2010-2018;D;1.7 CRDi 115;M
+2015-2018;D;1.7 CRDi 141;A
+2015-2018;D;2.0 CRDi 136;MA
+2015-2018;D;2.0 CRDi 185;A
+2018-2021;D;1.6 CRDi 115;M
+2018-2024;D;1.6 CRDi 136;MA
+2010-2021;E;1.6 GDi 132;M
+2015-2021;E;1.6 T-GDi 177;MA
+2021-2025;H;1.6 T-GDi mHEV 150;MA
+2021-2025;H;1.6 T-GDi HEV 230;A
+2022-2025;R;1.6 T-GDi PHEV 265;A
+@Kia|Stonic
+!2017-2026:Motion,Active,Design,Launch Edition,GT Line,GT Line Premium,Urban Edition
+2017-2019;D;1.6 CRDi 110;M
+2017-2020;E;1.0 T-GDi 120;MA
+2017-2020;E;1.2 84;M
+2017-2020;E;1.4 100;M
+2020-2025;E;1.0 T-GDi 100;MA
+2020-2025;H;1.0 T-GDi mHEV 120;MA
+@Kia|Niro
+!2016-2022:Motion,Active,Design,Premium,Edition
+!2022-2026:Motion,Active,Active Business,Premium
+2016-2026;H;1.6 GDi HEV 141;A
+2017-2022;R;1.6 GDi PHEV 141;A
+2022-2026;R;1.6 GDi PHEV 183;A
+2018-2026;L;e-Niro 204;A
+2018-2022;L;e-Niro 136;A
+@Hyundai|i10
+!2013-2019:Initia,Intuitive,Creative,Edition Mondial,Style,Pack Style
+!2019-2026:Initia,Intuitive,Creative,Edition #1,N Line
+2013-2019;E;1.0 66;MA
+2013-2019;E;1.2 87;MA
+2019-2026;E;1.0 67;MA
+2020-2023;E;1.2 84;MA
+2020-2023;E;1.0 T-GDi 100;M
+@Hyundai|i20
+!2014-2020:Initia,Intuitive,Creative,Edition Mondial,Active,N Line
+!2020-2026:Initia,Intuitive,Creative,Executive,Edition 1,N Line,N
+2014-2018;D;1.1 CRDi 75;M
+2014-2018;D;1.4 CRDi 90;M
+2014-2020;E;1.2 75;M
+2014-2020;E;1.2 84;M
+2015-2020;E;1.0 T-GDi 100;MA
+2015-2018;E;1.0 T-GDi 120;M
+2020-2025;E;1.2 84;M
+2020-2025;H;1.0 T-GDi mHEV 100;MA
+@Hyundai|i30
+!2012-2017:Initia,Intuitive,Business,Creative,Edition Mondial,Style,Premium
+!2017-2026:Initia,Intuitive,Business,Creative,Executive,Edition #Style,N Line,N
+2015-2018;D;1.6 CRDi 110;MA
+2015-2018;D;1.6 CRDi 136;MA
+2018-2020;D;1.6 CRDi 115;M
+2017-2020;E;1.0 T-GDi 120;MA
+2017-2020;E;1.4 T-GDi 140;MA
+2017-2021;E;2.0 T-GDi 275;M
+2020-2024;H;1.5 T-GDi mHEV 160;MA
+@Hyundai|Kona
+!2017-2023:Initia,Intuitive,Creative,Edition 1,Executive,N Line,N
+!2023-2026:Intuitive,Creative,N Line,Executive
+2018-2020;D;1.6 CRDi 115;M
+2018-2020;D;1.6 CRDi 136;A
+2017-2023;E;1.0 T-GDi 120;M
+2017-2020;E;1.6 T-GDi 177;A
+2019-2026;H;1.6 GDi HEV 141;A
+2018-2023;L;39 kWh 136;A
+2018-2023;L;64 kWh 204;A
+@Hyundai|Tucson
+!2015-2020:Initia,Intuitive,Business,Creative,Executive,Edition Lounge,Edition Mondial,N Line
+!2020-2026:Initia,Intuitive,Business,Creative,Executive,N Line,N Line Executive
+2015-2018;D;1.7 CRDi 115;M
+2015-2018;D;1.7 CRDi 141;A
+2015-2018;D;2.0 CRDi 136;MA
+2015-2018;D;2.0 CRDi 185;A
+2018-2020;D;1.6 CRDi 115;M
+2018-2024;D;1.6 CRDi 136;MA
+2015-2020;E;1.6 GDi 132;M
+2015-2020;E;1.6 T-GDi 177;MA
+2020-2025;E;1.6 T-GDi 150;M
+2020-2025;H;1.6 T-GDi HEV 230;A
+2021-2025;R;1.6 T-GDi PHEV 265;A
+@Mini|Mini Hatch
+!2006-2014:One,Cooper,Cooper S,Pack Chili,Pack Salt,Pack Pepper,John Cooper Works
+!2014-2024:One,Cooper,Cooper S,Salt,Pepper,Chili,Red Hot Chili,Edition Greenwich,Edition Premium,Exquisite,Longstone,John Cooper Works
+2014-2018;D;1.5 One D 95;M
+2014-2019;D;1.5 Cooper D 116;MA
+2014-2018;D;2.0 Cooper SD 170;MA
+2014-2023;E;1.5 Cooper 136;MA
+2014-2017;E;1.2 One 102;M
+2018-2023;E;1.5 One 102;MA
+2014-2021;E;2.0 Cooper S 192;MA
+2021-2023;E;2.0 Cooper S 178;MA
+2020-2024;L;Cooper SE 184;A
+@Mini|Mini Countryman
+!2010-2016:One,Cooper,Cooper S,Pack Chili,Pack Red Hot Chili,Business,John Cooper Works
+!2017-2024:One,Cooper,Cooper S,Longstone,Exquisite,Oakwood,Business Design,Edition Premium Plus,Northwood,John Cooper Works
+2017-2020;D;1.5 One D 116;MA
+2017-2023;D;2.0 Cooper D 150;MA
+2017-2023;D;2.0 Cooper SD 190;A
+2017-2023;E;1.5 One 102;M
+2017-2023;E;1.5 Cooper 136;MA
+2017-2021;E;2.0 Cooper S 192;MA
+2017-2023;R;1.5 Cooper SE 224;A
+@Volvo|XC40
+!2017-2026:XC40,Momentum,Momentum Business,R-Design,Inscription,Inscription Luxe,Start,Plus,Ultimate
+2018-2021;D;2.0 D3 150;MA
+2018-2020;D;2.0 D4 190;A
+2018-2023;E;1.5 T3 156;MA
+2018-2020;E;2.0 T4 190;A
+2018-2020;E;2.0 T5 247;A
+2019-2023;R;1.5 T5 Recharge 262;A
+2020-2023;R;1.5 T4 Recharge 211;A
+@Volvo|V40
+!2012-2019:Kinetic,Momentum,Momentum Business,Summum,Xenium,R-Design,Business,Edition,Inscription,Signature Edition
+2012-2015;D;1.6 D2 115;MA
+2015-2019;D;2.0 D2 120;MA
+2015-2019;D;2.0 D3 150;MA
+2014-2019;D;2.0 D4 190;MA
+2015-2019;E;1.5 T3 152;A
+2015-2019;E;2.0 T2 122;M
+@Suzuki|Swift
+!2010-2017:GA,GL,GLX,Privilège,Pack,So'City,Sport
+!2017-2026:Avantage,Privilège,Pack,Sport
+2017-2020;E;1.2 Dualjet 90;MA
+2017-2020;E;1.0 Boosterjet 111;MA
+2017-2020;E;1.4 Boosterjet 140;M
+2020-2024;H;1.2 Dualjet Hybrid 83;MA
+2020-2024;H;1.4 Boosterjet Hybrid 129;M
+@Suzuki|Vitara
+!2015-2026:Avantage,Privilège,Pack,Style,S
+2015-2018;D;1.6 DDiS 120;MA
+2015-2018;E;1.6 VVT 120;MA
+2018-2020;E;1.0 Boosterjet 111;MA
+2015-2020;E;1.4 Boosterjet 140;MA
+2020-2026;H;1.4 Boosterjet Hybrid 129;M
+@Mazda|CX-5
+!2012-2017:Harmonie,Elegance,Dynamique,Sélection
+!2017-2026:Harmonie,Elegance,Dynamique,Dynamique Plus,Sélection,Signature,Homura
+2012-2026;D;2.2 Skyactiv-D 150;MA
+2012-2017;D;2.2 Skyactiv-D 175;MA
+2018-2026;D;2.2 Skyactiv-D 184;MA
+2012-2026;E;2.0 Skyactiv-G 165;MA
+@Honda|Civic
+!2011-2017:Comfort,Elegance,Sport,Executive,Exclusive Navi,Type R
+!2017-2026:Comfort,Elegance,Executive,Exclusive,Sport,Sport Plus,Prestige,Dynamic,Advance,Type R
+2013-2021;D;1.6 i-DTEC 120;MA
+2011-2017;E;1.8 i-VTEC 142;MA
+2017-2021;E;1.0 i-VTEC 129;MA
+2017-2021;E;1.5 i-VTEC 182;MA
+2022-2026;H;2.0 e:HEV 184;A
+@Tesla|Model 3
+!2019-2026:Standard Plus,Propulsion,Grande Autonomie,Performance,Long Range
+@Tesla|Model Y
+!2021-2026:Propulsion,Grande Autonomie,Performance,Long Range
+@Jeep|Renegade
+!2014-2026:Sport,Longitude,Longitude Business,Limited,Trailhawk,Brooklyn Edition,Quiksilver,80th Anniversary,S,Upland
+2014-2021;D;1.6 MultiJet 120;MA
+2014-2020;D;2.0 MultiJet 140;MA
+2014-2018;E;1.4 MultiAir 140;MA
+2018-2023;E;1.0 GSE 120;M
+2018-2021;E;1.3 GSE 150;A
+2020-2024;R;1.3 4xe 190;A
+2020-2024;R;1.3 4xe 240;A
+2022-2026;H;1.5 e-Hybrid 130;A
+@Jeep|Compass
+!2017-2026:Sport,Longitude,Longitude Business,Limited,Brooklyn Edition,Trailhawk,S,Night Eagle,80th Anniversary,Upland
+2017-2022;D;1.6 MultiJet 120;M
+2017-2020;D;2.0 MultiJet 140;MA
+2017-2020;E;1.4 MultiAir 140;M
+2020-2024;E;1.3 GSE 130;M
+2020-2023;E;1.3 GSE 150;A
+2020-2024;R;1.3 4xe 190;A
+2020-2024;R;1.3 4xe 240;A

@@ -68,7 +68,8 @@ export default function AddVehicle() {
     if (!f) return;
     setForm((p) => (p.feu_vert_id === f.id ? p : applyTarificationChange({
       ...FORM_VIDE, feu_vert_id: f.id, marque: f.marque, modele: f.modele, version: f.version ?? "", annee: f.annee ?? "", kilometrage: f.kilometrage ?? "",
-      energie: f.energie ?? "", boite_vitesse: f.boite ?? "",
+      energie: f.energie ?? "", boite_vitesse: f.boite ?? "", motorisation: f.motorisation ?? "", finition: f.finition ?? "",
+      puissance_din: f.puissance_din ?? "", puissance_fiscale: f.puissance_fiscale ?? "", ...(f.motorisation ? { version: f.motorisation } : {}),
     }, "prix_net_vendeur", String(f.prix_net_max))));
   }, [feuId, feux]);
 

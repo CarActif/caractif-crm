@@ -3,8 +3,9 @@ import { Link } from "react-router-dom";
 import EntretienHistoriqueSection from "./EntretienHistoriqueSection";
 import GarantieSelect from "./GarantieSelect";
 import GarantiePropositions from "./GarantiePropositions";
-import { marques, carburants, couleurs, couleursInt, critairOptions, departements, EQUIPEMENTS } from "../../lib/mandatListes";
-import { normaliserPlaque, normaliserVin, chiffres, milliers, ANNEE_MIN, anneeMax } from "../../lib/mandatValidation";
+import ChoixVehicule from "./ChoixVehicule";
+import { couleurs, couleursInt, critairOptions, departements, EQUIPEMENTS } from "../../lib/mandatListes";
+import { normaliserPlaque, normaliserVin, chiffres, milliers } from "../../lib/mandatValidation";
 import { useDoublonMandat } from "../../hooks/useDoublonMandat";
 
 export const SECTIONS = [
@@ -80,6 +81,7 @@ const couleurPneu = (val) => {
 
 export default function VehiculeFormSections({ form, setForm, onChange, erreurs = {}, mandatId, children }) {
   const set = (name, value) => setForm((f) => ({ ...f, [name]: value }));
+  const vehicule = { marque: form.marque, modele: form.modele, annee: form.annee, carburant: form.energie, motorisation: form.motorisation, boite: form.boite_vitesse, finition: form.finition, puissance_din: form.puissance_din, puissance_fiscale: form.puissance_fiscale };
   const doublon = useDoublonMandat(form.immatriculation, form.vin, mandatId);
   const [usureGlobale, setUsureGlobale] = useState("");
   const equipements = form.equipements ?? [];
@@ -108,30 +110,21 @@ export default function VehiculeFormSections({ form, setForm, onChange, erreurs 
           <Champ label="VIN" aide={`${(form.vin ?? "").length}/17 caractères`}>
             <input className="glass-input" name="vin" value={form.vin ?? ""} placeholder="17 caractères" onChange={(e) => set("vin", normaliserVin(e.target.value))} />
           </Champ>
-          <Champ label="Marque" requis erreur={erreurs.marque}>
-            <select className={cls(erreurs.marque)} name="marque" value={form.marque ?? ""} onChange={onChange}>
-              <option value="">-- Sélectionner une marque --</option>
-              {marques.map((m) => <option key={m} value={m}>{m}</option>)}
-              {form.marque && !marques.includes(form.marque) && <option value={form.marque}>{form.marque}</option>}
-            </select>
-          </Champ>
-          <Champ label="Modèle" requis erreur={erreurs.modele}>
-            <input className={cls(erreurs.modele)} name="modele" value={form.modele ?? ""} onChange={onChange} placeholder="ex : 208" />
-          </Champ>
-          <Champ label="Version" aide="Recommandé">
-            <input className="glass-input" name="version" value={form.version ?? ""} onChange={onChange} placeholder="ex : 1.2 PureTech" />
-          </Champ>
-          <Champ label="Finition" aide="Recommandé">
-            <input className="glass-input" name="finition" value={form.finition ?? ""} onChange={onChange} placeholder="ex : Allure" />
-          </Champ>
-          <Champ label="Année de mise en circulation" requis erreur={erreurs.annee}>
-            <input className={cls(erreurs.annee)} type="number" name="annee" min={ANNEE_MIN} max={anneeMax()} value={form.annee ?? ""} onChange={onChange} placeholder="ex : 2020" />
-          </Champ>
-          <Champ label="Kilométrage" requis erreur={erreurs.kilometrage}>
-            <div className="relative">
-              <input className={cls(erreurs.kilometrage)} inputMode="numeric" name="kilometrage" value={milliers(form.kilometrage)} onChange={(e) => set("kilometrage", chiffres(e.target.value))} placeholder="ex : 120 000" />
-              <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">km</span>
-            </div>
+          <ChoixVehicule valeur={vehicule} erreurs={erreurs} onChange={(n) => setForm((p) => ({
+            ...p, marque: n.marque ?? "", modele: n.modele ?? "", annee: n.annee ?? "", energie: n.carburant ?? "", motorisation: n.motorisation ?? "", boite_vitesse: n.boite ?? "", finition: n.finition ?? "",
+            puissance_din: n.puissance_din ?? "", puissance_fiscale: n.puissance_fiscale ?? "",
+            // La version suit la motorisation tant qu'elle n'a pas été écrite à la main.
+            ...(!p.version || p.version === p.motorisation ? { version: n.motorisation ?? "" } : {}),
+          }))}>
+            <Champ label="Kilométrage" requis erreur={erreurs.kilometrage}>
+              <div className="relative">
+                <input className={cls(erreurs.kilometrage)} inputMode="numeric" name="kilometrage" value={milliers(form.kilometrage)} onChange={(e) => set("kilometrage", chiffres(e.target.value))} placeholder="ex : 120 000" />
+                <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">km</span>
+              </div>
+            </Champ>
+          </ChoixVehicule>
+          <Champ label="Version" aide="Reprend la motorisation. Complétez si besoin.">
+            <input className="glass-input" name="version" value={form.version ?? ""} onChange={onChange} placeholder="ex : 1.2 PureTech 130 ch" />
           </Champ>
         </div>
       </Carte>
@@ -140,19 +133,6 @@ export default function VehiculeFormSections({ form, setForm, onChange, erreurs 
 
       <Carte id="sec-caracteristiques" titre="Caractéristiques">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <Champ label="Boîte de vitesse" aide="Recommandé">
-            <select className="glass-input" name="boite_vitesse" value={form.boite_vitesse ?? ""} onChange={onChange}>
-              <option value="">-- Sélectionner --</option><option value="Manuelle">Manuelle</option><option value="Automatique">Automatique</option>
-            </select>
-          </Champ>
-          <Champ label="Carburant" aide="Recommandé">
-            <select className="glass-input" name="energie" value={form.energie ?? ""} onChange={onChange}>
-              <option value="">-- Sélectionner --</option>
-              {carburants.map((c) => <option key={c} value={c}>{c}</option>)}
-              {form.energie && !carburants.includes(form.energie) && <option value={form.energie}>{form.energie}</option>}
-            </select>
-          </Champ>
-          <Champ label="Motorisation"><input className="glass-input" name="motorisation" value={form.motorisation ?? ""} onChange={onChange} placeholder="ex : 1.5 TDCi" /></Champ>
           <Champ label="Puissance fiscale (CV)">
             <input className="glass-input" inputMode="numeric" name="puissance_fiscale" value={form.puissance_fiscale ?? ""} onChange={(e) => set("puissance_fiscale", chiffres(e.target.value))} placeholder="ex : 6" />
           </Champ>

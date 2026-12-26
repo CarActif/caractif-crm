@@ -1,0 +1,4 @@
+Catalogue des véhicules du CRM CarActif
+Motorisations : ADEME, véhicules commercialisés en France (Licence Ouverte Etalab), éditions 2005 à 2015 et Car Labelling.
+Marques et modèles : VehiclesDB (https://github.com/vehiclesdb/vehiclesdb), licence CC BY 4.0, liste filtrée et complétée.
+Compléments depuis 2014 et finitions : saisie CarActif (scripts/catalogue/complement.txt).

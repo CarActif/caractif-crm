@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ExternalLink } from "lucide-react";
 import { supabase } from "@/supabaseClient";
 import { useCurrentAgent } from "@/context/CurrentAgentContext";
-import { marques, carburants } from "@/lib/mandatListes";
+import ChoixVehicule from "@/components/mandate/ChoixVehicule";
 import { bilanMandats, etatFeu, netConseille, positionPrix } from "@/lib/feuxVerts";
 
 const euro = (n) => (n == null || n === "" ? "Non renseigné" : `${Number(n).toLocaleString("fr-FR")} €`);
@@ -13,7 +13,7 @@ const ETATS = {
   expire: ["Expiré", "conf-attente"], annule: ["Annulé", "conf-attente"], utilise: ["Mandat créé", "conf-ok"],
 };
 const NIVEAUX = { bon: ["Au prix du marché ou en dessous", "conf-ok"], limite: ["Légèrement au-dessus du marché", "conf-attente"], cher: ["Trop cher", "conf-non"], inconnu: ["Valeur de marché manquante", "conf-attente"] };
-const VIDE = { vendeur_nom: "", marque: "", modele: "", version: "", annee: "", kilometrage: "", energie: "", boite: "", ville: "", annonce_url: "", prix_demande: "", valeur_marche: "", valeur_basse: null, valeur_haute: null, comparables: [], prix_net_propose: "", motif: "", rdv_le: "", avis_id: null };
+const VIDE = { vendeur_nom: "", marque: "", modele: "", version: "", motorisation: "", finition: "", puissance_din: null, puissance_fiscale: null, annee: "", kilometrage: "", energie: "", boite: "", ville: "", annonce_url: "", prix_demande: "", valeur_marche: "", valeur_basse: null, valeur_haute: null, comparables: [], prix_net_propose: "", motif: "", rdv_le: "", avis_id: null };
 const entier = (v) => (v === "" || v == null ? null : Math.round(Number(v)));
 
 function Champ({ label, children, large }) {
@@ -74,6 +74,7 @@ export default function FeuxVerts() {
   const envoyer = async (e) => {
     e.preventDefault();
     const net = entier(form.prix_net_propose);
+    if (!form.marque || !form.modele.trim() || !form.annee) { setMsg({ ok: false, t: "Indiquez la marque, le modèle et l'année." }); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     const ok = await faire(async () => {
       const { error } = await supabase.from("feux_verts").insert({
         ...form, modele: form.modele.trim(), annee: entier(form.annee), kilometrage: entier(form.kilometrage), prix_demande: entier(form.prix_demande),
@@ -128,12 +129,10 @@ export default function FeuxVerts() {
         <form onSubmit={envoyer} className="glass-card p-4 sm:p-6 space-y-5">
           {autonome && <p className="est-msg-ok rounded-lg p-2.5 text-sm">Vous êtes autonome : le feu vert est immédiat. Un véhicule entré trop cher reste à vos frais, comme prévu au contrat.</p>}
           <div className="grid sm:grid-cols-2 gap-4">
-            <Champ label="Marque *"><select required className="glass-input" value={form.marque} onChange={maj("marque")}><option value="">Choisir</option>{marques.map((m) => <option key={m}>{m}</option>)}{form.marque && !marques.includes(form.marque) && <option>{form.marque}</option>}</select></Champ>
-            <Champ label="Modèle *"><input required className="glass-input" value={form.modele} onChange={maj("modele")} /></Champ>
-            <Champ label="Version"><input className="glass-input" value={form.version} onChange={maj("version")} /></Champ>
-            <Champ label="Année *"><input required type="number" min="1950" max={new Date().getFullYear() + 1} className="glass-input" value={form.annee} onChange={maj("annee")} /></Champ>
-            <Champ label="Kilométrage *"><input required type="number" min="0" className="glass-input" value={form.kilometrage} onChange={maj("kilometrage")} /></Champ>
-            <Champ label="Carburant"><select className="glass-input" value={form.energie} onChange={maj("energie")}><option value="">Choisir</option>{carburants.map((c) => <option key={c}>{c}</option>)}{form.energie && !carburants.includes(form.energie) && <option>{form.energie}</option>}</select></Champ>
+            <ChoixVehicule valeur={{ marque: form.marque, modele: form.modele, annee: form.annee, carburant: form.energie, motorisation: form.motorisation, boite: form.boite, finition: form.finition, puissance_din: form.puissance_din, puissance_fiscale: form.puissance_fiscale }}
+              onChange={(n) => setForm((x) => ({ ...x, marque: n.marque ?? "", modele: n.modele ?? "", annee: n.annee ?? "", energie: n.carburant ?? "", motorisation: n.motorisation ?? "", boite: n.boite ?? "", finition: n.finition ?? "", puissance_din: n.puissance_din ?? null, puissance_fiscale: n.puissance_fiscale ?? null, version: [n.motorisation, n.finition].filter(Boolean).join(" ") }))}>
+              <Champ label="Kilométrage *"><input required type="number" min="0" className="glass-input" value={form.kilometrage} onChange={maj("kilometrage")} /></Champ>
+            </ChoixVehicule>
             <Champ label="Nom du vendeur"><input className="glass-input" value={form.vendeur_nom} onChange={maj("vendeur_nom")} /></Champ>
             <Champ label="Rendez-vous prévu le"><input type="datetime-local" className="glass-input" value={form.rdv_le} onChange={maj("rdv_le")} /></Champ>
             <Champ label="Lien de l'annonce" large><input type="url" className="glass-input" placeholder="https://" value={form.annonce_url} onChange={maj("annonce_url")} /></Champ>

@@ -2,6 +2,9 @@ import React, { useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { Link2, Sparkles, Search, Plus, Trash2, Printer, Save, Copy, Check, ChevronRight, ChevronLeft, FolderOpen, FilePlus2, ExternalLink } from 'lucide-react';
+import ChoixVehicule from '../components/mandate/ChoixVehicule';
+import { marques } from '../lib/mandatListes';
+import { retrouve, Vehicule } from '../lib/catalogue';
 import { eur } from '../utils/formatEuro';
 import { useCurrentAgent } from '../context/CurrentAgentContext';
 import {
@@ -41,7 +44,7 @@ function BarreMarche({ min, max, centrale, prix }: { min: number; max: number; c
 
 function Champ({ label, children, large }: { label: string; children: React.ReactNode; large?: boolean }) {
   return (
-    <label className={`block ${large ? 'col-span-2' : ''}`}>
+    <label className={`block ${large ? 'sm:col-span-2' : ''}`}>
       <span className="block text-xs font-semibold mb-1 glass-muted">{label}</span>
       {children}
     </label>
@@ -70,6 +73,7 @@ export default function Estimation() {
   const [fiche, setFiche] = useState<Fiche>(FICHE_VIDE);
   const [resumeAnnonce, setResumeAnnonce] = useState('');
   const [texteAnnonce, setTexteAnnonce] = useState('');
+  const [moteur, setMoteur] = useState<{ din: number | null; fiscale: number | null }>({ din: null, fiscale: null });
   const [comparables, setComparables] = useState<Comparable[]>([]);
   const [pointsIA, setPointsIA] = useState<Point[]>([]);
   const [avisId, setAvisId] = useState<string | undefined>();
@@ -171,7 +175,8 @@ export default function Estimation() {
   };
 
   const versFeuVert = () => navigate('/feux-verts', { state: { avis: {
-    avis_id: avisId ?? null, marque: fiche.marque, modele: fiche.modele, version: [fiche.version, fiche.motorisation].filter(Boolean).join(' '),
+    avis_id: avisId ?? null, marque: retrouve(marques, fiche.marque) ?? fiche.marque, modele: fiche.modele, version: [fiche.motorisation, fiche.version].filter(Boolean).join(' '),
+    motorisation: fiche.motorisation, finition: fiche.version, puissance_din: moteur.din, puissance_fiscale: moteur.fiscale,
     annee: fiche.annee ?? '', kilometrage: fiche.kilometrage ?? '', energie: fiche.carburant === 'Électrique' ? 'Electrique' : fiche.carburant, boite: fiche.boite, ville: fiche.ville,
     annonce_url: fiche.annonceUrl, prix_demande: fiche.prix ?? '', valeur_marche: arrondi10(valeur.centrale), valeur_basse: Math.round(valeur.basse), valeur_haute: Math.round(valeur.haute),
     comparables: valeur.ajustes.map(a => ({ libelle: a.libelle, annee: a.annee, km: a.km, prix: a.prix, url: a.url ?? null })),
@@ -271,23 +276,16 @@ export default function Estimation() {
             </div>
           </div>
           {resumeAnnonce && <p className="text-sm est-stat">Ce que dit l'annonce : {resumeAnnonce}</p>}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            <Champ label="Marque"><input className="glass-input w-full rounded-lg px-3 py-2 text-sm" value={fiche.marque} onChange={e => majFiche('marque', e.target.value)} /></Champ>
-            <Champ label="Modèle"><input className="glass-input w-full rounded-lg px-3 py-2 text-sm" value={fiche.modele} onChange={e => majFiche('modele', e.target.value)} /></Champ>
-            <Champ label="Année"><input className="glass-input w-full rounded-lg px-3 py-2 text-sm" type="number" inputMode="numeric" value={fiche.annee ?? ''} onChange={e => majFiche('annee', e.target.value)} /></Champ>
-            <Champ label="Kilométrage"><input className="glass-input w-full rounded-lg px-3 py-2 text-sm" type="number" inputMode="numeric" value={fiche.kilometrage ?? ''} onChange={e => majFiche('kilometrage', e.target.value)} /></Champ>
-            <Champ label="Version" large><input className="glass-input w-full rounded-lg px-3 py-2 text-sm" value={fiche.version} onChange={e => majFiche('version', e.target.value)} /></Champ>
-            <Champ label="Motorisation" large><input className="glass-input w-full rounded-lg px-3 py-2 text-sm" placeholder="ex. 1.5 BlueHDi 130" value={fiche.motorisation} onChange={e => majFiche('motorisation', e.target.value)} /></Champ>
-            <Champ label="Carburant">
-              <select className="glass-input w-full rounded-lg px-3 py-2 text-sm" value={fiche.carburant} onChange={e => majFiche('carburant', e.target.value)}>
-                <option value="">À préciser</option><option>Essence</option><option>Diesel</option><option>Hybride</option><option>Électrique</option><option>GPL</option>
-              </select>
-            </Champ>
-            <Champ label="Boîte">
-              <select className="glass-input w-full rounded-lg px-3 py-2 text-sm" value={fiche.boite} onChange={e => majFiche('boite', e.target.value)}>
-                <option value="">À préciser</option><option>Manuelle</option><option>Automatique</option>
-              </select>
-            </Champ>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+            <ChoixVehicule
+              valeur={{ marque: retrouve(marques, fiche.marque) ?? fiche.marque, modele: fiche.modele, annee: fiche.annee, carburant: fiche.carburant === 'Électrique' ? 'Electrique' : fiche.carburant, motorisation: fiche.motorisation, boite: fiche.boite, finition: fiche.version, puissance_din: moteur.din, puissance_fiscale: moteur.fiscale }}
+              onChange={(n: Vehicule) => {
+                setFiche(f => ({ ...f, marque: n.marque ?? '', modele: n.modele ?? '', annee: n.annee ? Number(n.annee) : null, carburant: n.carburant === 'Electrique' ? 'Électrique' : n.carburant ?? '', motorisation: n.motorisation ?? '', boite: n.boite ?? '', version: n.finition ?? '' }));
+                setMoteur({ din: n.puissance_din ?? null, fiscale: n.puissance_fiscale ?? null });
+              }}
+            >
+              <Champ label="Kilométrage"><input className="glass-input w-full rounded-lg px-3 py-2 text-sm" type="number" inputMode="numeric" value={fiche.kilometrage ?? ''} onChange={e => majFiche('kilometrage', e.target.value)} /></Champ>
+            </ChoixVehicule>
             <Champ label="Prix demandé par le vendeur (€)"><input className="glass-input w-full rounded-lg px-3 py-2 text-sm" type="number" inputMode="numeric" value={fiche.prix ?? ''} onChange={e => majFiche('prix', e.target.value)} /></Champ>
             <Champ label="Ville"><input className="glass-input w-full rounded-lg px-3 py-2 text-sm" value={fiche.ville} onChange={e => majFiche('ville', e.target.value)} /></Champ>
             <Champ label="Lien de l'annonce" large>
