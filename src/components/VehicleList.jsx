@@ -64,11 +64,12 @@ export default function VehicleList() {
 
   const handleDelete = async (id) => {
     if (!window.confirm("Supprimer ce véhicule ?")) return;
-    setMandats(mandats => mandats.filter(m => m.id !== id));
     const { error } = await supabase.from('mandats').delete().eq('id', id);
     if (error) {
-      alert("Erreur lors de la suppression");
+      alert(error.code === "23503" ? "Ce mandat contient des documents ou une fiche de conformité : il ne peut pas être supprimé. Passez-le au statut « Archivé »." : "Erreur lors de la suppression");
+      return;
     }
+    setMandats(mandats => mandats.filter(m => m.id !== id));
   };
 
   const [voirArchives, setVoirArchives] = useState(false);

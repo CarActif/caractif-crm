@@ -25,6 +25,7 @@ export const CHEF_NAV_ITEMS = [
   { key: "chef-commerciaux", label: "Mes commerciaux", path: "/equipe/commerciaux", icon: Users },
   { key: "chef-annuaire", label: "Annuaire de l'équipe", path: "/equipe/annuaire", icon: Contact },
   { key: "chef-bilans", label: "Bilans et KPI", path: "/equipe/bilans", icon: BarChart3 },
+  { key: "chef-conformite", label: "Conformité", path: "/equipe/conformite", icon: ClipboardCheck },
   { key: "chef-archive", label: "Archive", path: "/equipe/archive", icon: Archive },
 ];
 
@@ -36,6 +37,7 @@ export const GERANT_NAV_ITEMS = [
   { key: "gerant-bilans", label: "Bilans et KPI", path: "/gerant/bilans", icon: BarChart3, groupe: "Pilotage" },
   { key: "gerant-mandats",  label: "Tous les mandats", path: "/gerant/mandats", icon: Car, groupe: "Mandats" },
   { key: "gerant-leads", label: "Demandes du site", path: "/gerant/leads", icon: Inbox, groupe: "Mandats" },
+  { key: "gerant-conformite", label: "Conformité", path: "/gerant/conformite", icon: ClipboardCheck, groupe: "Mandats" },
   { key: "gerant-archive", label: "Archive", path: "/gerant/archive", icon: Archive, groupe: "Mandats" },
   { key: "gerant-finance",   label: "Suivi financier", path: "/gerant/finance", icon: Receipt, groupe: "Finance" },
   { key: "gerant-commerciaux", label: "Commerciaux", path: "/gerant/commerciaux", icon: Users, groupe: "Équipe" },

@@ -1,0 +1,5 @@
+-- Fiches de conformité : appliqué en production par les migrations « fiches_conformite »
+-- et « conformite_reouverture_efface_reponse » (26/12/2026).
+-- Tables : conformite_points (les 26 points), conformite_fiches (une par mandat), conformite_journal (historique).
+-- Contrôle : gérant, ou chef de secteur sur les ventes de son équipe (jamais les siennes).
+-- Le commercial voit sa fiche après validation, y répond une fois, et dépose ses documents.

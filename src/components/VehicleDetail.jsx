@@ -9,6 +9,7 @@ import {
 } from "../lib/commission";
 import { formatDateFr } from "../lib/mandatDates";
 import ChecklistSection from "./mandate/ChecklistSection";
+import ConformiteSection from "./mandate/ConformiteSection";
 import { useCurrentAgent } from "@/context/CurrentAgentContext";
 
 export default function VehicleDetail() {
@@ -154,6 +155,8 @@ export default function VehicleDetail() {
       </section>
 
       <ChecklistSection mandatId={id} vehicle={vehicle} />
+
+      <ConformiteSection mandatId={id} agentId={vehicle.agent_id} />
 
       {photos.length > 0 && (
         <section className="glass-card p-6 mb-6">

@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { supabase } from "@/supabaseClient";
 import { useCurrentAgent } from "@/context/CurrentAgentContext";
+import { TYPES_DOCUMENTS } from "@/lib/conformite";
 
-const TYPES = { carte_grise: "Carte grise", controle_technique: "Contrôle technique", facture: "Facture", cession: "Certificat de cession", mandat: "Mandat", identite: "Pièce d’identité", autre: "Autre" };
+const TYPES = TYPES_DOCUMENTS;
 const STATUTS = ["Publié", "Mandat signé", "Sous offre", "Paiement en séquestre", "Vendu", "Livré / garantie activée"];
 const euro = (n) => (n == null ? "—" : `${Number(n).toLocaleString("fr-FR")} €`);
 const dateFr = (d) => (d ? new Date(d).toLocaleDateString("fr-FR") : "—");

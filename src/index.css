@@ -1748,3 +1748,29 @@ html[data-apparence="graphite"] .app-shell.sombre .menu-cat-actif { color: #fff;
   .avis-print ul { padding-left: 18px; }
   .avis-print-note { margin-top: 18px; color: #555; font-size: 11px; }
 }
+
+/* ---------- Fiche de conformité ---------- */
+.conf-etat { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+.conf-ok { background: rgba(16,185,129,.16); color: #047857; }
+.conf-non { background: rgba(239,68,68,.14); color: #b91c1c; }
+.conf-attente { background: rgba(100,116,139,.16); color: #475569; }
+.app-shell.sombre .conf-ok { color: #6ee7b7; }
+.app-shell.sombre .conf-non { color: #fca5a5; }
+.app-shell.sombre .conf-attente { color: #d4d4d8; }
+.conf-section { font-size: .9rem; font-weight: 650; padding-bottom: 6px; border-bottom: 1px solid rgba(100,116,139,.3); }
+.conf-ligne { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px; align-items: start; padding: 12px 0; border-bottom: 1px solid rgba(100,116,139,.16); }
+.conf-choix { display: flex; border: 1px solid rgba(100,116,139,.4); border-radius: 10px; overflow: hidden; }
+.conf-choix button { min-height: 40px; min-width: 52px; padding: 0 12px; font-size: .85rem; font-weight: 600; background: transparent; color: inherit; border-left: 1px solid rgba(100,116,139,.3); }
+.conf-choix button:first-child { border-left: 0; }
+.conf-choix .actif-oui { background: #047857; color: #fff; }
+.conf-choix .actif-non { background: #b91c1c; color: #fff; }
+.conf-choix .actif-so { background: #52525b; color: #fff; }
+.conf-doc, .conf-ajout { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; min-height: 34px; padding: 0 10px; border-radius: 8px; font-size: .8rem; color: inherit; }
+.conf-doc { background: rgba(100,116,139,.16); }
+.conf-doc span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 220px; }
+.conf-ajout { border: 1px dashed rgba(100,116,139,.55); background: transparent; }
+.conf-ajout:disabled { opacity: .5; }
+.conf-carte.choisi { outline: 2px solid currentColor; outline-offset: -2px; }
+.conf-ouvrir { display: inline-flex; align-items: center; min-height: 34px; text-decoration: underline; font-weight: 600; }
+@media (max-width: 640px) { .conf-ligne { grid-template-columns: minmax(0,1fr); } .conf-ligne > .conf-etat { justify-self: start; } .conf-choix { width: 100%; } .conf-choix button { flex: 1; min-height: 44px; } }
+.app-shell.sombre .conf .conf-section { color: #e4e4e7 !important; }
