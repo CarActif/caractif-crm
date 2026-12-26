@@ -1,11 +1,12 @@
 // src/config/navigation.js
 
-import { MessageSquare, Home, List, Kanban, PlusCircle, Receipt, ShieldCheck, Target, Users, Car, Inbox, Briefcase, FileUser, Settings, ClipboardCheck, BarChart3, Archive, Shield, UserCog, CalendarDays, Calculator, Contact, PhoneCall, LayoutDashboard, Bot, Gauge } from "lucide-react";
+import { MessageSquare, BadgeCheck, Home, List, Kanban, PlusCircle, Receipt, ShieldCheck, Target, Users, Car, Inbox, Briefcase, FileUser, Settings, ClipboardCheck, BarChart3, Archive, Shield, UserCog, CalendarDays, Calculator, Contact, PhoneCall, LayoutDashboard, Bot, Gauge } from "lucide-react";
 
 export const NAV_ITEMS = [
   { key: "dashboard",   label: "Dashboard",     path: "/dashboard",   icon: Home, exact: true },
   { key: "messagerie", label: "Messagerie", path: "/messagerie", icon: MessageSquare },
   { key: "mandats",     label: "Pipeline de vente", path: "/list", icon: Kanban, groupe: "Ventes" },
+  { key: "feux-verts", label: "Feu vert mandat", path: "/feux-verts", icon: BadgeCheck, groupe: "Ventes" },
   { key: "addvehicle",  label: "Ajouter véhicule", path: "/add",     icon: PlusCircle, groupe: "Ventes" },
   { key: "estimation", label: "Estimation", path: "/estimation", icon: Calculator, groupe: "Ventes" },
   { key: "garanties", label: "Garanties", path: "/garanties", icon: Shield, groupe: "Ventes" },
@@ -36,6 +37,7 @@ export const GERANT_NAV_ITEMS = [
   { key: "gerant-objectifs", label: "Objectifs", path: "/gerant/objectifs", icon: Target, groupe: "Pilotage" },
   { key: "gerant-bilans", label: "Bilans et KPI", path: "/gerant/bilans", icon: BarChart3, groupe: "Pilotage" },
   { key: "gerant-mandats",  label: "Tous les mandats", path: "/gerant/mandats", icon: Car, groupe: "Mandats" },
+  { key: "feux-verts", label: "Feu vert mandat", path: "/feux-verts", icon: BadgeCheck, groupe: "Mandats" },
   { key: "gerant-leads", label: "Demandes du site", path: "/gerant/leads", icon: Inbox, groupe: "Mandats" },
   { key: "gerant-conformite", label: "Conformité", path: "/gerant/conformite", icon: ClipboardCheck, groupe: "Mandats" },
   { key: "gerant-archive", label: "Archive", path: "/gerant/archive", icon: Archive, groupe: "Mandats" },

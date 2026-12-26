@@ -6,6 +6,7 @@ import { ChevronsLeft, ChevronsRight, LogOut } from "lucide-react";
 import { NAV_ITEMS, GERANT_NAV_ITEMS, CHEF_NAV_ITEMS, ADMIN_RH_NAV_ITEMS } from "@/config/navigation";
 import { useCurrentAgent } from "@/context/CurrentAgentContext";
 import useMessagesNonLus from "@/hooks/useMessagesNonLus";
+import useFeuxVertsEnAttente from "@/hooks/useFeuxVertsEnAttente";
 import { prefetchPath } from "@/lib/pages";
 import { supabase } from "@/supabaseClient";
 import ThemePicker from "@/components/ThemePicker";
@@ -62,6 +63,7 @@ export default function SideRail() {
   const navigate = useNavigate();
   const { agent, isGerant, isChef, isAdminRh } = useCurrentAgent();
   const nonLus = useMessagesNonLus();
+  const feux = useFeuxVertsEnAttente();
 
   useEffect(() => {
     try { window.localStorage.setItem(CLE, ouvert ? "1" : "0"); } catch { /* ignoré */ }
@@ -80,7 +82,7 @@ export default function SideRail() {
 
   const nom = agent ? `${agent.prenom || ""} ${agent.nom || ""}`.trim() : "";
   const initiales = agent ? `${(agent.prenom || "?")[0]}${(agent.nom || "")[0] || ""}`.toUpperCase() : "";
-  const badges = { messagerie: nonLus };
+  const badges = { messagerie: nonLus, "feux-verts": feux };
 
   return (
     <motion.nav
@@ -112,7 +114,7 @@ export default function SideRail() {
         />
         {isChef && <Groupe titre="Chef de secteur" items={CHEF_NAV_ITEMS} ouvert={ouvert} />}
         {isAdminRh && <Groupe titre="Administratif et RH" items={ADMIN_RH_NAV_ITEMS} ouvert={ouvert} />}
-        {isGerant && <Groupe titre="Espace gérant" items={GERANT_NAV_ITEMS} ouvert={ouvert} />}
+        {isGerant && <Groupe titre="Espace gérant" items={GERANT_NAV_ITEMS} ouvert={ouvert} badges={badges} />}
       </div>
 
       <div className={`shrink-0 border-t border-slate-300/40 p-3 flex items-center ${ouvert ? "gap-3" : "flex-col gap-2"}`}>

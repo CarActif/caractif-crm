@@ -41,7 +41,7 @@ export function bilanFiche(points: Point[], reponses: Record<string, Reponse> = 
     const r = reponses[p.code]?.r;
     if (!r) { n.reste += 1; return; }
     n[r] += 1;
-    if (r === "oui" && !PREUVE_FACULTATIVE.includes(p.code) && !p.types.some((t) => typesPresents.includes(t))) n.sansPreuve += 1;
+    if (r === "oui" && !PREUVE_FACULTATIVE.includes(p.code) && p.types.length > 0 && !p.types.some((t) => typesPresents.includes(t))) n.sansPreuve += 1;
   });
   return { ...n, complet: n.total > 0 && n.reste === 0, conforme: n.total > 0 && n.reste === 0 && n.non === 0 };
 }

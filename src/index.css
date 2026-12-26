@@ -1774,3 +1774,14 @@ html[data-apparence="graphite"] .app-shell.sombre .menu-cat-actif { color: #fff;
 .conf-ouvrir { display: inline-flex; align-items: center; min-height: 34px; text-decoration: underline; font-weight: 600; }
 @media (max-width: 640px) { .conf-ligne { grid-template-columns: minmax(0,1fr); } .conf-ligne > .conf-etat { justify-self: start; } .conf-choix { width: 100%; } .conf-choix button { flex: 1; min-height: 44px; } }
 .app-shell.sombre .conf .conf-section { color: #e4e4e7 !important; }
+
+/* ---------- Feu vert avant mandat ---------- */
+.feu-onglets { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.feu-onglets button { min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: .88rem; font-weight: 600; white-space: nowrap; border: 1px solid rgba(100,116,139,.35); color: inherit; background: transparent; }
+.feu-onglets button[aria-selected="true"] { background: #18181b; color: #fff; border-color: #18181b; }
+.app-shell.sombre .feu-onglets button[aria-selected="true"] { background: #f4f4f5; color: #18181b; border-color: #f4f4f5; }
+.feu-prix { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; padding: 12px 14px; border-radius: 12px; background: rgba(100,116,139,.1); }
+.feu-prix span { display: block; font-size: .78rem; opacity: .8; }
+.feu-prix strong { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.feu-prix p { grid-column: 1 / -1; justify-self: start; }
+@media (max-width: 640px) { .feu-prix { grid-template-columns: repeat(2, minmax(0,1fr)); } }

@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useNavigate } from 'react-router-dom';
 import { Link2, Sparkles, Search, Plus, Trash2, Printer, Save, Copy, Check, ChevronRight, ChevronLeft, FolderOpen, FilePlus2, ExternalLink } from 'lucide-react';
 import { eur } from '../utils/formatEuro';
 import { useCurrentAgent } from '../context/CurrentAgentContext';
@@ -64,6 +65,7 @@ function BoutonCopier({ texte }: { texte: string }) {
 
 export default function Estimation() {
   const { agent } = useCurrentAgent();
+  const navigate = useNavigate();
   const [etape, setEtapeBrut] = useState(0);
   const [fiche, setFiche] = useState<Fiche>(FICHE_VIDE);
   const [resumeAnnonce, setResumeAnnonce] = useState('');
@@ -167,6 +169,13 @@ export default function Estimation() {
       setMsg({ type: 'ok', texte: 'Avis enregistré.' });
     } catch (e) { erreur(e); } finally { setOccupe(''); }
   };
+
+  const versFeuVert = () => navigate('/feux-verts', { state: { avis: {
+    avis_id: avisId ?? null, marque: fiche.marque, modele: fiche.modele, version: [fiche.version, fiche.motorisation].filter(Boolean).join(' '),
+    annee: fiche.annee ?? '', kilometrage: fiche.kilometrage ?? '', energie: fiche.carburant === 'Électrique' ? 'Electrique' : fiche.carburant, boite: fiche.boite, ville: fiche.ville,
+    annonce_url: fiche.annonceUrl, prix_demande: fiche.prix ?? '', valeur_marche: arrondi10(valeur.centrale), valeur_basse: Math.round(valeur.basse), valeur_haute: Math.round(valeur.haute),
+    comparables: valeur.ajustes.map(a => ({ libelle: a.libelle, annee: a.annee, km: a.km, prix: a.prix, url: a.url ?? null })),
+  } } });
 
   const ouvrirListe = async () => {
     setMsg(null);
@@ -383,6 +392,7 @@ export default function Estimation() {
           </section>
           <div className="flex flex-wrap gap-2">
             <button type="button" className="glass-btn-primary inline-flex items-center gap-1.5 min-h-[42px] px-4" disabled={occupe === 'save' || !nomVehicule} onClick={enregistrer}><Save className="h-4 w-4" /> {occupe === 'save' ? 'Enregistrement…' : avisId ? 'Mettre à jour' : 'Enregistrer'}</button>
+            <button type="button" className="glass-btn-primary inline-flex items-center gap-1.5 min-h-[42px] px-4" disabled={!valeur.fiable || !ficheComplete} onClick={versFeuVert}><Check className="h-4 w-4" /> Demander le feu vert</button>
             <button type="button" className="glass-btn-secondary inline-flex items-center gap-1.5 min-h-[42px] px-4" disabled={valeur.n === 0} onClick={() => window.print()}><Printer className="h-4 w-4" /> Imprimer ou PDF</button>
           </div>
         </>

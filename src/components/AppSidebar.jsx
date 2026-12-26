@@ -6,6 +6,7 @@ import { NAV_ITEMS, GERANT_NAV_ITEMS, CHEF_NAV_ITEMS, ADMIN_RH_NAV_ITEMS } from 
 import LogoutButton from "@/components/LogoutButton";
 import { useCurrentAgent } from "@/context/CurrentAgentContext";
 import useMessagesNonLus from "@/hooks/useMessagesNonLus";
+import useFeuxVertsEnAttente from "@/hooks/useFeuxVertsEnAttente";
 import { prefetchPath } from "@/lib/pages";
 import MenuCategories from "@/components/MenuCategories";
 
@@ -76,6 +77,7 @@ function NavList({ items, badges = {}, compact = false }) {
 export default function AppSidebar({ compact = false }) {
   const { isGerant, isChef, isAdminRh } = useCurrentAgent();
   const nonLus = useMessagesNonLus();
+  const feux = useFeuxVertsEnAttente();
 
   return (
     <nav
@@ -96,7 +98,7 @@ export default function AppSidebar({ compact = false }) {
       )}
 
       <LayoutGroup id="sidebar-nav">
-        <NavList compact={compact} badges={{ messagerie: nonLus }} items={isAdminRh ? NAV_ITEMS.filter((i) => ["messagerie", "agenda", "contacts", "mon-dossier"].includes(i.key)) : isGerant ? NAV_ITEMS.filter((i) => ["messagerie", "agenda", "estimation", "contacts", "garanties", "mon-dossier"].includes(i.key)) : NAV_ITEMS} />
+        <NavList compact={compact} badges={{ messagerie: nonLus, "feux-verts": feux }} items={isAdminRh ? NAV_ITEMS.filter((i) => ["messagerie", "agenda", "contacts", "mon-dossier"].includes(i.key)) : isGerant ? NAV_ITEMS.filter((i) => ["messagerie", "agenda", "estimation", "contacts", "garanties", "mon-dossier"].includes(i.key)) : NAV_ITEMS} />
 
         {isChef && (
           <div className={compact ? "mt-7" : "mt-6"}>
@@ -121,7 +123,7 @@ export default function AppSidebar({ compact = false }) {
             <p className={compact ? "px-3 mb-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400" : "px-2 mb-2 text-xs font-semibold uppercase tracking-wide text-blue-600/80"}>
               Espace gérant
             </p>
-            <NavList compact={compact} items={GERANT_NAV_ITEMS} />
+            <NavList compact={compact} badges={{ "feux-verts": feux }} items={GERANT_NAV_ITEMS} />
           </div>
         )}
       </LayoutGroup>

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { etatFeu } from "../lib/feuxVerts";
+import { useCurrentAgent } from "../context/CurrentAgentContext";
 import Swal from "sweetalert2";
 import { supabase } from "../supabaseClient";
 import ContactSelect from "./mandate/ContactSelect";
@@ -24,7 +26,7 @@ const FORM_VIDE = {
   pneu_av_g: "", pneu_av_d: "", pneu_ar_g: "", pneu_ar_d: "", pneu_av_g_int: "", pneu_av_d_int: "", pneu_ar_g_int: "", pneu_ar_d_int: "",
   plaquettes_av: "", plaquettes_ar: "", type_distribution: "", annee_distribution: "", huile_moteur: "", fuite_huile: "", embrayage: "", vibrations: "",
   commentaire_test: "", carrosserie: "", interieur: "", entretien: [], garantie: "", photo_url: [], defauts: {}, equipements: [],
-  vin: "", immatriculation: "", validation_requise: false, date_signature: "", date_publication: "", date_vente: "",
+  vin: "", immatriculation: "", validation_requise: false, date_signature: "", date_publication: "", date_vente: "", feu_vert_id: "",
 };
 const entier = (v) => (v === "" || v == null ? null : parseInt(String(v), 10));
 
@@ -40,10 +42,40 @@ export default function AddVehicle() {
   const [erreurs, setErreurs] = useState({});
   const [enCours, setEnCours] = useState(false);
   const brouillonPret = useRef(false);
+  const { agent } = useCurrentAgent();
+  const [params] = useSearchParams();
+  const feuId = params.get("feu");
+  const [feux, setFeux] = useState(null); // feux verts encore valables
+  const [obligatoire, setObligatoire] = useState(null);
+
+  useEffect(() => {
+    if (!agent?.id) return;
+    (async () => {
+      const [r, f] = await Promise.all([
+        supabase.rpc("prix_a_valider", { p_agent: agent.id }),
+        supabase.from("feux_verts").select("*").eq("agent_id", agent.id).eq("statut", "valide").order("created_at", { ascending: false }),
+      ]);
+      setObligatoire(r.data !== false);
+      setFeux((f.data ?? []).filter((x) => etatFeu(x) === "valide"));
+    })();
+  }, [agent?.id]);
+
+  const feu = (feux ?? []).find((f) => f.id === form.feu_vert_id) ?? null;
+
+  // Ouvert depuis un feu vert : la fiche est préremplie.
+  useEffect(() => {
+    const f = feuId && (feux ?? []).find((x) => x.id === feuId);
+    if (!f) return;
+    setForm((p) => (p.feu_vert_id === f.id ? p : applyTarificationChange({
+      ...FORM_VIDE, feu_vert_id: f.id, marque: f.marque, modele: f.modele, version: f.version ?? "", annee: f.annee ?? "", kilometrage: f.kilometrage ?? "",
+      energie: f.energie ?? "", boite_vitesse: f.boite ?? "",
+    }, "prix_net_vendeur", String(f.prix_net_max))));
+  }, [feuId, feux]);
 
   // Proposer de reprendre un brouillon non terminé.
   useEffect(() => {
     const b = lireBrouillon();
+    if (feuId && b?.feu_vert_id !== feuId) { brouillonPret.current = true; return; }
     if (b && (b.marque || b.modele || b.immatriculation || b.prix_net_vendeur)) {
       Swal.fire({
         title: "Reprendre votre saisie ?",
@@ -54,7 +86,7 @@ export default function AddVehicle() {
         brouillonPret.current = true;
       });
     } else brouillonPret.current = true;
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Sauvegarde automatique du brouillon.
   useEffect(() => {
@@ -83,6 +115,10 @@ export default function AddVehicle() {
       const premier = Object.keys(manque)[0];
       (document.querySelector(`[name="${premier}"]`) ?? document.getElementById("sec-contact"))?.scrollIntoView({ behavior: "smooth", block: "center" });
       Swal.fire({ icon: "error", title: "Il manque quelques informations", text: Object.values(manque).join(", ") + ".", confirmButtonColor: "#FFD700" });
+      return;
+    }
+    if (feu && obligatoire && Number(form.prix_net_vendeur) > feu.prix_net_max) {
+      Swal.fire({ icon: "error", title: "Prix trop élevé", text: `Le prix net vendeur maximum autorisé est de ${feu.prix_net_max.toLocaleString("fr-FR")} €. Demandez un nouveau feu vert.`, confirmButtonColor: "#FFD700" });
       return;
     }
     setEnCours(true);
@@ -114,7 +150,7 @@ export default function AddVehicle() {
         ...form,
         annee: entier(form.annee), kilometrage: entier(form.kilometrage), nb_portes: entier(form.nb_portes), nb_places: entier(form.nb_places),
         puissance_fiscale: entier(form.puissance_fiscale), puissance_din: entier(form.puissance_din), annee_distribution: entier(form.annee_distribution),
-        critair: form.critair || null,
+        critair: form.critair || null, feu_vert_id: form.feu_vert_id || null,
         ...tarificationPayload(form),
         pneu_av_g: entier(form.pneu_av_g), pneu_av_d: entier(form.pneu_av_d), pneu_ar_g: entier(form.pneu_ar_g), pneu_ar_d: entier(form.pneu_ar_d),
         pneu_av_g_int: entier(form.pneu_av_g_int), pneu_av_d_int: entier(form.pneu_av_d_int), pneu_ar_g_int: entier(form.pneu_ar_g_int), pneu_ar_d_int: entier(form.pneu_ar_d_int),
@@ -141,9 +177,36 @@ export default function AddVehicle() {
     }
   };
 
+  if (feux && obligatoire && !feu) {
+    return (
+      <div className="glass-page max-w-3xl mx-auto space-y-4">
+        <h2 className="glass-heading">Créer un nouveau mandat</h2>
+        <div className="glass-card p-5 space-y-3 text-sm">
+          <p>Le prix doit être validé avant le mandat. Faites une estimation, demandez le feu vert, puis revenez ici.</p>
+          <div className="flex flex-wrap gap-2">
+            <Link to="/estimation" className="glass-btn-primary">Faire une estimation</Link>
+            <Link to="/feux-verts" className="glass-btn-secondary">Voir mes demandes</Link>
+          </div>
+        </div>
+        {feux.length > 0 && (
+          <div className="glass-card p-5 text-sm">
+            <h3 className="font-semibold mb-2">Vos feux verts valables</h3>
+            {feux.map((f) => (
+              <div key={f.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                <span>{f.marque} {f.modele} {f.annee} : {f.prix_net_max.toLocaleString("fr-FR")} € net maximum</span>
+                <Link to={`/add?feu=${f.id}`} className="glass-btn-primary">Créer le mandat</Link>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div className="glass-page max-w-6xl mx-auto">
       <h2 className="glass-heading mb-4">Créer un nouveau mandat</h2>
+      {feu && <p className="est-msg-ok rounded-lg p-3 text-sm mb-4">Feu vert : <strong>{feu.prix_net_max.toLocaleString("fr-FR")} € net vendeur maximum</strong> pour {feu.marque} {feu.modele}, jusqu'au {new Date(feu.expire_le).toLocaleDateString("fr-FR")}. Ne changez ni la marque ni le modèle.</p>}
       <NavSections />
       <form onSubmit={handleSubmit}>
         <Carte id="sec-contact" titre="Contact du vendeur">
