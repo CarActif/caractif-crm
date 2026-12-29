@@ -260,6 +260,7 @@ export function monterPilotage({ racine: R, M, scenarios, stockage, vueInitiale,
     "ventes par indépendant",
     "€ de prix net vendeur",
     "€ de rémunération",
+    "€ de forfait",
   ];
   const U1 = ["commercial CDI", "vente par CDI", "indépendant", "vente par indépendant"];
   let rq = 0,
@@ -405,7 +406,8 @@ export function monterPilotage({ racine: R, M, scenarios, stockage, vueInitiale,
       vt = vC + vI || 1,
       cC = n("Suivi ventes CDI!C2"),
       cI = n("INDEPENDANTS!C2"),
-      xt = n("Revenus!B7") - cC - cI,
+      ft = n("Forfait INDÉ!B7"),
+      xt = n("Revenus!B7") - cC - cI - ft,
       fx = isOn(FIX[5]);
     const mk = (id, nm, ca, pay, v, q) => {
       const d = ui.mode === "tot" ? 1 / per : ui.mode === "per" ? q / per : v,
@@ -426,7 +428,7 @@ export function monterPilotage({ racine: R, M, scenarios, stockage, vueInitiale,
     };
     const l = [
       mk("c", "Commerciaux CDI", cC + (fx ? (xt * vC) / vt : xt), C$(3) + C$(4) + C$(5) + C$(6), vC, nC),
-      mk("i", "Indépendants", cI + (fx ? (xt * vI) / vt : 0), C$(2), vI, nI),
+      mk("i", "Indépendants", cI + ft + (fx ? (xt * vI) / vt : 0), C$(2), vI, nI),
     ];
     const mx = Math.max(1, ...l.filter((x) => !x.none).flatMap((x) => [x.ca, sum(x.s.map((y) => y[1]))]));
     keyed(
@@ -589,7 +591,7 @@ export function monterPilotage({ racine: R, M, scenarios, stockage, vueInitiale,
 
   const vizCards =
     () => `<div class="row vz2">${shareCard("bord")}<section class="card glass viz"><header><h3>Du chiffre d’affaires au résultat</h3></header><div class="wf" id="wf"></div></section></div>
-<div class="row" style="grid-template-columns:minmax(0,1fr)"><section class="card glass viz"><header><h3>Et si je change…</h3><div class="cn" id="cn"></div></header><div class="lvs" role="group" aria-label="Réglage à faire varier">${["Commerciaux CDI", "Ventes par CDI", "Indépendants", "Ventes par indépendant", "Prix du véhicule", "Ma rémunération"].map((t, i) => `<button data-lev="${i}">${t}</button>`).join("")}</div><svg id="cv" class="plot" tabindex="0" role="slider" aria-label="Résultat net selon le réglage choisi" style="height:320px"></svg><p id="ce" class="eqt"></p><p class="hint">Fais glisser le point pour changer le réglage.</p></section></div>
+<div class="row" style="grid-template-columns:minmax(0,1fr)"><section class="card glass viz"><header><h3>Et si je change…</h3><div class="cn" id="cn"></div></header><div class="lvs" role="group" aria-label="Réglage à faire varier">${["Commerciaux CDI", "Ventes par CDI", "Indépendants", "Ventes par indépendant", "Prix du véhicule", "Ma rémunération", "Forfait indépendant"].map((t, i) => `<button data-lev="${i}">${t}</button>`).join("")}</div><svg id="cv" class="plot" tabindex="0" role="slider" aria-label="Résultat net selon le réglage choisi" style="height:320px"></svg><p id="ce" class="eqt"></p><p class="hint">Fais glisser le point pour changer le réglage.</p></section></div>
 <div class="row vz2"><section class="card glass viz"><header><h3>CDI ou indépendants : ce que chacun rapporte</h3></header><div class="seg" role="group" aria-label="Base de comparaison"><button data-mode="tot">Total</button><button data-mode="per">Par personne</button><button data-mode="ven">Par vente</button></div><div id="ch"></div><div class="lgd">${[
       [1, "Versé aux CDI"],
       [2, "Versé aux indépendants"],
@@ -774,6 +776,7 @@ export function monterPilotage({ racine: R, M, scenarios, stockage, vueInitiale,
       h: "Ventes",
       l: [
         ["1fr 1fr", ["Paramètres ventes CDI"], ["Paramètres INDÉ"]],
+        ["1fr", ["Forfait INDÉ"]],
         ["1fr", ["Suivi ventes CDI", "INDEPENDANTS", "Suivi ventes TTC"]],
         ["1fr 1fr", ["Exemple vente", "Financement"], ["Commission vente"]],
         ["1fr 1fr", ["Barème commerciaux CDI"], ["Barème INDÉPENDANTS"]],
@@ -1107,6 +1110,7 @@ export function monterPilotage({ racine: R, M, scenarios, stockage, vueInitiale,
     ["Paramètres INDÉ!B2", "Ventes par indépendant et par mois", 20, 1],
     ["Exemple vente!B2", "Prix net vendeur moyen", 150000, 500],
     ["Rémunération gérant!B2", "Ma rémunération nette par mois", 40000, 100],
+    ["Forfait INDÉ!B1", "Forfait par indépendant et par mois HT", 500, 10],
   ];
   const KP = [
     ["Revenus!B7", "C.A HT", 1],
@@ -1126,6 +1130,9 @@ export function monterPilotage({ racine: R, M, scenarios, stockage, vueInitiale,
     ind: [
       ["Paramètres INDÉ!B5", "C.A HT apporté"],
       ["Barème INDÉPENDANTS!D8", "Commission versée"],
+      ["Forfait INDÉ!B1", "Forfait mensuel HT"],
+      ["Forfait INDÉ!B3", "Forfait remboursé"],
+      ["Forfait INDÉ!B10", "Il touche, forfait déduit"],
     ],
   };
   function bord() {

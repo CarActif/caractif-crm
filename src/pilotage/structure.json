@@ -1,7 +1,7 @@
 {
 "Revenus":{
 "h":1,
-"r":7,
+"r":8,
 "c":3,
 "tot":[
 7
@@ -64,7 +64,7 @@
 "v":"TVA"
 },
 "B6":{
-"f":"=SOMME(B2:B5)-SOMME(B2:B5)÷(1+Paramètres ventes CDI::B1)",
+"f":"=SOMME(B2:B5;B8)-SOMME(B2:B5;B8)÷(1+Paramètres ventes CDI::B1)",
 "k":"e"
 },
 "C6":{
@@ -75,14 +75,35 @@
 "v":"C.A HT"
 },
 "B7":{
-"f":"=SOMME(B2:B5)-B6",
+"f":"=SOMME(B2:B5;B8)-B6",
 "k":"e"
 },
 "C7":{
 "f":"=B7×12",
 "k":"e"
+},
+"A8":{
+"v":"Forfaits indépendants TTC"
+},
+"B8":{
+"f":"=Forfait INDÉ::B6",
+"k":"e"
+},
+"C8":{
+"f":"=B8×12",
+"k":"e"
 }
-}
+},
+"ordre":[
+1,
+2,
+3,
+4,
+5,
+8,
+6,
+7
+]
 },
 "Charges société":{
 "h":1,
@@ -1373,7 +1394,7 @@
 "v":"C.A TTC encaissé"
 },
 "B29":{
-"f":"=SOMME(Revenus::B2:B5)",
+"f":"=SOMME(Revenus::B2:B5;Revenus::B8)",
 "k":"e"
 },
 "C29":{
@@ -5358,6 +5379,87 @@
 },
 "B6":{
 "f":"=Exemple vente::B3×B2",
+"k":"e"
+}
+}
+},
+"Forfait INDÉ":{
+"h":0,
+"r":10,
+"c":2,
+"tot":[
+7,
+9
+],
+"cells":{
+"A1":{
+"v":"FORFAIT PAR INDÉPENDANT ET PAR MOIS HT"
+},
+"B1":{
+"k":"e",
+"n":1
+},
+"A2":{
+"v":"REMBOURSÉ À PARTIR DE (VENTES PAR MOIS)"
+},
+"B2":{
+"k":"n",
+"n":1
+},
+"A3":{
+"v":"PART DES INDÉPENDANTS REMBOURSÉS (automatique, modifiable)"
+},
+"B3":{
+"f":"=SI(B1=0;0;SI(Paramètres INDÉ::B2≥B2;1;0))",
+"k":"p"
+},
+"A4":{
+"v":"FORFAITS FACTURÉS HT"
+},
+"B4":{
+"f":"=INDEPENDANTS::A2×B1",
+"k":"e"
+},
+"A5":{
+"v":"FORFAITS REMBOURSÉS HT"
+},
+"B5":{
+"f":"=B4×B3",
+"k":"e"
+},
+"A6":{
+"v":"FORFAITS ENCAISSÉS TTC"
+},
+"B6":{
+"f":"=B7×(1+Paramètres ventes CDI::B1)",
+"k":"e"
+},
+"A7":{
+"v":"FORFAITS ENCAISSÉS HT"
+},
+"B7":{
+"f":"=B4-B5",
+"k":"e"
+},
+"A8":{
+"v":"COÛT LA CENTRALE DES INDÉPENDANTS HT"
+},
+"B8":{
+"f":"=INDEPENDANTS::A2×Coûts unitaires::B2",
+"k":"e"
+},
+"A9":{
+"v":"FORFAITS MOINS LA CENTRALE"
+},
+"B9":{
+"f":"=B7-B8",
+"k":"e"
+},
+"A10":{
+"v":"UN INDÉPENDANT TOUCHE, FORFAIT DÉDUIT HT"
+},
+"B10":{
+"f":"=Barème INDÉPENDANTS::D8-B1×(1-B3)",
 "k":"e"
 }
 }

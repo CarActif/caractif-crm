@@ -177,7 +177,8 @@ export function creerMoteur(M) {
     const raw = (k) => (k in st.cells ? st.cells[k] : base(k));
     const order = (t) => {
       const o = [];
-      for (let r = 1; r <= M[t].r; r++) {
+      // ordre : ligne ajoutée après coup mais affichée au bon endroit, sans changer les numéros existants
+      for (const r of M[t].ordre || Array.from({ length: M[t].r }, (_, i) => i + 1)) {
         o.push(r);
         for (const x of st.rows) if (x.t === t && x.after === r) o.push(x.id);
       }
